@@ -9,7 +9,7 @@ import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { serve } from './serve.mjs';
-import { game as gameById, args, ROOT, log } from './util.mjs';
+import { game as gameById, args, ROOT, log, readJson } from './util.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -32,6 +32,8 @@ export async function record({ game, scene, seed, seconds, out, timescale = 1, f
     page.on('pageerror', (e) => errors.push(String(e).slice(0, 300)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 300)); });
     await page.addInitScript({ path: path.join(HERE, 'vt-shim.js') });
+    // A driver plays games that have no recording mode of their own (see RECORDING.md).
+    if (rec.driver) await page.addInitScript({ path: path.resolve(ROOT, rec.driver) });
     const query = new URLSearchParams({ record: '1', scene: String(scene), seed: String(seed), ...(rec.query ?? {}) });
     await page.goto(`${url}/${rec.page ?? ''}?${query}`, { waitUntil: 'load', timeout: 120000 });
     // Let the game load: pass virtual time in small steps until it says it is ready.
@@ -88,6 +90,9 @@ export async function record({ game, scene, seed, seconds, out, timescale = 1, f
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const a = args();
-  record({ game: a.game, scene: +(a.scene ?? 0), seed: +(a.seed ?? 1), seconds: +(a.seconds ?? 10), out: a.out ?? 'runs/test', timescale: +(a.timescale ?? 1), fps: a.fps ? +a.fps : undefined })
+  // --entry file.json tests a games.json entry that is not in games.json yet.
+  let game = a.game;
+  if (a.entry) { game = readJson(path.resolve(a.entry)); game.path = path.resolve(ROOT, '..', game.dir); }
+  record({ game, scene: +(a.scene ?? 0), seed: +(a.seed ?? 1), seconds: +(a.seconds ?? 10), out: a.out ?? 'runs/test', timescale: +(a.timescale ?? 1), fps: a.fps ? +a.fps : undefined })
     .catch((e) => { console.error(e); process.exit(1); });
 }

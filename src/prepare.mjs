@@ -2,6 +2,7 @@
 //   node src/prepare.mjs --run runs/2026-12-01     (the games in that plan)
 //   node src/prepare.mjs --game blocktown          (one game)
 //   node src/prepare.mjs --all [--clone]           (every game; --clone fetches missing repositories)
+//   node src/prepare.mjs --entry my-game.json --local   (a new game, built as checked out, no git)
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
@@ -9,7 +10,7 @@ import { args, games, log, readJson, ROOT } from './util.mjs';
 
 const sh = (cmd, cwd) => execSync(cmd, { cwd, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8', maxBuffer: 256 << 20, timeout: 15 * 60 * 1000 });
 
-export function prepareGame(g, { clone = false } = {}) {
+export function prepareGame(g, { clone = false, local = false } = {}) {
   if (!fs.existsSync(g.path)) {
     if (!clone) throw new Error(`repository ${g.repo} is not at ${g.path}`);
     fs.mkdirSync(path.dirname(g.path), { recursive: true });
@@ -17,7 +18,8 @@ export function prepareGame(g, { clone = false } = {}) {
   }
   const ref = g.ref ?? 'main';
   // Use the ref from GitHub; fall back to what is checked out if fetching fails (offline).
-  try {
+  // --local builds exactly what is checked out (while working on a game).
+  if (!local) try {
     sh(`git fetch --depth 1 origin ${ref}`, g.path);
     const want = sh('git rev-parse FETCH_HEAD', g.path).trim();
     const have = sh('git rev-parse HEAD', g.path).trim();
@@ -44,9 +46,10 @@ if (process.argv[1].endsWith('prepare.mjs')) {
   let list = all;
   if (a.run) { const plan = readJson(path.join(path.resolve(a.run), 'plan.json')); const want = new Set(plan.shoot.map((s) => s.game)); list = all.filter((g) => want.has(g.slug)); }
   else if (a.game) list = all.filter((g) => g.slug === a.game);
+  else if (a.entry) { const g = readJson(path.resolve(a.entry)); g.path = path.resolve(ROOT, '..', g.dir); list = [g]; }
   let failed = 0;
   for (const g of list) {
-    try { prepareGame(g, { clone: !!a.clone }); }
+    try { prepareGame(g, { clone: !!a.clone, local: !!a.local }); }
     catch (e) { failed++; log(`${g.slug}: FAILED ${String(e.stderr ?? e.message).slice(-800)}`); }
   }
   process.exit(failed ? 2 : 0);
