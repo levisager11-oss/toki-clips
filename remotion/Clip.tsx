@@ -26,7 +26,7 @@ export type Props = {
   segs: Seg[]; caps: Cap[]; cards: Card[];
   hook: { text: string; start: number; end: number } | null;
   badge: { text: string; start: number; end: number } | null;
-  end: { start: number; title: string; url: string; line1: string; line2: string; games?: string[] };
+  end: { start: number; title: string; url: string; line1: string; line2: string; games?: string[]; qr?: { url: string; size: number; d: string } };
   audio: { voPieces: { src: string; from: number; to: number; at: number }[]; music?: string; musicVol: number; duckVol: number; duck: [number, number][]; sfx: { src: string; at: number; vol: number }[] };
   watermark: boolean;
   look?: { captionBox?: boolean };
@@ -170,6 +170,22 @@ const Watermark: React.FC = () => (
   </div>
 );
 
+// For TV and computer viewers: point the phone at the screen. Dark modules on white with a
+// quiet zone, so phones read it even off a TV across the room.
+const QrTile: React.FC<{ qr: NonNullable<Props['end']['qr']>; label: string; k: number; rise: number }> = ({ qr, label, k, rise }) => (
+  <div style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 30, opacity: k, transform: `translateY(${rise}px)` }}>
+    <div style={{ background: 'white', padding: 18, borderRadius: 24, boxShadow: '0 16px 50px rgba(0,0,0,0.45)' }}>
+      <svg width={250} height={250} viewBox={`-1 -1 ${qr.size + 2} ${qr.size + 2}`} shapeRendering="crispEdges" style={{ display: 'block' }}>
+        <path d={qr.d} fill={DARK} />
+      </svg>
+    </div>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10, maxWidth: 380 }}>
+      <div style={{ fontFamily: 'Grotesk', fontWeight: 900, fontSize: 52, color: YELLOW, lineHeight: 1.05 }}>Scan to play</div>
+      <div style={{ fontFamily: 'Grotesk', fontWeight: 600, fontSize: 34, color: 'rgba(255,255,255,0.8)', lineHeight: 1.2 }}>{label.replace(/\//g, '/\u200b')}</div>
+    </div>
+  </div>
+);
+
 const EndCard: React.FC<{ end: Props['end']; t: number; fps: number; last?: Seg }> = ({ end, t, fps, last }) => {
   const f = (t - end.start) * fps;
   const fade = interpolate(f, [0, 8], [0, 1], clamp);
@@ -185,12 +201,14 @@ const EndCard: React.FC<{ end: Props['end']; t: number; fps: number; last?: Seg 
         </AbsoluteFill>
       )}
       <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 42%, rgba(16,19,23,0.55), rgba(16,19,23,0.95) 70%)' }} />
-      <div style={{ position: 'absolute', left: 80, right: 80, top: 470, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 34 }}>
-        <Img src={logo} style={{ width: 300, height: 300, borderRadius: 60, transform: `scale(${pop}) rotate(${(1 - pop) * -12}deg)`, boxShadow: '0 20px 70px rgba(255,210,63,0.25)' }} />
-        <div style={{ fontFamily: 'Pixel', fontSize: 120, color: 'white', letterSpacing: 12, opacity: show(8), transform: `translateY(${rise(8)}px)` }}>TOKI</div>
-        <div style={{ fontFamily: 'Grotesk', fontWeight: 800, fontSize: 70, color: 'white', textAlign: 'center', lineHeight: 1.15, opacity: show(14), transform: `translateY(${rise(14)}px)` }}>{end.line1}</div>
-        <div style={{ fontFamily: 'Grotesk', fontWeight: 900, fontSize: 96, color: DARK, background: YELLOW, padding: '16px 46px', borderRadius: 26, opacity: show(22), transform: `translateY(${rise(22)}px) scale(${pulse})`, boxShadow: '0 16px 50px rgba(255,210,63,0.35)' }}>{end.line2}</div>
-        <div style={{ fontFamily: 'Grotesk', fontWeight: 600, fontSize: 44, color: 'rgba(255,255,255,0.8)', opacity: show(30) }}>{end.url}</div>
+      <div style={{ position: 'absolute', left: 80, right: 80, top: end.qr ? 330 : 470, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: end.qr ? 24 : 34 }}>
+        <Img src={logo} style={{ width: end.qr ? 190 : 300, height: end.qr ? 190 : 300, borderRadius: end.qr ? 40 : 60, transform: `scale(${pop}) rotate(${(1 - pop) * -12}deg)`, boxShadow: '0 20px 70px rgba(255,210,63,0.25)' }} />
+        <div style={{ fontFamily: 'Pixel', fontSize: end.qr ? 96 : 120, color: 'white', letterSpacing: 12, opacity: show(8), transform: `translateY(${rise(8)}px)` }}>TOKI</div>
+        <div style={{ fontFamily: 'Grotesk', fontWeight: 800, fontSize: end.qr ? 62 : 70, color: 'white', textAlign: 'center', lineHeight: 1.15, opacity: show(14), transform: `translateY(${rise(14)}px)` }}>{end.line1}</div>
+        <div style={{ fontFamily: 'Grotesk', fontWeight: 900, fontSize: end.qr ? 88 : 96, color: DARK, background: YELLOW, padding: '14px 44px', borderRadius: 26, opacity: show(22), transform: `translateY(${rise(22)}px) scale(${pulse})`, boxShadow: '0 16px 50px rgba(255,210,63,0.35)' }}>{end.line2}</div>
+        {end.qr ? <QrTile qr={end.qr} label={end.url} k={show(30)} rise={rise(30)} /> : (
+          <div style={{ fontFamily: 'Grotesk', fontWeight: 600, fontSize: 44, color: 'rgba(255,255,255,0.8)', opacity: show(30) }}>{end.url}</div>
+        )}
       </div>
     </AbsoluteFill>
   );

@@ -1,6 +1,15 @@
 // Turns footage + voice + script into the timeline the Remotion composition draws (Props in
 // remotion/Clip.tsx). All times are in seconds of the finished video.
+import QRCode from 'qrcode';
 import { FORMATS } from './formats.mjs';
+
+/** A QR code as one SVG path (one unit per module), for the end card: TV and desktop viewers scan it with their phone. */
+export function qrFor(url) {
+  const { size, data } = QRCode.create(url, { errorCorrectionLevel: 'M' }).modules;
+  let d = '';
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (data[y * size + x]) d += `M${x} ${y}h1v1h-1z`;
+  return { url, size, d };
+}
 
 const MIN_LEN = 15, MAX_LEN = 25;
 
@@ -229,6 +238,7 @@ export function buildTimeline(o) {
   const end = o.game
     ? { start: endStart, title: o.game.title, url: `playtoki.app/game/${o.game.slug}`, line1: `Play ${o.game.title} free on`, line2: 'playtoki.app' }
     : { start: endStart, title: 'Toki', url: 'playtoki.app', line1: 'All free on', line2: 'playtoki.app' };
+  end.qr = qrFor(`https://${end.url}`);
 
   return {
     fps, duration: total, segs, caps, cards, hook, badge, end,

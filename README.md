@@ -22,8 +22,12 @@ rules     build the    record the    looks at the footage,        voice, edit,  
 | shoot | `src/shoot.mjs`, `src/record.mjs` | Films the game in its recording mode with Playwright and headless Chromium, frame by frame on a virtual clock (`src/vt-shim.js`), so the footage is perfectly smooth at 60 fps however slow software rendering is. Writes contact sheets to look at. |
 | script | written by the daily session | `script.json`: hook, beats (lines with Eleven v4 audio tags), music prompt. |
 | produce | `src/produce.mjs`, `src/edit.mjs`, `remotion/` | Voice (ElevenLabs Eleven v4, with word timings), the edit (cuts on the beats, punch-ins, transitions, captions word by word, hook, reason cards, sound effects, ducking), music from Eleven Music at exactly the video's length, render with Remotion, loudness to -14 LUFS. |
-| qa | `src/qa.mjs` | Format, length, bitrate, black or frozen picture, loudness, voice vs music, a transcript compared with the script, safe zones, and frame sheets for a person (or Claude) to look at. |
+| qa | `src/qa.mjs` | Format, length, bitrate, black or frozen picture, loudness, voice vs music, a transcript compared with the script, safe zones, the end card's QR code scanned off the last frame, and frame sheets for a person (or Claude) to look at. |
 | finish | `src/finish.mjs`, `src/upload.mjs` | Writes `<date>_<slug>_<format>.json`, uploads it and the video to Drive, adds the video to `history.json`. |
+
+**End card:** the big `playtoki.app` pill for phone viewers, plus a QR code to the game's page
+for people watching on a TV or computer (about 30% of Shorts watch time), who can point their phone
+at the screen. The QR is built in `src/edit.mjs` (`qrFor`) and drawn in `remotion/Clip.tsx` (`QrTile`).
 
 **Why Remotion for the edit:** animated captions, punch-ins, transitions and the end card are
 plain React and CSS, timed to the exact frame, rendered by headless Chrome. ffmpeg alone would

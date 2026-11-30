@@ -118,11 +118,19 @@ export async function qa(runDir, { stt = true } = {}) {
   }
 
   // Captions and other text inside the safe zones (from the layout in Clip.tsx).
-  const textBoxes = [{ name: 'captions', x: 90, y: 1090, w: 820, h: 330 }, { name: 'hook', x: 70, y: 330, w: 940, h: 420 }, { name: 'watermark', x: 44, y: 196, w: 360, h: 80 }, { name: 'reason cards', x: 60, y: 330, w: 860, h: 300 }];
+  const textBoxes = [...(props.end.qr ? [{ name: 'end card QR', x: 190, y: 950, w: 700, h: 300 }] : []), { name: 'captions', x: 90, y: 1090, w: 820, h: 330 }, { name: 'hook', x: 70, y: 330, w: 940, h: 420 }, { name: 'watermark', x: 44, y: 196, w: 360, h: 80 }, { name: 'reason cards', x: 60, y: 330, w: 860, h: 300 }];
   const hits = textBoxes.filter((b) => UNSAFE.some((z) => b.x < z.x + z.w && b.x + b.w > z.x && b.y < z.y + z.h && b.y + b.h > z.y));
   check('text boxes inside the safe zones', !hits.length, hits.length ? hits.map((h) => h.name).join(', ') : 'captions 1090-1420 px, hook 330-750 px, watermark top left at 196 px');
   check('hook in the first 2 s', props.hook ? props.hook.start < 0.2 && props.hook.end <= 2.7 : props.caps[0]?.start < 1.5, props.hook ? `"${props.hook.text}" 0-${props.hook.end}s` : 'no hook text');
   check('end card 2.4 s or longer', props.duration - props.end.start >= 2.4, `end card ${props.end.start.toFixed(2)}-${props.duration.toFixed(2)} s`);
+  if (props.end.qr) {
+    // Scan the QR code off the last frame, as a phone pointed at the screen would.
+    const at = Math.max(props.end.start + 1, dur - 0.3);
+    const rgba = execFileSync('ffmpeg', ['-v', 'error', '-ss', String(at), '-i', file, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-'], { maxBuffer: 64 << 20 });
+    const { default: jsQR } = await import('jsqr');
+    const code = jsQR(new Uint8ClampedArray(rgba.buffer, rgba.byteOffset, rgba.length), 1080, 1920);
+    check('end card QR scans to the game', code?.data === props.end.qr.url, code ? `"${code.data}" at ${at.toFixed(2)} s` : `no QR found at ${at.toFixed(2)} s`);
+  }
   check('shots 4 or more', props.segs.length >= 4 || props.segs.length >= 1 && /fast-forward/.test(produced.format ?? ''), `${props.segs.length} shots`);
 
   // Frame sheets to look at.
