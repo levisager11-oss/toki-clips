@@ -90,7 +90,7 @@ function finish(p) {
   return plan;
 }
 
-if (process.argv[1].endsWith('pick.mjs')) {
+if (process.argv[1]?.endsWith('pick.mjs')) {
   const a = args();
   const plan = pick({ date: a.date, game: a.game, format: a.format, skip: a.skip ? String(a.skip).split(',') : [] });
   const dir = path.join(ROOT, 'runs', plan.date);

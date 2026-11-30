@@ -141,7 +141,7 @@ export async function qa(runDir, { stt = true } = {}) {
   return report;
 }
 
-if (process.argv[1].endsWith('qa.mjs')) {
+if (process.argv[1]?.endsWith('qa.mjs')) {
   const a = args();
   qa(path.resolve(a.run), { stt: !a['no-stt'] }).catch((e) => { console.error(e); process.exit(1); });
 }

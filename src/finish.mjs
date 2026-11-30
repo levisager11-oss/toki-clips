@@ -87,7 +87,7 @@ export function noteSkip(date, game, why) {
   writeJson(file, h);
 }
 
-if (process.argv[1].endsWith('finish.mjs')) {
+if (process.argv[1]?.endsWith('finish.mjs')) {
   const a = args(), argv = process.argv.slice(2);
   const problems = argv.flatMap((x, i) => (x === '--problem' ? [argv[i + 1]] : []));
   if (a.skip) { noteSkip(a.date, a.skip, a.why ?? 'recording failed'); process.exit(0); }

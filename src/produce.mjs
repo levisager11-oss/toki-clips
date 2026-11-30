@@ -137,7 +137,7 @@ export async function produce(runDir, { free = false } = {}) {
   return report;
 }
 
-if (process.argv[1].endsWith('produce.mjs')) {
+if (process.argv[1]?.endsWith('produce.mjs')) {
   const a = args();
   produce(path.resolve(a.run), { free: !!a.free }).catch((e) => { console.error(e); process.exit(1); });
 }

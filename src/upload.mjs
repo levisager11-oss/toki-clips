@@ -80,7 +80,7 @@ export async function upload(runDir) {
   return result;
 }
 
-if (process.argv[1].endsWith('upload.mjs')) {
+if (process.argv[1]?.endsWith('upload.mjs')) {
   const a = args();
   upload(path.resolve(a.run)).catch((e) => { console.error(e); process.exit(1); });
 }
