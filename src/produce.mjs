@@ -42,7 +42,9 @@ export async function render(runDir, props, out) {
   await renderMedia({
     composition, serveUrl: bundled, codec: 'h264', outputLocation: out, inputProps: props, browserExecutable,
     videoBitrate: CONFIG.video.bitrate, audioBitrate: CONFIG.video.audioBitrate, x264Preset: 'medium', pixelFormat: 'yuv420p',
-    concurrency: Math.max(1, (await import('node:os')).cpus().length), chromiumOptions: { gl: 'swiftshader' },
+    concurrency: Math.min(4, Math.max(1, (await import('node:os')).cpus().length)), chromiumOptions: { gl: 'swiftshader' },
+    // Decoded frames of the footage are cached; unbounded, that cache can take several GB.
+    offthreadVideoCacheSizeInBytes: 1024 * 1024 * 1024, offthreadVideoThreads: 2,
     onProgress: ({ progress }) => { const pct = Math.floor(progress * 100); if (pct >= lastPct + 10) { lastPct = pct; log(`  render ${pct}%`); } },
   });
 }
@@ -137,7 +139,7 @@ export async function produce(runDir, { free = false } = {}) {
   return report;
 }
 
-if (process.argv[1]?.endsWith('produce.mjs')) {
+if (process.argv[1] && path.basename(process.argv[1]) === 'produce.mjs') {
   const a = args();
   produce(path.resolve(a.run), { free: !!a.free }).catch((e) => { console.error(e); process.exit(1); });
 }

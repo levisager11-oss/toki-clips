@@ -52,7 +52,7 @@ export async function shoot(runDir) {
   return clips;
 }
 
-if (process.argv[1]?.endsWith('shoot.mjs')) {
+if (process.argv[1] && path.basename(process.argv[1]) === 'shoot.mjs') {
   const a = args();
   shoot(path.resolve(a.run)).catch((e) => { console.error(e); process.exit(1); });
 }

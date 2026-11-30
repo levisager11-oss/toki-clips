@@ -40,7 +40,7 @@ export function prepareGame(g, { clone = false, local = false } = {}) {
   return commit;
 }
 
-if (process.argv[1]?.endsWith('prepare.mjs')) {
+if (process.argv[1] && path.basename(process.argv[1]) === 'prepare.mjs') {
   const a = args();
   const all = games();
   let list = all;

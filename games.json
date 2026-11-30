@@ -27,6 +27,62 @@
       "mood": "cozy, optimistic, building something big",
       "music": "bright modern lo-fi house with warm plucks and soft claps, hopeful and growing",
       "description": "Build your own city in 3D. Draw curved roads, paint zones and watch houses, shops and towers grow. Keep traffic flowing, the power on and your citizens happy, through day and night, rain, snow and the odd flood. Play it chill with endless money, or grow from a camp to a megacity and climb the high-score lists."
+    },
+    {
+      "slug": "dos",
+      "title": "Dos",
+      "repo": "levisager11-oss/Dos",
+      "dir": "Dos",
+      "ref": "claude/tender-maxwell-0k9oox",
+      "build": [
+        "npm ci --no-audit --no-fund",
+        "npx vite build"
+      ],
+      "record": {
+        "serve": "dist",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "screenshot",
+        "scenes": 5,
+        "fastForward": [
+          0
+        ],
+        "loadTimeout": 120
+      },
+      "description": "A fast card game that fights back. Match suits and numbers to get rid of your cards, throw chaos cards that swap hands, lock suits or roll the dice, and charge up energy for a shield, a card trade or a turbo turn. Play online with up to 6 friends or solo against bots.",
+      "mood": "fast, cheeky, competitive card-table chaos",
+      "music": "upbeat chiptune-flavoured electro pop with snappy claps and playful bass, building tension"
+    },
+    {
+      "slug": "popline",
+      "title": "Popline",
+      "repo": "levisager11-oss/popline",
+      "dir": "popline",
+      "ref": "claude/tender-maxwell-0k9oox",
+      "build": [],
+      "record": {
+        "serve": "game",
+        "page": "",
+        "fps": 60,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 5,
+        "fastForward": [
+          0
+        ],
+        "loadTimeout": 120
+      },
+      "mood": "playful, hand-drawn, frantic but friendly, satisfying pops",
+      "music": "bouncy quirky pizzicato strings, marimba and handclaps with a cheerful upbeat tempo, building up for boss moments",
+      "description": "Ink is flooding the page! Defend your notebook with pencils, staplers, paper planes and a doodle hero. A hand-drawn tower defense with 12 towers, 144 upgrades, 2 heroes, 8 pages, big ink bosses, challenges and an endless mode."
     }
   ]
 }
