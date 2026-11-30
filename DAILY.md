@@ -138,10 +138,13 @@ Writes `<date>_<slug>_<format>.json`, uploads it and the video to "Toki Clips" i
 the video to `history.json` (cost, problems, Drive link).
 
 If `upload-result.json` says `"via": "connector"` (the uploader address is not set or failed):
-upload the two files listed there with the Google Drive connector (`create_file`, `parentId` =
-the `folderId`, `disableConversionToGoogleType: true`, `base64Content` = the given file reference,
-`contentMimeType` as given). Then `node src/finish.mjs --run runs/<date> --uploaded <the video's
-link>`. If that fails too, leave the video unuploaded and say so in the summary.
+if this session has the Google Drive connector's tools, upload the two files listed there
+(`create_file`, `parentId` = the `folderId`, `disableConversionToGoogleType: true`,
+`base64Content` = the given file reference, `contentMimeType` as given), then
+`node src/finish.mjs --run runs/<date> --uploaded <the video's link>`. If there are no Drive tools
+or that fails too, the video stays unuploaded: say so clearly at the top of the report, with the
+reason from `upload-result.json` (usually: `TOKI_DRIVE_UPLOAD_URL` is not set; see
+`drive/SETUP.md`).
 
 ## 8. Commit
 
