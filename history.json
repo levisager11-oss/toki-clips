@@ -1,4 +1,26 @@
 {
-  "videos": [],
+  "videos": [
+    {
+      "date": "2026-11-29",
+      "game": "coastr",
+      "games": [
+        "coastr"
+      ],
+      "title": "Coastr",
+      "link": "https://playtoki.app/game/coastr",
+      "format": null,
+      "round": 1,
+      "scene": null,
+      "shots": [],
+      "note": "Posted by the owner before toki-clips existed (added by hand so the rotation knows).",
+      "cost": {
+        "credits": 0,
+        "usd": 0,
+        "paid": false
+      },
+      "uploaded": "posted by hand",
+      "problems": []
+    }
+  ],
   "skipped": []
 }
