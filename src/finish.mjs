@@ -70,13 +70,15 @@ export async function finish(runDir, extra = {}) {
     log(`history updated: ${name} at ${extra.uploaded}`);
     return entry;
   }
-  // The .json that goes next to the video.
-  writeJson(path.join(runDir, name + '.json'), record(runDir, extra));
-  const result = await upload(runDir);
-  const entry = record(runDir, extra);
-  if (result.error) entry.problems.push('not uploaded: ' + result.error);
+  // Video first, so the .json next to it can carry its Drive link and the upload's outcome.
+  fs.rmSync(path.join(runDir, 'upload-result.json'), { force: true });
+  let entry;
+  await upload(runDir, (result) => {
+    entry = record(runDir, extra);
+    if (result.error) entry.problems.push('not uploaded: ' + result.error);
+    writeJson(path.join(runDir, name + '.json'), entry);
+  });
   saveHistory(entry);
-  writeJson(path.join(runDir, name + '.json'), entry);
   log(`history.json: ${entry.date} ${entry.title} ${entry.format}, ${entry.cost.credits} credits, ${entry.uploaded}`);
   return entry;
 }
@@ -96,4 +98,3 @@ if (process.argv[1] && path.basename(process.argv[1]) === 'finish.mjs') {
   if (a.skip) { noteSkip(a.date, a.skip, a.why ?? 'recording failed'); process.exit(0); }
   finish(path.resolve(a.run), { problems, uploaded: a.uploaded }).then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
 }
-void fs;

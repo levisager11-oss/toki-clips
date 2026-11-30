@@ -5,7 +5,7 @@
       "title": "Blocktown",
       "repo": "levisager11-oss/Blocktown",
       "dir": "Blocktown",
-      "ref": "claude/tender-maxwell-0k9oox",
+      "ref": "main",
       "build": [
         "npm ci --no-audit --no-fund",
         "npx vite build"
@@ -33,7 +33,7 @@
       "title": "Dos",
       "repo": "levisager11-oss/Dos",
       "dir": "Dos",
-      "ref": "claude/tender-maxwell-0k9oox",
+      "ref": "main",
       "build": [
         "npm ci --no-audit --no-fund",
         "npx vite build"
@@ -65,7 +65,7 @@
       "title": "Popline",
       "repo": "levisager11-oss/popline",
       "dir": "popline",
-      "ref": "claude/tender-maxwell-0k9oox",
+      "ref": "main",
       "build": [],
       "record": {
         "serve": "game",
@@ -92,7 +92,7 @@
       "title": "localhost",
       "repo": "levisager11-oss/localhost",
       "dir": "localhost",
-      "ref": "claude/tender-maxwell-0k9oox",
+      "ref": "main",
       "build": [],
       "record": {
         "serve": "game",
@@ -122,7 +122,7 @@
       "title": "Debtdrifter",
       "repo": "levisager11-oss/debt-drifter",
       "dir": "debt-drifter",
-      "ref": "claude/tender-maxwell-0k9oox",
+      "ref": "main",
       "build": [
         "npm ci --no-audit --no-fund",
         "npx vite build"
@@ -151,7 +151,7 @@
       "title": "Coastr",
       "repo": "levisager11-oss/Coastr",
       "dir": "Coastr",
-      "ref": "claude/tender-maxwell-0k9oox",
+      "ref": "main",
       "build": [],
       "record": {
         "serve": "game",
@@ -178,7 +178,7 @@
       "title": "Apex",
       "repo": "levisager11-oss/Apex",
       "dir": "Apex",
-      "ref": "claude/tender-maxwell-0k9oox",
+      "ref": "main",
       "build": [],
       "record": {
         "serve": "game",
@@ -208,7 +208,7 @@
       "title": "Fabric",
       "repo": "levisager11-oss/fabric",
       "dir": "fabric",
-      "ref": "claude/tender-maxwell-0k9oox",
+      "ref": "main",
       "build": [
         "npm ci --no-audit --no-fund",
         "npx vite build"
@@ -238,7 +238,7 @@
       "title": "Marble Yard",
       "repo": "levisager11-oss/Marble-Yard",
       "dir": "Marble-Yard",
-      "ref": "claude/tender-maxwell-0k9oox",
+      "ref": "main",
       "build": [],
       "record": {
         "serve": "game",

@@ -27,25 +27,33 @@ async function viaScript(endpoint, file, name, type) {
   }
 }
 
-export async function upload(runDir) {
+/**
+ * Uploads the video, then asks `meta()` to write the .json (so it can carry the video's Drive link)
+ * and uploads that. `meta` gets the result so far.
+ */
+export async function upload(runDir, meta = () => {}) {
   const info = readJson(path.join(runDir, 'upload.json'));
-  if (!info) throw new Error('upload.json missing: run log.mjs --stage upload first');
-  const video = path.join(runDir, 'final.mp4'), meta = path.join(runDir, info.name + '.json');
+  if (!info) throw new Error('upload.json missing: run finish.mjs');
+  const video = path.join(runDir, 'final.mp4'), json = path.join(runDir, info.name + '.json');
   const endpoint = process.env.TOKI_DRIVE_UPLOAD_URL;
   const result = { name: info.name, at: new Date().toISOString() };
-  if (endpoint) {
+  const save = () => writeJson(path.join(runDir, 'upload-result.json'), result);
+  if (!endpoint) result.error = 'TOKI_DRIVE_UPLOAD_URL is not set';
+  else {
     try {
       result.video = await viaScript(endpoint, video, info.name + '.mp4', 'video/mp4');
-      result.json = await viaScript(endpoint, meta, info.name + '.json', 'application/json');
       result.via = 'apps-script';
-      log(`uploaded ${info.name}.mp4 and .json: ${result.video.link ?? result.video.id}`);
-    } catch (e) {
-      result.error = e.message;
-      log(`upload through the Apps Script failed: ${e.message}`);
-    }
-  } else result.error = 'TOKI_DRIVE_UPLOAD_URL is not set';
+      log(`uploaded ${info.name}.mp4: ${result.video.link ?? result.video.id}`);
+    } catch (e) { result.error = e.message; log(`video upload failed: ${e.message}`); }
+  }
   if (!result.via) result.via = 'none';
-  writeJson(path.join(runDir, 'upload-result.json'), result);
+  save();
+  await meta(result);
+  if (result.via === 'apps-script') {
+    try { result.json = await viaScript(endpoint, json, info.name + '.json', 'application/json'); log(`uploaded ${info.name}.json`); }
+    catch (e) { result.jsonError = e.message; log(`.json upload failed: ${e.message}`); }
+    save();
+  }
   return result;
 }
 

@@ -100,11 +100,9 @@
         "failed": [],
         "retries": 1
       },
-      "drive": null,
-      "uploaded": "not uploaded",
-      "problems": [
-        "not uploaded: TOKI_DRIVE_UPLOAD_URL is not set"
-      ]
+      "drive": "https://drive.google.com/file/d/1uWR_n_liyPbXZnFTT7UAeU6bsF6eg2Lz/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": []
