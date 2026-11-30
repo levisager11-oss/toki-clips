@@ -27,7 +27,8 @@ node src/pick.mjs
 ```
 
 Writes `runs/<date>/plan.json`: the game (or games), format, scenes, seed and why. Do not
-override the choice unless a rule in `src/pick.mjs` is broken.
+override the choice unless a rule in `src/pick.mjs` is broken. If it says today's video is
+already done (exit code 3), stop here and report that.
 
 ## 2. Build and record
 

@@ -92,7 +92,11 @@ function finish(p) {
 
 if (process.argv[1] && path.basename(process.argv[1]) === 'pick.mjs') {
   const a = args();
-  const plan = pick({ date: a.date, game: a.game, format: a.format, skip: a.skip ? String(a.skip).split(',') : [] });
+  // One video a day: if today's is already done, there is nothing to do (unless --again).
+  const date = a.date ?? today();
+  const done = readJson(path.join(ROOT, 'history.json'), { videos: [] }).videos.find((v) => v.date === date && /^drive/.test(v.uploaded ?? ''));
+  if (done && !a.again) { log(`today's video is already done (${done.title}, ${done.format}): nothing to do`); process.exit(3); }
+  const plan = pick({ date, game: a.game, format: a.format, skip: a.skip ? String(a.skip).split(',') : [] });
   const dir = path.join(ROOT, 'runs', plan.date);
   fs.mkdirSync(dir, { recursive: true });
   writeJson(path.join(dir, 'plan.json'), plan);
