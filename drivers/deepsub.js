@@ -1,3 +1,6 @@
+// NOT IN USE. A probe from 2026-11-30: DeepSub's compiled Godot build loads under the recorder and
+// takes key presses, but the dive crashes headless Chromium (memory, software WebGL) after ~10 s and
+// opens on a mostly black screen. DeepSub needs a recording mode in its Godot source (see README).
 // Driver for the compiled DeepSub Godot export: plays it with keyboard events on the canvas.
 (() => {
   const q = new URLSearchParams(location.search);
