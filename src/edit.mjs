@@ -82,14 +82,18 @@ function windowScore(clip, from, dur) {
   return score;
 }
 
-function pickWindow(clip, dur, used, rnd) {
+/**
+ * @param late  bonus for footage later in the recording (0 = none). The opening shot uses it:
+ *              later footage usually shows the payoff (a grown town, a full board), not an empty start.
+ */
+function pickWindow(clip, dur, used, rnd, late = 0) {
   const lo = 0.4, hi = Math.max(lo, clip.seconds - dur - 0.2);
   let best = lo, bestScore = -Infinity;
   for (let k = 0; k < 40; k++) {
     const from = lo + (hi - lo) * (k / 39);
     // Never show the same part of the footage twice.
     const overlap = used.some(([a, b]) => from < b && from + dur > a);
-    const score = windowScore(clip, from, dur) - (overlap ? 1000 : 0) + rnd() * 0.8;
+    const score = windowScore(clip, from, dur) - (overlap ? 1000 : 0) + rnd() * 0.8 + late * (k / 39);
     if (score > bestScore) { bestScore = score; best = from; }
   }
   used.push([best, best + dur]);
@@ -193,8 +197,17 @@ export function buildTimeline(o) {
     const u = used.get(clip.src) ?? []; used.set(clip.src, u);
     // Fast-forward: the whole recording, sped up further to fit the shot (one shot per clip).
     const speed = F.continuous ? Math.max(1, +((clip.seconds - 0.5) / Math.max(0.1, endStart - a)).toFixed(3)) : 1;
-    const from = F.continuous ? +(0.2 + a * speed).toFixed(3) : pickWindow(clip, dur, u, rnd);
-    const trans = i === 0 ? 'zoom' : F.transitions[i % F.transitions.length];
+    // The opening shot is the payoff: where the first beat says it is ("at": seconds into its
+    // scene's footage, read off the contact sheet), otherwise the best window, leaning late.
+    const at = i === 0 && !F.continuous ? o.script.beats[0]?.at : undefined;
+    let from;
+    if (F.continuous) from = +(0.2 + a * speed).toFixed(3);
+    else if (typeof at === 'number') {
+      from = +Math.min(Math.max(0.4, at), Math.max(0.4, clip.seconds - dur - 0.2)).toFixed(3);
+      u.push([from, from + dur]);
+    } else from = pickWindow(clip, dur, u, rnd, i === 0 ? 4 : 0);
+    // Frame 1 is sharp: no transition into the first shot (it is also the frame the feed shows first).
+    const trans = i === 0 ? 'cut' : F.transitions[i % F.transitions.length];
     const punch = B.map((x) => x.start - a).filter((d) => d > 0.35 && d < dur - 0.3).map((d) => +d.toFixed(3));
     for (const mo of clip.moments ?? []) { const d = mo.t - from; if (d > 0.35 && d < dur - 0.3 && punch.length < 2) punch.push(+d.toFixed(3)); }
     const z = F.zooms[i % F.zooms.length];

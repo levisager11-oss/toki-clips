@@ -58,9 +58,9 @@ Write `runs/<date>/script.json`:
 
 ```json
 {
-  "hook": "YOU DRAW THE ROADS.\nIT BUILDS THE CITY.",
+  "hook": "THE CITY BUILDS ITSELF",
   "beats": [
-    { "say": "[excited] You draw the roads... and the city builds itself!", "scene": 0 },
+    { "say": "[excited] You draw the roads... and the city builds itself!", "scene": 0, "at": 34 },
     { "say": "Houses, shops, skyscrapers, popping up everywhere.", "scene": 0 },
     { "say": "[whispers] Then the sun goes down... [excited] and it all lights up!", "scene": 1 },
     { "say": "[excited] Blocktown. Play free on playtoki.app!" }
@@ -76,9 +76,17 @@ Write `runs/<date>/script.json`:
 Rules:
 - **English, punchy, spoken like a channel host.** Short sentences. The plan's `brief` says what
   the format wants and `words` gives the word range for all beats together.
-- **Hook** (on screen in the first 1.5-2.5 s, while the first beat is spoken): 2 short lines
-  split by `\n`, at most ~22 letters each, a curiosity gap or a bold claim the footage proves.
-  The first beat says the same idea out loud.
+- **Open on the payoff.** Most viewers decide in the first second whether to swipe, and the
+  first two Shorts lost 65-75% of them there. The first shot is the most impressive thing in
+  today's footage: the grown town, the full board, the biggest combo, the closest finish. Never
+  the empty start of a round, a menu or a loading screen. Find it on the contact sheet and put
+  it on the first beat with `"scene"` and `"at"` (seconds into that scene's footage, as printed
+  on the sheet). Without `"at"` the edit leans towards late footage, which is only a guess.
+- **Hook** (one line under the gameplay in the first 1.3-2.6 s, while the first beat is
+  spoken): **one line, at most 26 letters**, a curiosity gap or a bold claim the first shot
+  proves at a glance ("THE CITY BUILDS ITSELF", not "THIS CARD GAME FIGHTS BACK"). The first
+  beat says the same idea out loud. Never open with the game's name: nobody in the feed knows
+  it yet. The name belongs in the call to action.
 - **Only true claims.** Everything said must be visible in today's footage or in the game's
   description. No numbers you cannot back up ("1 million players"), no "best game ever", no
   features the game does not have. The game is free on Toki: "play free" is fine.
@@ -122,8 +130,8 @@ node src/qa.mjs --run runs/<date>
 
 Then **look** at `runs/<date>/qa/frames.jpg`, `qa/safe-zones.jpg` and `qa/wave.png` with the
 Read tool and check, beyond what `qa.json` says:
-- the first frame already shows something interesting, and the hook is readable and inside the
-  frame;
+- the first frame is sharp and already shows the payoff (would you stop scrolling for it with
+  the sound off?), and the one-line hook is readable and inside the frame;
 - captions are big, readable, never cut off, never on top of the hook, and sit outside the red
   areas in `safe-zones.jpg` (red = where YouTube / Instagram put their buttons and text);
 - the Toki logo + @playtokiapp is small in the top left on every gameplay frame;
