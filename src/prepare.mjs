@@ -32,7 +32,7 @@ export function prepareGame(g, { clone = false, local = false } = {}) {
   const commit = sh('git rev-parse --short HEAD', g.path).trim();
   const out = path.resolve(g.path, g.record.serve ?? '.');
   const stamp = path.join(out, '.toki-clips-build');
-  if (g.build?.length && !(fs.existsSync(stamp) && fs.readFileSync(stamp, 'utf8') === commit)) {
+  if (g.build?.length && (local || !(fs.existsSync(stamp) && fs.readFileSync(stamp, 'utf8') === commit))) {
     for (const cmd of g.build) { log(`${g.slug}: ${cmd}`); sh(cmd, g.path); }
     fs.writeFileSync(stamp, commit);
   }

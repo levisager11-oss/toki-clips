@@ -84,6 +84,7 @@ export async function record({ game, scene, seed, seconds, out, timescale = 1, f
     return info;
   } finally {
     await browser.close();
+    server.closeAllConnections?.();
     server.close();
   }
 }
@@ -93,6 +94,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // --entry file.json tests a games.json entry that is not in games.json yet.
   let game = a.game;
   if (a.entry) { game = readJson(path.resolve(a.entry)); game.path = path.resolve(ROOT, '..', game.dir); }
-  record({ game, scene: +(a.scene ?? 0), seed: +(a.seed ?? 1), seconds: +(a.seconds ?? 10), out: a.out ?? 'runs/test', timescale: +(a.timescale ?? 1), fps: a.fps ? +a.fps : undefined })
-    .catch((e) => { console.error(e); process.exit(1); });
+  record({ game, scene: +(a.scene ?? 0), seed: +(a.seed ?? 1), seconds: +(a.seconds ?? 10), out: a.out ?? 'runs/test', timescale: +(a.timescale ?? 1), fps: a.fps ? +a.fps : undefined }).then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
 }

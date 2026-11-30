@@ -83,6 +83,176 @@
       "mood": "playful, hand-drawn, frantic but friendly, satisfying pops",
       "music": "bouncy quirky pizzicato strings, marimba and handclaps with a cheerful upbeat tempo, building up for boss moments",
       "description": "Ink is flooding the page! Defend your notebook with pencils, staplers, paper planes and a doodle hero. A hand-drawn tower defense with 12 towers, 144 upgrades, 2 heroes, 8 pages, big ink bosses, challenges and an endless mode."
+    },
+    {
+      "slug": "localhost",
+      "title": "localhost",
+      "repo": "levisager11-oss/localhost",
+      "dir": "localhost",
+      "ref": "claude/tender-maxwell-0k9oox",
+      "build": [],
+      "record": {
+        "serve": "game",
+        "page": "",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "screenshot",
+        "scenes": 4,
+        "fastForward": [
+          0
+        ],
+        "loadTimeout": 60
+      },
+      "description": "You start with a Raspberry Pi in your bedroom and end with a hyperscale datacenter (and then it goes on: under the sea, to the Moon, into the multiverse, to the end of time, and back home to 127.0.0.1). Buy machines, keep power and cooling in balance, and watch your uptime. Now and then an alert fires: a DDoS attack, a full disk, a deploy on Friday afternoon. Click it away in time, or everything goes down. Sell the company, be reborn...",
+      "mood": "nerdy, frantic, dry sysadmin humour, numbers going up, 3am pager panic",
+      "music": "driving synthwave / chiptune electronic with pulsing bass and blips, tension on the alerts"
+    },
+    {
+      "slug": "debtdrifter",
+      "title": "Debtdrifter",
+      "repo": "levisager11-oss/debt-drifter",
+      "dir": "debt-drifter",
+      "ref": "claude/tender-maxwell-0k9oox",
+      "build": [
+        "npm ci --no-audit --no-fund",
+        "npx vite build"
+      ],
+      "record": {
+        "serve": "dist",
+        "fps": 60,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 4,
+        "fastForward": [
+          0
+        ],
+        "loadTimeout": 120
+      },
+      "description": "Collect scrap to pay off your debts, fight drones and other entities. Upgrade your ship, your base and explore space.",
+      "mood": "gritty, darkly funny, lonely space salvage under crushing debt",
+      "music": "dark synthwave with pulsing bass and arpeggios, tense and mechanical, with a dry sense of humour"
+    },
+    {
+      "slug": "coastr",
+      "title": "Coastr",
+      "repo": "levisager11-oss/Coastr",
+      "dir": "Coastr",
+      "ref": "claude/tender-maxwell-0k9oox",
+      "build": [],
+      "record": {
+        "serve": "game",
+        "page": "",
+        "fps": 60,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 5,
+        "fastForward": [
+          0
+        ],
+        "loadTimeout": 180
+      },
+      "description": "Build your own theme park! Lay paths, place rides and food stalls, and design roller coasters piece by piece with lift hills, steep drops, loops, corkscrews. Build a log flume with splashing drops and a little steam railway, and watch your park light up at night. Four parks on very different maps: meadow, lagoon, desert and snowy mountain.",
+      "mood": "bright, playful, thrilling, a sunny funfair that turns into a glowing night park",
+      "music": "upbeat fairground-flavoured pop with bouncy synth, glockenspiel and bright claps; swelling and exciting on the coaster drops"
+    },
+    {
+      "slug": "apex",
+      "title": "Apex",
+      "repo": "levisager11-oss/Apex",
+      "dir": "Apex",
+      "ref": "claude/tender-maxwell-0k9oox",
+      "build": [],
+      "record": {
+        "serve": "game",
+        "page": "",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 5,
+        "fastForward": [
+          0
+        ],
+        "loadTimeout": 240,
+        "query": {
+          "pr": "1.5"
+        }
+      },
+      "description": "A 3D formula racer: open-wheel cars with wings, five red lights, DRS and a battery to spend. Start at the back of a grid of ten and fight your way up on six circuits, from a seaside loop to a neon city at night, dry or in the rain. Four levels of computer driver, a rival who never lets you out of sight, a timing tower.",
+      "mood": "fast, loud, adrenaline, motorsport, wheel to wheel",
+      "music": "driving electronic rock with pulsing synth bass and big drums, race-day energy"
+    },
+    {
+      "slug": "fabric",
+      "title": "Fabric",
+      "repo": "levisager11-oss/fabric",
+      "dir": "fabric",
+      "ref": "claude/tender-maxwell-0k9oox",
+      "build": [
+        "npm ci --no-audit --no-fund",
+        "npx vite build"
+      ],
+      "record": {
+        "serve": "dist",
+        "page": "",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 5,
+        "fastForward": [
+          0
+        ],
+        "loadTimeout": 120
+      },
+      "description": "An endless pixel-art factory on a dark asteroid field. Mine ore, lay belts, smelt, assemble and launch. Levels, upgrades and the map never end, the factory keeps delivering while you are away, and you can relocate to a fresh site with permanent bonuses.",
+      "mood": "calm, hypnotic, industrial, satisfying, retro sci-fi",
+      "music": "mellow chiptune synth ambient with soft arpeggios, steady pulse and low warm bass"
+    },
+    {
+      "slug": "marble-yard",
+      "title": "Marble Yard",
+      "repo": "levisager11-oss/Marble-Yard",
+      "dir": "Marble-Yard",
+      "ref": "claude/tender-maxwell-0k9oox",
+      "build": [],
+      "record": {
+        "serve": "game",
+        "page": "",
+        "fps": 60,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 4,
+        "fastForward": [
+          0
+        ],
+        "loadTimeout": 120
+      },
+      "description": "Everyone gets the same box of track pieces and two minutes to build a marble run: ramps, loops, funnels, jumps. Then the marbles race down it. Alone you build for the fastest time, and stars unlock new looks for your marbles: glass, galaxy, gold, with trails of fire or rainbow. Up to 8 friends can build and race in one room, and the sandbox has no clock: a yard as big and a tower as high as you like.",
+      "mood": "playful, bouncy, colourful, satisfying, a little competitive",
+      "music": "bright upbeat toy-box pop with marimba, glockenspiel, plucked bass and light claps"
     }
   ]
 }

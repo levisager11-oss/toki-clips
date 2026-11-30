@@ -91,6 +91,6 @@ if (process.argv[1] && path.basename(process.argv[1]) === 'finish.mjs') {
   const a = args(), argv = process.argv.slice(2);
   const problems = argv.flatMap((x, i) => (x === '--problem' ? [argv[i + 1]] : []));
   if (a.skip) { noteSkip(a.date, a.skip, a.why ?? 'recording failed'); process.exit(0); }
-  finish(path.resolve(a.run), { problems, uploaded: a.uploaded }).catch((e) => { console.error(e); process.exit(1); });
+  finish(path.resolve(a.run), { problems, uploaded: a.uploaded }).then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
 }
 void fs;

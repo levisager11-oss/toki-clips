@@ -82,5 +82,5 @@ export async function upload(runDir) {
 
 if (process.argv[1] && path.basename(process.argv[1]) === 'upload.mjs') {
   const a = args();
-  upload(path.resolve(a.run)).catch((e) => { console.error(e); process.exit(1); });
+  upload(path.resolve(a.run)).then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
 }

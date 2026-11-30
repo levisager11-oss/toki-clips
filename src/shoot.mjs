@@ -54,5 +54,5 @@ export async function shoot(runDir) {
 
 if (process.argv[1] && path.basename(process.argv[1]) === 'shoot.mjs') {
   const a = args();
-  shoot(path.resolve(a.run)).catch((e) => { console.error(e); process.exit(1); });
+  shoot(path.resolve(a.run)).then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
 }
