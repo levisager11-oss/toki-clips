@@ -1,6 +1,29 @@
 {
   "videos": [
     {
+      "date": "2026-11-28",
+      "game": "blocktown",
+      "games": [
+        "blocktown"
+      ],
+      "title": "Blocktown",
+      "link": "https://playtoki.app/game/blocktown",
+      "format": null,
+      "round": 1,
+      "scene": null,
+      "shots": [],
+      "hook": "WATCH IT GROW",
+      "voiceover": "Blocktown. Draw a road, and watch a town grow around it. Free to play, at play toki dot app.",
+      "note": "Made by the owner's daily post task before toki-clips existed (from the Google Doc 'Toki Marketing Log & Rezepte'); added by hand so the rotation knows.",
+      "cost": {
+        "credits": 0,
+        "usd": 0,
+        "paid": false
+      },
+      "uploaded": "posted by hand",
+      "problems": []
+    },
+    {
       "date": "2026-11-29",
       "game": "coastr",
       "games": [
@@ -12,7 +35,9 @@
       "round": 1,
       "scene": null,
       "shots": [],
-      "note": "Posted by the owner before toki-clips existed (added by hand so the rotation knows).",
+      "hook": "BUILD A THEME PARK",
+      "voiceover": "Coastr. Watch a whole theme park come alive. Free to play, at play toki dot app.",
+      "note": "Made by the owner's daily post task before toki-clips existed (from the Google Doc 'Toki Marketing Log & Rezepte'); added by hand so the rotation knows.",
       "cost": {
         "credits": 0,
         "usd": 0,
