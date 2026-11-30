@@ -29,6 +29,7 @@ export type Props = {
   end: { start: number; title: string; url: string; line1: string; line2: string; games?: string[] };
   audio: { voPieces: { src: string; from: number; to: number; at: number }[]; music?: string; musicVol: number; duckVol: number; duck: [number, number][]; sfx: { src: string; at: number; vol: number }[] };
   watermark: boolean;
+  look?: { captionBox?: boolean };
 };
 
 // ---------------------------------------------------------------- fonts
@@ -97,14 +98,14 @@ const Footage: React.FC<{ seg: Seg; local: number; fps: number }> = ({ seg, loca
 
 const stroke = (px: number) => ({ WebkitTextStroke: `${px}px ${DARK}`, paintOrder: 'stroke fill' as const });
 
-const Captions: React.FC<{ caps: Cap[]; t: number; fps: number }> = ({ caps, t, fps }) => {
+const Captions: React.FC<{ caps: Cap[]; t: number; fps: number; box?: boolean }> = ({ caps, t, fps, box }) => {
   const cap = caps.find((c) => t >= c.start && t < c.end);
   if (!cap) return null;
   const since = (t - cap.start) * fps;
   const pop = spring({ frame: since, fps, config: { damping: 11, stiffness: 260, mass: 0.6 }, from: 0.55, to: 1 });
   return (
     <div style={{ position: 'absolute', left: 90, right: 170, top: 1090, height: 330, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ transform: `scale(${pop})`, textAlign: 'center', lineHeight: 1.04, fontFamily: 'Grotesk', fontWeight: 900, fontSize: 104, textTransform: 'uppercase', letterSpacing: -1 }}>
+      <div style={{ transform: `scale(${pop})`, textAlign: 'center', lineHeight: 1.04, ...(box ? { background: 'rgba(16,19,23,0.92)', borderRadius: 30, padding: '18px 22px', boxShadow: '0 16px 50px rgba(0,0,0,0.55)' } : {}), fontFamily: 'Grotesk', fontWeight: 900, fontSize: 104, textTransform: 'uppercase', letterSpacing: -1 }}>
         {cap.words.map((w, i) => {
           const on = t >= w.start;
           const active = t >= w.start && t < w.end + 0.05;
@@ -238,7 +239,7 @@ export const Clip: React.FC<Props> = (p) => {
       ))}
       {!inEnd && p.cards.map((c, i) => <ReasonCard key={i} card={c} t={t} fps={fps} />)}
       {!inEnd && p.hook && <Hook hook={p.hook} t={t} fps={fps} />}
-      {!inEnd && <Captions caps={p.caps} t={t} fps={fps} />}
+      {!inEnd && <Captions caps={p.caps} t={t} fps={fps} box={p.look?.captionBox} />}
       {!inEnd && p.badge && <Badge badge={p.badge} t={t} />}
       {inEnd && <EndCard end={p.end} t={t} fps={fps} last={p.segs[p.segs.length - 1]} />}
       {p.watermark && !inEnd && <Watermark />}

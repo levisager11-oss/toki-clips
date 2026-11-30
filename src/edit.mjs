@@ -231,6 +231,8 @@ export function buildTimeline(o) {
     fps, duration: total, segs, caps, cards, hook, badge, end,
     audio: { voPieces, music: null, musicVol: o.voice ? 0.5 : 0.6, duckVol: 0.21, duck, sfx },
     watermark: true,
+    // Per game (games.json → video): captions on a dark box where the game has text of its own.
+    look: { captionBox: !!o.game?.video?.captionBox },
     _words: W, _beats: B,
   };
 }

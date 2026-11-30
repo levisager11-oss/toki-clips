@@ -1,6 +1,6 @@
 // Writes the video's .json, uploads both files to Drive and records the video in history.json.
 //   node src/finish.mjs --run runs/2026-12-01 [--problem "text"]...
-//   node src/finish.mjs --run runs/2026-12-01 --uploaded <drive link>   (after a connector upload)
+//   node src/finish.mjs --run runs/2026-12-01 --uploaded <drive link>   (after uploading it by hand)
 import fs from 'node:fs';
 import path from 'node:path';
 import { args, log, readJson, writeJson, ROOT } from './util.mjs';
@@ -34,6 +34,9 @@ function record(runDir, extra = {}) {
     shots: plan.shoot.map((s) => ({ game: s.game, scene: s.scene, seed: s.seed, primary: !!s.primary, timescale: s.timescale })),
     seed: plan.seed,
     hook: script.hook ?? null,
+    youtube_title: script.youtube_title ?? null,
+    description: script.description ?? null,
+    instagram_caption: script.instagram_caption ?? null,
     voiceover: produced.voiceover ?? null,
     voice: produced.voice ?? null,
     music_prompt: produced.music_prompt ?? null,
@@ -42,7 +45,7 @@ function record(runDir, extra = {}) {
     cost: { credits: produced.credits ?? 0, usd: produced.usd ?? 0, paid: !!produced.paid },
     qa: qa ? { ok: qa.ok, failed: qa.checks.filter((c) => !c.ok).map((c) => c.name), retries: script.retries ?? 0 } : null,
     drive: up.video?.link ?? extra.uploaded ?? null,
-    uploaded: up.via === 'apps-script' ? 'drive' : extra.uploaded ? 'drive (connector)' : up.via === 'connector' ? 'waiting for connector upload' : 'not uploaded',
+    uploaded: up.via === 'apps-script' ? 'drive' : extra.uploaded ? 'drive (by hand)' : 'not uploaded',
     problems,
   };
 }
@@ -71,7 +74,7 @@ export async function finish(runDir, extra = {}) {
   writeJson(path.join(runDir, name + '.json'), record(runDir, extra));
   const result = await upload(runDir);
   const entry = record(runDir, extra);
-  if (result.error && result.via !== 'connector') entry.problems.push('upload: ' + result.error);
+  if (result.error) entry.problems.push('not uploaded: ' + result.error);
   saveHistory(entry);
   writeJson(path.join(runDir, name + '.json'), entry);
   log(`history.json: ${entry.date} ${entry.title} ${entry.format}, ${entry.cost.credits} credits, ${entry.uploaded}`);

@@ -66,7 +66,10 @@ Write `runs/<date>/script.json`:
     { "say": "[excited] Blocktown. Play free on playtoki.app!" }
   ],
   "music_prompt": "Upbeat modern electronic pop instrumental for a city-building game ad: ...",
-  "music_mood": "upbeat"
+  "music_mood": "upbeat",
+  "youtube_title": "You draw the roads. The city builds itself 🏙️ #Shorts",
+  "description": "Two or three sentences of what the video shows.\n\n<Game> is ... Free, no download.\n▶ Play: https://playtoki.app/game/<slug>\n\n#tag #tag #browsergames #indiegame #Shorts",
+  "instagram_caption": "Hook line with one emoji\n\nTwo sentences.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#tag #tag #browsergames #indiegame"
 }
 ```
 
@@ -92,6 +95,10 @@ Rules:
   of the format (best-moments: driving with an early drop; hook-voiceover: lighter, room for the
   voice; fast-forward: building, accelerating; montage: upbeat, varied). Name the genre,
   instruments, tempo and "clean ending, no vocals". Never name real artists or songs.
+- **Post texts:** `youtube_title` (under 70 letters, ends with `#Shorts`, the hook idea, at most
+  one emoji), `description` (what the video shows, one line about the game, the game's link,
+  4-6 hashtags), `instagram_caption` (same idea, "link in bio" instead of a link, since Instagram
+  captions have no clickable links). Same truth rule as the voiceover.
 - Different from the last videos: look at the last 10 entries in `history.json` and do not repeat
   their hook or opening line.
 
@@ -138,14 +145,9 @@ node src/finish.mjs --run runs/<date>
 Writes `<date>_<slug>_<format>.json`, uploads it and the video to "Toki Clips" in Drive, and adds
 the video to `history.json` (cost, problems, Drive link).
 
-If `upload-result.json` says `"via": "connector"` (the uploader address is not set or failed):
-if this session has the Google Drive connector's tools, upload the two files listed there
-(`create_file`, `parentId` = the `folderId`, `disableConversionToGoogleType: true`,
-`base64Content` = the given file reference, `contentMimeType` as given), then
-`node src/finish.mjs --run runs/<date> --uploaded <the video's link>`. If there are no Drive tools
-or that fails too, the video stays unuploaded: say so clearly at the top of the report, with the
-reason from `upload-result.json` (usually: `TOKI_DRIVE_UPLOAD_URL` is not set; see
-`drive/SETUP.md`).
+If the upload fails (`upload-result.json` → `error`, usually `TOKI_DRIVE_UPLOAD_URL` is not set;
+see `drive/SETUP.md`), the video is not in Drive. Say so clearly at the top of the report. Do not
+try the Google Drive connector: it cannot carry a video.
 
 ## 8. Commit
 

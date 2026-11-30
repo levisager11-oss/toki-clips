@@ -45,6 +45,66 @@
       },
       "uploaded": "posted by hand",
       "problems": []
+    },
+    {
+      "date": "2026-11-30",
+      "game": "dos",
+      "games": [
+        "dos"
+      ],
+      "title": "Dos",
+      "link": "https://playtoki.app/game/dos",
+      "format": "best-moments",
+      "round": 1,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "dos",
+          "scene": 0,
+          "seed": 87829,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "dos",
+          "scene": 1,
+          "seed": 87830,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "dos",
+          "scene": 2,
+          "seed": 87831,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 87829,
+      "hook": "THIS CARD GAME\nFIGHTS BACK",
+      "youtube_title": "This card game fights back 🃏 #Shorts",
+      "description": "Swap hands with the leader, lock the suit, roll the dice. Charge your energy, then raise a shield, trade a card or take a turbo turn and play again.\n\nDos is a fast card game for up to six friends or against bots, right in your browser. Free, no download.\n▶ Play: https://playtoki.app/game/dos\n\n#cardgame #indiegame #browsergames #gamedev #Shorts",
+      "instagram_caption": "This card game fights back 🃏\n\nSwap hands with the leader, lock the suit, roll the dice, then shield, trade or turbo. Play with up to six friends or bots, right in your browser.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#cardgame #indiegame #browsergames #gamedev #partygames",
+      "voiceover": "[excited] This card game fights back! Swap hands with the leader. [laughs] Lock the suit. Roll the dice! [mischievously] Charge your energy... [excited] then shield, trade, or take a turbo turn! Play up to six friends, or bots, right in your browser. [excited] Dos. Play free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Upbeat chiptune-flavoured electro pop instrumental for a fast card game ad: snappy claps, playful bouncy bass, bright 8-bit lead stabs, a quick build into an energetic drop after two seconds, cheeky and competitive, 126 bpm, clean ending, no vocals",
+      "music": "music-93adadd06cc69e5fb083.mp3",
+      "length": 19.09,
+      "cost": {
+        "credits": 356,
+        "usd": 0.0578,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": null,
+      "uploaded": "not uploaded",
+      "problems": [
+        "not uploaded: TOKI_DRIVE_UPLOAD_URL is not set"
+      ]
     }
   ],
   "skipped": []

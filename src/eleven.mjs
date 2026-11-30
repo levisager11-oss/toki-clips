@@ -14,8 +14,10 @@ const API = 'https://api.elevenlabs.io';
 const CACHE = path.join(ROOT, 'runs', 'cache');
 fs.mkdirSync(CACHE, { recursive: true });
 
-export const ledger = { credits: 0, items: [] };
-const note = (what, credits, cached) => { if (!cached) ledger.credits += credits; ledger.items.push({ what, credits: cached ? 0 : credits, cached }); };
+// What this video's paid parts cost. A part taken from the cache was paid for by an earlier try of
+// the same video (a re-render after a failed check), so it still counts towards this video.
+export const ledger = { credits: 0, newCredits: 0, items: [] };
+const note = (what, credits, cached) => { ledger.credits += credits; if (!cached) ledger.newCredits += credits; ledger.items.push({ what, credits, cached }); };
 
 function headers(json = true) {
   const h = {};

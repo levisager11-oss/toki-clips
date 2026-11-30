@@ -84,7 +84,7 @@ function finish(p) {
   const plan = {
     date: p.date, format: p.format, seed: p.seed, round: p.round, timescale: p.timescale, why: p.why,
     brief: FORMATS[p.format].brief, words: FORMATS[p.format].words,
-    games: p.games.map((g) => ({ slug: g.slug, title: g.title, url: `https://playtoki.app/game/${g.slug}`, description: g.description, mood: g.mood, music: g.music, fit: g.record?.fit })),
+    games: p.games.map((g) => ({ slug: g.slug, title: g.title, url: `https://playtoki.app/game/${g.slug}`, description: g.description, mood: g.mood, music: g.music, fit: g.record?.fit, video: g.video })),
     shoot: p.shoot,
   };
   return plan;

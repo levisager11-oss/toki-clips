@@ -65,8 +65,9 @@ Then the video is made with the free fallback: no voice, captions only, music fr
   `xi-api-key`). The proxy adds it to requests; the code never sees the key. Locally,
   `ELEVENLABS_API_KEY`.
 - Drive: `TOKI_DRIVE_UPLOAD_URL`, the address of the Apps Script in `drive/Code.gs` deployed as a
-  web app in the owner's Google account. Without it the run uploads a copy under 10 MB through
-  the Google Drive connector.
+  web app in the owner's Google account (`drive/SETUP.md`). It is required: the Google Drive
+  connector cannot carry a video (a few MB per call at most), and scheduled sessions have no
+  connectors anyway.
 - `config.json`: the Toki voice, the budget, the Drive folder, video settings.
 
 ## Running by hand

@@ -55,7 +55,10 @@
       },
       "description": "A fast card game that fights back. Match suits and numbers to get rid of your cards, throw chaos cards that swap hands, lock suits or roll the dice, and charge up energy for a shield, a card trade or a turbo turn. Play online with up to 6 friends or solo against bots.",
       "mood": "fast, cheeky, competitive card-table chaos",
-      "music": "upbeat chiptune-flavoured electro pop with snappy claps and playful bass, building tension"
+      "music": "upbeat chiptune-flavoured electro pop with snappy claps and playful bass, building tension",
+      "video": {
+        "captionBox": true
+      }
     },
     {
       "slug": "popline",
@@ -109,7 +112,10 @@
       },
       "description": "You start with a Raspberry Pi in your bedroom and end with a hyperscale datacenter (and then it goes on: under the sea, to the Moon, into the multiverse, to the end of time, and back home to 127.0.0.1). Buy machines, keep power and cooling in balance, and watch your uptime. Now and then an alert fires: a DDoS attack, a full disk, a deploy on Friday afternoon. Click it away in time, or everything goes down. Sell the company, be reborn...",
       "mood": "nerdy, frantic, dry sysadmin humour, numbers going up, 3am pager panic",
-      "music": "driving synthwave / chiptune electronic with pulsing bass and blips, tension on the alerts"
+      "music": "driving synthwave / chiptune electronic with pulsing bass and blips, tension on the alerts",
+      "video": {
+        "captionBox": true
+      }
     },
     {
       "slug": "debtdrifter",

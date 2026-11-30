@@ -5,13 +5,10 @@
 // Its address is the environment variable TOKI_DRIVE_UPLOAD_URL. It opens an upload session in
 // the folder and the file goes straight to Google (any size).
 //
-// Without it: the run makes a copy under 10 MB (upload-small.mp4) and the daily session uploads
-// that and the .json with the Google Drive connector (create_file with a file reference). The
-// connector refuses anything over 10 MB, so that copy has a lower bitrate.
+// Without it nothing is uploaded: the Google Drive connector cannot carry a video (it refuses
+// anything over a few MB per call), so the run reports the video as not uploaded.
 import fs from 'node:fs';
 import path from 'node:path';
-import crypto from 'node:crypto';
-import { execFileSync } from 'node:child_process';
 import { args, log, readJson, writeJson } from './util.mjs';
 
 async function viaScript(endpoint, file, name, type) {
@@ -28,20 +25,6 @@ async function viaScript(endpoint, file, name, type) {
     if (i >= 3) throw new Error(`Drive upload ${put.status}: ${(await put.text()).slice(0, 300)}`);
     await new Promise((res) => setTimeout(res, 3000 * i));
   }
-}
-
-/** A copy that fits the connector's 10 MB limit (two-pass, so it lands just under). */
-export function smallCopy(src, dst, maxBytes = 9.6e6) {
-  const dur = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src]).toString();
-  const audio = 128e3;
-  const video = Math.floor((maxBytes * 8) / dur - audio - 60e3);
-  const log1 = path.join(path.dirname(dst), 'x264pass');
-  for (const pass of [1, 2]) {
-    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-c:v', 'libx264', '-preset', 'slow', '-b:v', String(video), '-pass', String(pass), '-passlogfile', log1,
-      ...(pass === 1 ? ['-an', '-f', 'mp4', '/dev/null'] : ['-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', dst])]);
-  }
-  for (const f of fs.readdirSync(path.dirname(dst))) if (f.startsWith('x264pass')) fs.rmSync(path.join(path.dirname(dst), f));
-  return dst;
 }
 
 export async function upload(runDir) {
@@ -61,21 +44,7 @@ export async function upload(runDir) {
       log(`upload through the Apps Script failed: ${e.message}`);
     }
   } else result.error = 'TOKI_DRIVE_UPLOAD_URL is not set';
-  if (!result.via) {
-    // Fallback for the Google Drive connector.
-    const small = smallCopy(video, path.join(runDir, 'upload-small.mp4'));
-    const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
-    result.via = 'connector';
-    result.connector = {
-      note: 'Upload these two with the Google Drive connector: create_file, parentId = the folder id, disableConversionToGoogleType = true, base64Content = the file reference.',
-      folderId: readJson(path.resolve(runDir, '..', '..', 'config.json')).drive.folderId,
-      files: [
-        { title: info.name + '.mp4', contentMimeType: 'video/mp4', base64Content: `sha256:${sha(small)}:${path.resolve(small)}`, bytes: fs.statSync(small).size },
-        { title: info.name + '.json', contentMimeType: 'application/json', base64Content: `sha256:${sha(meta)}:${path.resolve(meta)}`, bytes: fs.statSync(meta).size },
-      ],
-    };
-    log(`connector fallback ready: ${(fs.statSync(small).size / 1e6).toFixed(1)} MB copy; see upload-result.json`);
-  }
+  if (!result.via) result.via = 'none';
   writeJson(path.join(runDir, 'upload-result.json'), result);
   return result;
 }
