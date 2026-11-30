@@ -177,16 +177,19 @@ export function buildTimeline(o) {
     const dur = +(b - a).toFixed(3);
     // A beat may ask for a scene ("scene": n); otherwise the clips take turns.
     const beat = B.findIndex((x, k) => a + 0.05 >= (k === 0 ? 0 : x.start) && (k + 1 >= B.length || a + 0.05 < B[k + 1].start));
-    const want = o.script.beats[Math.max(0, beat)]?.scene;
-    const byScene = want != null ? o.clips.filter((c) => c.scene === want) : [];
-    const clip = F.clipFor ? F.clipFor(i, shots.length, o.clips) : byScene.length ? byScene[i % byScene.length] : o.clips[i % o.clips.length];
+    const bt = o.script.beats[Math.max(0, beat)] ?? {};
+    // A beat may also name its game ("game": slug), as in the montage.
+    const byScene = bt.game != null ? o.clips.filter((c) => c.game === bt.game) : bt.scene != null ? o.clips.filter((c) => c.scene === bt.scene) : [];
+    const clip = byScene.length ? byScene[i % byScene.length] : F.clipFor ? F.clipFor(i, shots.length, o.clips) : o.clips[i % o.clips.length];
     const u = used.get(clip.src) ?? []; used.set(clip.src, u);
-    const from = F.continuous ? +(Math.min(clip.seconds - dur - 0.1, 0.3 + a)).toFixed(3) : pickWindow(clip, dur, u, rnd);
+    // Fast-forward: the whole recording, sped up further to fit the shot (one shot per clip).
+    const speed = F.continuous ? Math.max(1, +((clip.seconds - 0.5) / Math.max(0.1, endStart - a)).toFixed(3)) : 1;
+    const from = F.continuous ? +(0.2 + a * speed).toFixed(3) : pickWindow(clip, dur, u, rnd);
     const trans = i === 0 ? 'zoom' : F.transitions[i % F.transitions.length];
     const punch = B.map((x) => x.start - a).filter((d) => d > 0.35 && d < dur - 0.3).map((d) => +d.toFixed(3));
     for (const mo of clip.moments ?? []) { const d = mo.t - from; if (d > 0.35 && d < dur - 0.3 && punch.length < 2) punch.push(+d.toFixed(3)); }
     const z = F.zooms[i % F.zooms.length];
-    segs.push({ src: clip.src, from, dur, start: +start.toFixed(3), trans, punch: F.punch ? punch : [], zoom: z, fit: clip.fit ?? 'cover', focusX: clip.focusX ?? 0.5, ...(F.label && (i === 0 || segs[i - 1].src !== clip.src) ? { label: F.label(i, shots.length, clip) } : {}) });
+    segs.push({ src: clip.src, from, dur, start: +start.toFixed(3), trans, ...(speed !== 1 ? { speed } : {}), punch: F.punch ? punch : [], zoom: z, fit: clip.fit ?? 'cover', focusX: clip.focusX ?? 0.5, ...(F.label && (i === 0 || segs[i - 1].src !== clip.src) ? { label: F.label(i, shots.length, clip) } : {}) });
     start += dur;
   });
   // Keep the last shot running under the end card's blur.
@@ -222,7 +225,7 @@ export function buildTimeline(o) {
   sfx.push({ src: 'sfx/chime.mp3', at: endStart + 0.08, vol: 0.6 });
   sfx.sort((a, b) => a.at - b.at);
 
-  const badge = F.badge ? F.badge(o, endStart) : null;
+  const badge = F.badge ? F.badge({ ...o, timescale: Math.round((o.timescale ?? 1) * (segs[0].speed ?? 1)) }, endStart) : null;
   const end = o.game
     ? { start: endStart, title: o.game.title, url: `playtoki.app/game/${o.game.slug}`, line1: `Play ${o.game.title} free on`, line2: 'playtoki.app' }
     : { start: endStart, title: 'Toki', url: 'playtoki.app', line1: 'All free on', line2: 'playtoki.app' };

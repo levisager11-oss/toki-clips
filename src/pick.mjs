@@ -35,12 +35,16 @@ export function pick({ date = today(), game: forceGame, format: forceFormat, ski
 
   if ((sunday && !forceGame) || forceFormat === 'montage') {
     // The games least recently featured, one scene each.
-    const lastFeatured = (g) => videos.filter((v) => (v.shots ?? []).some((s) => s.game === g.slug)).map((v) => v.date).at(-1) ?? '0000';
+    const lastFeatured = (g) => videos.filter((v) => (v.games ?? []).includes(g.slug) || v.game === g.slug || (v.shots ?? []).some((s) => s.game === g.slug)).map((v) => v.date).at(-1) ?? '0000';
     const chosen = [...enabled].sort((a, b) => lastFeatured(a).localeCompare(lastFeatured(b)) || (hashOf(a.slug + date) - hashOf(b.slug + date))).slice(0, 5);
     if (chosen.length < 2) throw new Error('a montage needs at least 2 games');
     const shoot = chosen.map((g, i) => {
       const last = lastScene(g);
-      const scene = [...Array(sceneCount(g)).keys()].sort((a, b) => last(a).localeCompare(last(b)) || a - b)[0];
+      // Four seconds need a scene that is spectacular at once: not the slow build-ups made for
+      // fast-forward (unless a game has nothing else), the one shown longest ago, then by date.
+      const all = [...Array(sceneCount(g)).keys()];
+      const quick = g.record?.montage ?? all.filter((s) => !(g.record?.fastForward ?? []).includes(s));
+      const scene = (quick.length ? quick : all).sort((a, b) => last(a).localeCompare(last(b)) || (hashOf(date + g.slug + a) - hashOf(date + g.slug + b)))[0];
       return { game: g.slug, scene, seed: seed + i, seconds: FORMATS.montage.clipSeconds, primary: true };
     });
     return finish({ date, format: 'montage', seed, games: chosen, shoot, round: null, why: 'Sunday: montage of the games least recently shown' });

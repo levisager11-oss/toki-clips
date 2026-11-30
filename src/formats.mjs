@@ -24,7 +24,7 @@ export const FORMATS = {
   'fast-forward': {
     brief: 'One whole run of the game fast-forwarded (recorded at several times speed). Few words: a hook, one or two lines reacting to what happens, then the call to action.',
     words: [20, 35],
-    shot: [6, 12],
+    shot: [30, 30], // one continuous shot
     continuous: true,
     transitions: ['cut'],
     zooms: [[1.0, 1.05], [1.05, 1.0]],

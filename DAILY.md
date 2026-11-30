@@ -90,7 +90,8 @@ Rules:
 - **The last beat is the call to action** and is spoken over the end card: for one game
   `"[excited] <Game>. Play free on playtoki.app!"`, for the montage `"All free on playtoki.app!"`.
 - **three-reasons:** three middle beats with `"card": "<max 4 words>"`, e.g. `"card": "It builds itself"`.
-- **montage:** one beat per game in the order of `plan.json` → `shoot`, each about one short line.
+- **montage:** one beat per game in the order of `plan.json` → `shoot`, each about one short line,
+  with `"game": "<slug>"` so that game is on screen while its line is spoken.
 - **Music prompt:** instrumental only, the game's `mood` and `music` from `plan.json`, the energy
   of the format (best-moments: driving with an early drop; hook-voiceover: lighter, room for the
   voice; fast-forward: building, accelerating; montage: upbeat, varied). Name the genre,
