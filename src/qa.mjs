@@ -1,0 +1,147 @@
+// Checks a finished video: format, length, black or frozen picture, loudness, voice clearly
+// above the music, what is actually said, and frame sheets (with the safe zones drawn in)
+// that the daily run looks at with its own eyes.
+//   node src/qa.mjs --run runs/2026-12-01
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { args, log, readJson, writeJson } from './util.mjs';
+import { transcribe } from './eleven.mjs';
+
+const ff = (argv) => spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...argv], { encoding: 'utf8', maxBuffer: 64 << 20 }).stderr ?? '';
+const probe = (file) => JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', file]).toString());
+
+/** Loudness (LUFS) of an audio file, or of a part of it. */
+function loudness(file, from = 0, to = null, filter = '') {
+  const out = ff(['-ss', String(from), ...(to ? ['-to', String(to)] : []), '-i', file, '-vn', '-af', `${filter ? filter + ',' : ''}ebur128=peak=true`, '-f', 'null', '-']);
+  const I = out.match(/I:\s+(-?[\d.]+) LUFS/g)?.pop()?.match(/-?[\d.]+/)?.[0];
+  const tp = out.match(/Peak:\s+(-?[\d.]+) dBFS/g)?.pop()?.match(/-?[\d.]+/)?.[0];
+  return { lufs: I != null ? +I : null, truePeak: tp != null ? +tp : null };
+}
+
+/** Short-term loudness of `file` in the windows where `mask` says the voice speaks. */
+function levelOver(file, spans, gainDb = 0) {
+  // Mean power over the spans, in dB.
+  let sum = 0, n = 0;
+  for (const [a, b] of spans) {
+    if (b - a < 0.25) continue;
+    const out = ff(['-ss', String(a), '-to', String(b), '-i', file, '-vn', '-af', 'volumedetect', '-f', 'null', '-']);
+    const m = out.match(/mean_volume: (-?[\d.]+) dB/);
+    if (m) { sum += Math.pow(10, (+m[1] + gainDb) / 10) * (b - a); n += b - a; }
+  }
+  return n ? +(10 * Math.log10(sum / n)).toFixed(1) : null;
+}
+
+function sheet(file, times, out, overlay) {
+  // One frame per time, side by side, with the time and the safe zones drawn on.
+  const parts = times.map((t, i) => `[0:v]trim=start=${t.toFixed(3)}:duration=0.05,setpts=PTS-STARTPTS,select=eq(n\\,0)${overlay ? ',' + overlay : ''},scale=270:-2,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='${t.toFixed(1)}s':x=6:y=6:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.7[f${i}]`);
+  const cols = Math.min(6, times.length), rows = Math.ceil(times.length / cols);
+  const pads = rows * cols - times.length;
+  const ins = times.map((_, i) => `[f${i}]`).join('');
+  const filler = pads ? `;color=black:s=270x480:d=0.05[pad];[pad]split=${pads}${Array.from({ length: pads }, (_, k) => `[p${k}]`).join('')}` : '';
+  const all = ins + Array.from({ length: pads }, (_, k) => `[p${k}]`).join('');
+  const graph = `${parts.join(';')}${filler};${all}xstack=inputs=${times.length + pads}:layout=${layout(cols, rows)}:fill=black[o]`;
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, '-filter_complex', graph, '-map', '[o]', '-frames:v', '1', out]);
+  return out;
+}
+function layout(cols, rows) {
+  const l = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) l.push(`${c ? Array.from({ length: c }, () => 'w0').join('+') : '0'}_${r ? Array.from({ length: r }, () => 'h0').join('+') : '0'}`);
+  return l.join('|');
+}
+
+// Where the YouTube Shorts and Instagram Reels interface covers the picture (1080x1920):
+// top bar, the action buttons on the right, title / account / caption at the bottom.
+export const UNSAFE = [
+  { name: 'top', x: 0, y: 0, w: 1080, h: 180 },
+  { name: 'right buttons', x: 920, y: 760, w: 160, h: 1160 },
+  { name: 'bottom', x: 0, y: 1500, w: 1080, h: 420 },
+];
+const SAFE_OVERLAY = UNSAFE.map((z) => `drawbox=x=${z.x}:y=${z.y}:w=${z.w}:h=${z.h}:color=red@0.28:t=fill`).join(',');
+
+export async function qa(runDir, { stt = true } = {}) {
+  const file = path.join(runDir, 'final.mp4');
+  const props = readJson(path.join(runDir, 'props.json'));
+  const produced = readJson(path.join(runDir, 'produce.json'), {});
+  const checks = [];
+  const check = (name, ok, detail) => { checks.push({ name, ok: !!ok, detail }); };
+
+  const p = probe(file);
+  const v = p.streams.find((s) => s.codec_type === 'video'), a = p.streams.find((s) => s.codec_type === 'audio');
+  const dur = +p.format.duration;
+  const fps = v ? eval(v.avg_frame_rate) : 0;
+  check('format 1080x1920 H.264', v && v.width === 1080 && v.height === 1920 && v.codec_name === 'h264', v && `${v.width}x${v.height} ${v.codec_name} ${v.pix_fmt}`);
+  check('frame rate 60 (or 30)', Math.abs(fps - 60) < 0.5 || Math.abs(fps - 30) < 0.5, `${fps.toFixed(2)} fps`);
+  check('length 15-25 s', dur >= 14.9 && dur <= 25.2, `${dur.toFixed(2)} s`);
+  check('AAC audio', a && a.codec_name === 'aac', a && `${a.codec_name} ${a.sample_rate} Hz ${Math.round(a.bit_rate / 1000)} kbps`);
+  check('video bitrate >= 8 Mbps', +p.format.bit_rate > 8e6, `${(p.format.bit_rate / 1e6).toFixed(1)} Mbps total`);
+
+  // Black or frozen picture during the gameplay.
+  const bd = ff(['-i', file, '-vf', 'blackdetect=d=0.3:pix_th=0.06', '-an', '-f', 'null', '-']);
+  const blacks = [...bd.matchAll(/black_start:([\d.]+) black_end:([\d.]+)/g)].map((m) => [+m[1], +m[2]]);
+  check('no black stretches', !blacks.length, blacks.length ? JSON.stringify(blacks) : 'none');
+  const fz = ff(['-t', String(props.end.start), '-i', file, '-vf', 'freezedetect=n=0.002:d=1.2', '-an', '-f', 'null', '-']);
+  const frozen = [...fz.matchAll(/freeze_start: ([\d.]+)/g)].map((m) => +m[1]);
+  check('no frozen gameplay (>1.2 s)', !frozen.length, frozen.length ? `frozen at ${frozen.join(', ')} s` : 'none');
+
+  // Loudness and voice over music.
+  const L = loudness(file);
+  check('loudness about -14 LUFS', L.lufs != null && Math.abs(L.lufs + 14) <= 1.5, `${L.lufs} LUFS, true peak ${L.truePeak} dBFS`);
+  check('no clipping', L.truePeak != null && L.truePeak <= -0.5, `${L.truePeak} dBFS`);
+  const musicFile = path.join(runDir, 'music.mp3'), voFile = path.join(runDir, 'vo.mp3');
+  if (props.audio.voPieces?.length && fs.existsSync(voFile) && fs.existsSync(musicFile)) {
+    // The two stems as they sit in the mix: voice at full level, music at its ducked level under it.
+    const spans = props._words.map((w) => [w.start, w.end]).reduce((acc, s) => { const l = acc.at(-1); if (l && s[0] - l[1] < 0.3) l[1] = s[1]; else acc.push([...s]); return acc; }, []);
+    const toVo = (t) => { for (const pc of props.audio.voPieces) if (t >= pc.at && t < pc.at + (pc.to - pc.from)) return t - pc.at + pc.from; return null; };
+    const voSpans = spans.map(([s, e]) => [toVo(s), toVo(e)]).filter(([s, e]) => s != null && e != null);
+    const voDb = levelOver(voFile, voSpans);
+    const musicDb = levelOver(musicFile, spans, 20 * Math.log10(props.audio.duckVol));
+    const gap = voDb != null && musicDb != null ? +(voDb - musicDb).toFixed(1) : null;
+    check('voice at least 10 dB above the music', gap != null && gap >= 10, `voice ${voDb} dB, ducked music ${musicDb} dB, gap ${gap} dB`);
+    // The music between lines should not be silent either.
+    const musicAlone = levelOver(musicFile, [[0, props.duration]], 20 * Math.log10(props.audio.musicVol));
+    check('music audible', musicAlone == null || musicAlone > -40, `${musicAlone} dB without voice`);
+  } else check('voice at least 10 dB above the music', !props.audio.voPieces?.length, 'no voice in this video');
+
+  // What is said, compared with the script.
+  let heard = null;
+  if (stt && props.audio.voPieces?.length) {
+    const wav = path.join(runDir, 'qa-audio.mp3');
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, '-vn', '-ac', '1', '-b:a', '96k', wav]);
+    try {
+      heard = await transcribe(wav);
+      const norm = (s) => s.toLowerCase().replace(/\[[^\]]*\]/g, ' ').replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter((w) => w.length > 2);
+      const want = norm(produced.voiceover ?? ''), got = new Set(norm(heard));
+      const hit = want.filter((w) => got.has(w)).length / Math.max(1, want.length);
+      check('voiceover heard as written (>= 80% of words)', hit >= 0.8, `${Math.round(hit * 100)}%: "${heard.slice(0, 300)}"`);
+    } catch (e) { check('voiceover heard as written (>= 80% of words)', false, 'could not transcribe: ' + e.message.slice(0, 200)); }
+  }
+
+  // Captions and other text inside the safe zones (from the layout in Clip.tsx).
+  const textBoxes = [{ name: 'captions', x: 90, y: 1090, w: 820, h: 330 }, { name: 'hook', x: 70, y: 330, w: 940, h: 420 }, { name: 'watermark', x: 44, y: 196, w: 360, h: 80 }, { name: 'reason cards', x: 60, y: 330, w: 860, h: 300 }];
+  const hits = textBoxes.filter((b) => UNSAFE.some((z) => b.x < z.x + z.w && b.x + b.w > z.x && b.y < z.y + z.h && b.y + b.h > z.y));
+  check('text boxes inside the safe zones', !hits.length, hits.length ? hits.map((h) => h.name).join(', ') : 'captions 1090-1420 px, hook 330-750 px, watermark top left at 196 px');
+  check('hook in the first 2 s', props.hook ? props.hook.start < 0.2 && props.hook.end <= 2.7 : props.caps[0]?.start < 1.5, props.hook ? `"${props.hook.text}" 0-${props.hook.end}s` : 'no hook text');
+  check('end card 2.4 s or longer', props.duration - props.end.start >= 2.4, `end card ${props.end.start.toFixed(2)}-${props.duration.toFixed(2)} s`);
+  check('shots 4 or more', props.segs.length >= 4 || props.segs.length >= 1 && /fast-forward/.test(produced.format ?? ''), `${props.segs.length} shots`);
+
+  // Frame sheets to look at.
+  fs.mkdirSync(path.join(runDir, 'qa'), { recursive: true });
+  const times = [0.3, 1.0, ...(props.hook ? [props.hook.end + 0.3] : []), ...props.segs.slice(1).map((s) => s.start + Math.min(0.5, s.dur / 2)), props.end.start + 0.5, props.duration - 0.4]
+    .filter((t, i, all) => t < dur - 0.05 && all.findIndex((x) => Math.abs(x - t) < 0.4) === i).slice(0, 18);
+  const sheets = [sheet(file, times, path.join(runDir, 'qa', 'frames.jpg')), sheet(file, times.filter((_, i) => i % 2 === 0).slice(0, 6), path.join(runDir, 'qa', 'safe-zones.jpg'), SAFE_OVERLAY)];
+  // Audio picture: the waveform of the mix.
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, '-filter_complex', 'showwavespic=s=1200x200:split_channels=0:colors=white', '-frames:v', '1', path.join(runDir, 'qa', 'wave.png')]);
+
+  const ok = checks.every((c) => c.ok);
+  const report = { ok, checks, heard, sheets: sheets.map((s) => path.relative(runDir, s)), wave: 'qa/wave.png' };
+  writeJson(path.join(runDir, 'qa.json'), report);
+  for (const c of checks) log(`${c.ok ? 'ok  ' : 'FAIL'} ${c.name}: ${c.detail ?? ''}`);
+  log(ok ? 'all checks passed' : `${checks.filter((c) => !c.ok).length} checks failed`);
+  return report;
+}
+
+if (process.argv[1].endsWith('qa.mjs')) {
+  const a = args();
+  qa(path.resolve(a.run), { stt: !a['no-stt'] }).catch((e) => { console.error(e); process.exit(1); });
+}

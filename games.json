@@ -1,0 +1,32 @@
+{
+  "games": [
+    {
+      "slug": "blocktown",
+      "title": "Blocktown",
+      "repo": "levisager11-oss/Blocktown",
+      "dir": "Blocktown",
+      "ref": "claude/tender-maxwell-0k9oox",
+      "build": [
+        "npm ci --no-audit --no-fund",
+        "npx vite build"
+      ],
+      "record": {
+        "serve": "dist",
+        "fps": 60,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 5,
+        "fastForward": [
+          0
+        ]
+      },
+      "mood": "cozy, optimistic, building something big",
+      "music": "bright modern lo-fi house with warm plucks and soft claps, hopeful and growing",
+      "description": "Build your own city in 3D. Draw curved roads, paint zones and watch houses, shops and towers grow. Keep traffic flowing, the power on and your citizens happy, through day and night, rain, snow and the odd flood. Play it chill with endless money, or grow from a camp to a megacity and climb the high-score lists."
+    }
+  ]
+}

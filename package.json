@@ -1,0 +1,21 @@
+{
+  "name": "toki-clips",
+  "private": true,
+  "type": "module",
+  "description": "Daily promo videos for Toki games: record, edit, voice, music, upload.",
+  "scripts": {
+    "prepare-games": "node src/prepare.mjs",
+    "record": "node src/record.mjs",
+    "pick": "node src/pick.mjs",
+    "produce": "node src/produce.mjs",
+    "qa": "node src/qa.mjs",
+    "upload": "node src/upload.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.542",
+    "@remotion/renderer": "4.0.542",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.542"
+  }
+}

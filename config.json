@@ -1,0 +1,38 @@
+{
+  "voice": {
+    "id": "IKne3meq5aSn9XLyUdCD",
+    "name": "Charlie",
+    "model": "eleven_v4"
+  },
+  "voiceCandidates": [
+    {
+      "id": "TX3LPaxmHKxFdv7VOQHJ",
+      "name": "Liam"
+    },
+    {
+      "id": "FGY2WhTYpPnrIDTdsKH5",
+      "name": "Laura"
+    },
+    {
+      "id": "IKne3meq5aSn9XLyUdCD",
+      "name": "Charlie"
+    }
+  ],
+  "budget": {
+    "monthlyUsd": 10,
+    "planUsd": 6.49,
+    "planCredits": 40000,
+    "note": "ElevenLabs Starter: $6 + tax a month for 40,000 credits, no overage. A video's cost is its credits times planUsd / planCredits."
+  },
+  "drive": {
+    "folder": "Toki Clips",
+    "folderId": "1zGGOTBfXdiAB2OvyVZ1EHExeWCVg2Kxd"
+  },
+  "timezone": "Europe/Zurich",
+  "video": {
+    "fps": 60,
+    "bitrate": "14M",
+    "audioBitrate": "320k",
+    "lufs": -14
+  }
+}

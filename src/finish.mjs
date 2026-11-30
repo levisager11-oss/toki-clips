@@ -1,0 +1,96 @@
+// Writes the video's .json, uploads both files to Drive and records the video in history.json.
+//   node src/finish.mjs --run runs/2026-12-01 [--problem "text"]...
+//   node src/finish.mjs --run runs/2026-12-01 --uploaded <drive link>   (after a connector upload)
+import fs from 'node:fs';
+import path from 'node:path';
+import { args, log, readJson, writeJson, ROOT } from './util.mjs';
+import { upload } from './upload.mjs';
+
+export function videoName(plan) {
+  const slug = plan.format === 'montage' ? 'toki' : plan.games[0].slug;
+  return `${plan.date}_${slug}_${plan.format}`;
+}
+
+function record(runDir, extra = {}) {
+  const plan = readJson(path.join(runDir, 'plan.json'));
+  const script = readJson(path.join(runDir, 'script.json'), {});
+  const produced = readJson(path.join(runDir, 'produce.json'), {});
+  const qa = readJson(path.join(runDir, 'qa.json'), null);
+  const props = readJson(path.join(runDir, 'props.json'), {});
+  const up = readJson(path.join(runDir, 'upload-result.json'), {});
+  const problems = [...(produced.problems ?? []), ...(script.problems ?? []), ...(extra.problems ?? [])];
+  for (const c of plan.clips ?? []) if (!c.ok) problems.push(`recording ${c.game} scene ${c.scene}: ${c.error}`);
+  if (qa && !qa.ok) problems.push(...qa.checks.filter((c) => !c.ok).map((c) => `check failed: ${c.name} (${c.detail})`));
+  const game = plan.games[0];
+  return {
+    date: plan.date,
+    game: plan.format === 'montage' ? null : game.slug,
+    games: plan.games.map((g) => g.slug),
+    title: plan.format === 'montage' ? 'Toki montage' : game.title,
+    link: plan.format === 'montage' ? 'https://playtoki.app' : game.url,
+    format: plan.format,
+    round: plan.round,
+    scene: plan.shoot.find((s) => s.primary)?.scene,
+    shots: plan.shoot.map((s) => ({ game: s.game, scene: s.scene, seed: s.seed, primary: !!s.primary, timescale: s.timescale })),
+    seed: plan.seed,
+    hook: script.hook ?? null,
+    voiceover: produced.voiceover ?? null,
+    voice: produced.voice ?? null,
+    music_prompt: produced.music_prompt ?? null,
+    music: produced.music ?? null,
+    length: props.duration ? +props.duration.toFixed(2) : null,
+    cost: { credits: produced.credits ?? 0, usd: produced.usd ?? 0, paid: !!produced.paid },
+    qa: qa ? { ok: qa.ok, failed: qa.checks.filter((c) => !c.ok).map((c) => c.name), retries: script.retries ?? 0 } : null,
+    drive: up.video?.link ?? extra.uploaded ?? null,
+    uploaded: up.via === 'apps-script' ? 'drive' : extra.uploaded ? 'drive (connector)' : up.via === 'connector' ? 'waiting for connector upload' : 'not uploaded',
+    problems,
+  };
+}
+
+function saveHistory(entry) {
+  const file = path.join(ROOT, 'history.json');
+  const h = readJson(file, { videos: [], skipped: [] });
+  h.videos = h.videos.filter((v) => !(v.date === entry.date));
+  h.videos.push(entry);
+  h.videos.sort((a, b) => a.date.localeCompare(b.date));
+  writeJson(file, h);
+}
+
+export async function finish(runDir, extra = {}) {
+  const plan = readJson(path.join(runDir, 'plan.json'));
+  const name = videoName(plan);
+  writeJson(path.join(runDir, 'upload.json'), { name });
+  if (extra.uploaded) {
+    const entry = record(runDir, extra);
+    saveHistory(entry);
+    writeJson(path.join(runDir, name + '.json'), entry);
+    log(`history updated: ${name} at ${extra.uploaded}`);
+    return entry;
+  }
+  // The .json that goes next to the video.
+  writeJson(path.join(runDir, name + '.json'), record(runDir, extra));
+  const result = await upload(runDir);
+  const entry = record(runDir, extra);
+  if (result.error && result.via !== 'connector') entry.problems.push('upload: ' + result.error);
+  saveHistory(entry);
+  writeJson(path.join(runDir, name + '.json'), entry);
+  log(`history.json: ${entry.date} ${entry.title} ${entry.format}, ${entry.cost.credits} credits, ${entry.uploaded}`);
+  return entry;
+}
+
+/** A game that could not be recorded today. */
+export function noteSkip(date, game, why) {
+  const file = path.join(ROOT, 'history.json');
+  const h = readJson(file, { videos: [], skipped: [] });
+  h.skipped = (h.skipped ?? []).filter((s) => !(s.date === date && s.game === game));
+  h.skipped.push({ date, game, why });
+  writeJson(file, h);
+}
+
+if (process.argv[1].endsWith('finish.mjs')) {
+  const a = args(), argv = process.argv.slice(2);
+  const problems = argv.flatMap((x, i) => (x === '--problem' ? [argv[i + 1]] : []));
+  if (a.skip) { noteSkip(a.date, a.skip, a.why ?? 'recording failed'); process.exit(0); }
+  finish(path.resolve(a.run), { problems, uploaded: a.uploaded }).catch((e) => { console.error(e); process.exit(1); });
+}
+void fs;
