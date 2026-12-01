@@ -265,7 +265,7 @@
       "title": "Wattage",
       "repo": "KIYeager/Wattage",
       "dir": "Wattage",
-      "ref": "claude/vibrant-curie-mf3tam",
+      "ref": "main",
       "build": [],
       "record": {
         "serve": ".",
