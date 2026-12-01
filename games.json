@@ -259,6 +259,36 @@
       "description": "Everyone gets the same box of track pieces and two minutes to build a marble run: ramps, loops, funnels, jumps. Then the marbles race down it. Alone you build for the fastest time, and stars unlock new looks for your marbles: glass, galaxy, gold, with trails of fire or rainbow. Up to 8 friends can build and race in one room, and the sandbox has no clock: a yard as big and a tower as high as you like.",
       "mood": "playful, bouncy, colourful, satisfying, a little competitive",
       "music": "bright upbeat toy-box pop with marimba, glockenspiel, plucked bass and light claps"
+    },
+    {
+      "slug": "wattage",
+      "title": "Wattage",
+      "repo": "KIYeager/Wattage",
+      "dir": "Wattage",
+      "ref": "claude/vibrant-curie-mf3tam",
+      "build": [],
+      "record": {
+        "serve": ".",
+        "page": "",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 5,
+        "fastForward": [
+          0
+        ],
+        "loadTimeout": 120,
+        "query": {
+          "pr": "1.5"
+        }
+      },
+      "description": "A first-person power-empire sim. The AI boom has eaten the grid and Grimcoal's smoky coal plant runs the town. Start with empty pockets, pick up litter, buy a salvaged solar panel and sell your first watts. Build wind turbines, sun trackers and batteries, run cables on power poles, knock on doors to win customers and ride out storms until the last smokestack goes cold. Then take the train to two more towns, launch your own rockets and walk on the Moon and Mars.",
+      "mood": "hopeful underdog to power empire, satisfying growth, scrappy and a little cheeky",
+      "music": "upbeat electronic indie pop with bright synth plucks, a driving beat and a warm build, hopeful and energetic"
     }
   ]
 }
