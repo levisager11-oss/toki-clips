@@ -46,7 +46,11 @@ to follow what happens, so:
   and a QR code to the game's page for people watching on a TV or computer (about 30% of Shorts
   watch time). A full-screen card is where viewers swipe; a video that is watched to its last
   frame, and loops, is ranked higher. The QR is built in `qrFor` and drawn in `EndPanel`.
-- Captions word by word, reason cards, sound effects on what is seen, music ducked under the voice.
+- **A calm picture.** Captions are one line low in the frame, clear of the action, split into
+  even lines ("you build / the track", never "you build the / track"), with the spoken word in
+  yellow. Nothing is tilted or bounces, there are no flashes, framings differ only a little, and
+  the few sound effects are quiet. The game is what the viewer should look at.
+- Reason cards, music ducked under the voice.
 
 **Why Remotion for the edit:** animated captions, punch-ins, transitions and the panel are
 plain React and CSS, timed to the exact frame, rendered by headless Chrome. ffmpeg alone would

@@ -1,7 +1,7 @@
 // The timeline the edit builds: one continuous take per beat, in the place the script names.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildTimeline } from '../src/edit.mjs';
+import { buildTimeline, captionChunks } from '../src/edit.mjs';
 import { FORMATS } from '../src/formats.mjs';
 
 const clip = (scene, o = {}) => ({ src: `raw-g-s${scene}.mp4`, scene, seconds: 22, game: 'g', title: 'Game', motion: Array.from({ length: 220 }, (_, i) => (i * 7) % 13), moments: [{ t: 6, kind: 'go' }], ...o });
@@ -120,4 +120,15 @@ test('a recording shorter than its take is slowed, never read past its end', () 
     const p = build(format, s, clips);
     p.segs.forEach((seg, i) => assert.ok(seg.from + seg.dur * (seg.speed ?? 1) <= seconds + 0.01, `${format}: shot ${i} runs to ${(seg.from + seg.dur * (seg.speed ?? 1)).toFixed(2)} of ${seconds}s`));
   }
+});
+
+test('captions are one even line each, split at punctuation', () => {
+  const words = (text) => { let t = 0; return text.split(' ').map((w) => ({ text: w, show: w.replace(/[,.;:]+$/, ''), start: (t += 0.3), end: t + 0.25 })); };
+  const lines = (text) => captionChunks(words(text), 0, 99).map((c) => c.words.map((w) => w.text).join(' '));
+  assert.deepEqual(lines('You build the track, piece by piece.'), ['You build', 'the track', 'piece by piece']);
+  assert.deepEqual(lines('and the first one home wins!'), ['and the first', 'one home wins!']);
+  assert.deepEqual(lines('Down the drop, through the hoop...'), ['Down the drop', 'through the hoop']);
+  // A word too long for a line still gets one to itself.
+  assert.deepEqual(lines('Supercalifragilistic marbles'), ['Supercalifragilistic', 'marbles']);
+  for (const l of lines('I made a game about racing marbles and it took me quite a while to get right')) assert.ok(l.length <= 16 && l.split(' ').length <= 3, l);
 });

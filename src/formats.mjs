@@ -2,16 +2,17 @@
 // src/edit.mjs. `brief` is what the daily run reads before writing the script.
 //
 // Every beat of the script gets one continuous take of footage (src/edit.mjs). `shot` says how
-// often a take changes framing (`zooms`: wide, punched in...) and `transitions` what marks a jump
-// in time or place between beats: 'cut', 'zoom' (a quick push in) or 'flash'. Nothing here may
-// move the picture off its edges: a frame that shows the background reads as a glitch.
+// often a take changes framing (`zooms`: wide, a little closer...) and `transitions` what marks a
+// jump in time or place between beats: 'cut' or 'zoom' (a short push in). The look is calm on
+// purpose: no flashes, no big jumps in size, so the game is what the viewer looks at. Nothing
+// here may move the picture off its edges: a frame that shows the background reads as a glitch.
 export const FORMATS = {
   'best-moments': {
     brief: 'One run, one payoff. Open on the payoff for a second, then tell how it got there in 2 to 4 short first-person lines, in the order it happens on screen, and end on the payoff again or what comes after it. Mostly picture, little talk.',
     words: [28, 48],
     shot: [1.2, 2.0],
-    transitions: ['cut', 'zoom', 'cut', 'flash'],
-    zooms: [[1.0, 1.05], [1.17, 1.22], [1.06, 1.1], [1.2, 1.15]],
+    transitions: ['cut', 'zoom', 'cut', 'cut'],
+    zooms: [[1.0, 1.04], [1.12, 1.15], [1.04, 1.07], [1.14, 1.11]],
     punch: true,
     scenes: 3,
     clipSeconds: 22,
@@ -21,7 +22,7 @@ export const FORMATS = {
     words: [42, 62],
     shot: [2.2, 3.4],
     transitions: ['cut', 'zoom', 'cut', 'cut'],
-    zooms: [[1.0, 1.06], [1.15, 1.2], [1.05, 1.0]],
+    zooms: [[1.0, 1.05], [1.11, 1.14], [1.05, 1.0]],
     punch: true,
     scenes: 2,
     clipSeconds: 30,
@@ -43,8 +44,8 @@ export const FORMATS = {
     brief: '"3 things I put in <game>": a hook, then three beats each with a short card text (max 4 words) and one spoken first-person line, then the question and the call to action. Each thing must be true and on screen while it is said.',
     words: [42, 62],
     shot: [1.6, 2.6],
-    transitions: ['zoom', 'cut', 'flash', 'cut'],
-    zooms: [[1.0, 1.06], [1.16, 1.2], [1.06, 1.0]],
+    transitions: ['zoom', 'cut', 'cut', 'zoom'],
+    zooms: [[1.0, 1.05], [1.12, 1.15], [1.05, 1.0]],
     punch: true,
     scenes: 3,
     clipSeconds: 24,
@@ -53,8 +54,8 @@ export const FORMATS = {
     brief: 'Sunday montage of 4 to 5 Toki games I made, about 4 seconds each with the game name on screen. Hook, one short first-person line per game (in the same order), the question "which one would you play first?", then "All free on playtoki.app".',
     words: [32, 52],
     shot: [1.6, 2.4],
-    transitions: ['zoom', 'flash', 'cut', 'zoom'],
-    zooms: [[1.0, 1.06], [1.14, 1.18]],
+    transitions: ['zoom', 'cut', 'zoom', 'cut'],
+    zooms: [[1.0, 1.05], [1.1, 1.13]],
     punch: false,
     scenes: 1,
     clipSeconds: 10,

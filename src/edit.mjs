@@ -31,15 +31,36 @@ export function wordsFrom(alignment) {
   return words.map((w) => ({ ...w, show: w.text.replace(/^[\s"'“(…-]+|[\s"'”),.;:…-]+$/g, '').replace(/\.\.\.$/, '') })).filter((w) => w.show);
 }
 
-/** Groups words into caption chunks of up to 3 words / 16 letters, broken at punctuation. */
+// A caption is one line: at most this many letters (it has to fit the width at a size that
+// reads on a phone) and words.
+const CAP_LETTERS = 16, CAP_WORDS = 3;
+
+/**
+ * Splits a phrase into the fewest lines that fit, as even in length as they can be: "you build
+ * the track" becomes "you build / the track", never "you build the / track".
+ */
+function balance(ws) {
+  const len = (a, b) => ws.slice(a, b).reduce((n, w) => n + w.show.length, 0) + (b - a - 1);
+  const n = ws.length, best = Array(n + 1).fill(null);
+  best[n] = { lines: 0, sq: 0, next: n };
+  for (let i = n - 1; i >= 0; i--) for (let j = i + 1; j <= Math.min(n, i + CAP_WORDS); j++) {
+    if (j - i > 1 && len(i, j) > CAP_LETTERS) break;
+    const c = { lines: 1 + best[j].lines, sq: len(i, j) ** 2 + best[j].sq, next: j };
+    if (!best[i] || c.lines < best[i].lines || (c.lines === best[i].lines && c.sq < best[i].sq)) best[i] = c;
+  }
+  const out = [];
+  for (let i = 0; i < n; i = best[i].next) out.push(ws.slice(i, best[i].next));
+  return out;
+}
+
+/** Groups words into one-line captions: phrases end at punctuation or a pause, long ones are split evenly. */
 export function captionChunks(words, from, to) {
   const caps = [];
   let cur = [];
-  const flush = () => { if (cur.length) caps.push(cur); cur = []; };
+  const flush = () => { if (cur.length) caps.push(...balance(cur)); cur = []; };
   for (const w of words) {
     if (w.start < from - 0.02 || w.start >= to) continue;
-    const len = cur.reduce((n, x) => n + x.show.length + 1, 0);
-    if (cur.length >= 3 || len + w.show.length > 16 || (cur.length && w.start - cur.at(-1).end > 0.45)) flush();
+    if (cur.length && w.start - cur.at(-1).end > 0.45) flush();
     cur.push(w);
     if (/[.!?,:;…]$/.test(w.text)) flush();
   }
@@ -144,7 +165,7 @@ export function buildTimeline(o) {
     let t = 0.2;
     for (const b of sb) {
       const n = b.say.replace(/\[[^\]]*\]/g, '').split(/\s+/).filter(Boolean);
-      const ws = n.map((x, i) => ({ text: x, show: x.replace(/[,.;:]+$/, ''), start: t + i * 0.32, end: t + i * 0.32 + 0.3 }));
+      const ws = n.map((x, i) => ({ text: x, show: x.replace(/[,.;:]+$/, ''), start: t + i * 0.32, end: t + i * 0.32 + 0.26 }));
       words.push(...ws);
       beats.push({ start: t, end: t + n.length * 0.32 });
       t += n.length * 0.32 + 0.35;
@@ -278,14 +299,14 @@ export function buildTimeline(o) {
   const cards = [];
   sb.forEach((b, i) => { if (b.card) cards.push({ kind: 'reason', n: cards.length + 1, text: b.card, start: +B[i].start.toFixed(3), end: +Math.min(i + 1 < B.length - 1 ? B[i + 1].start : endStart, ask ? ask.start : Infinity).toFixed(3) }); });
 
-  // Sound effects: few, and each on something the viewer sees.
+  // Sound effects: few and quiet, each on something the viewer sees. A push in on a big moment
+  // has no sound of its own: the music carries it.
   const sfx = [];
-  if (hook) sfx.push({ src: 'sfx/slam.mp3', at: 0.02, vol: 0.4 });
+  if (hook) sfx.push({ src: 'sfx/pop.mp3', at: 0.02, vol: 0.4 });
   segs.forEach((s, i) => {
     if (i === 0) return;
-    if (s.trans === 'zoom') sfx.push({ src: i % 2 ? 'sfx/whoosh.mp3' : 'sfx/whoosh2.mp3', at: s.start - 0.1, vol: 0.34 });
-    if (s.trans === 'flash') sfx.push({ src: 'sfx/impact.mp3', at: s.start, vol: 0.3 });
-    for (const p of s.punch ?? []) sfx.push({ src: 'sfx/impact.mp3', at: s.start + p, vol: 0.22 });
+    if (s.trans === 'zoom') sfx.push({ src: i % 2 ? 'sfx/whoosh.mp3' : 'sfx/whoosh2.mp3', at: s.start - 0.1, vol: 0.26 });
+    if (s.trans === 'flash') sfx.push({ src: 'sfx/impact.mp3', at: s.start, vol: 0.26 });
   });
   for (const c of cards) sfx.push({ src: 'sfx/pop.mp3', at: c.start, vol: 0.5 });
   if (ask) sfx.push({ src: 'sfx/pop.mp3', at: ask.start, vol: 0.45 });

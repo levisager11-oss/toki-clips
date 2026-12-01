@@ -55,17 +55,17 @@ const Footage: React.FC<{ seg: Seg; local: number; fps: number }> = ({ seg, loca
   const t = local / fps;
   const [z0, z1] = seg.zoom ?? [1.0, 1.06];
   let scale = interpolate(t, [0, seg.dur], [z0, z1], { ...clamp, easing: Easing.inOut(Easing.quad) });
-  // Punch-ins: a quick zoom on a beat that settles back a little.
+  // A big moment: a small push in that settles back.
   for (const p of seg.punch ?? []) {
     const d = t - p;
-    if (d >= 0 && d < 0.6) scale *= 1 + 0.14 * Math.exp(-d * 5) * Math.min(1, d * 30);
+    if (d >= 0 && d < 0.8) scale *= 1 + 0.07 * Math.exp(-d * 4) * Math.min(1, d * 12);
   }
   // Marks of a jump in time or place. The picture never leaves its edges (scale stays at 1 or
   // above, no sideways move): a frame that shows the background reads as a glitch.
   let blur = 0, flash = 0;
   const tin = seg.trans ?? 'cut';
-  if (tin === 'zoom' && t < 0.16) { const k = 1 - t / 0.16; scale *= 1 + k * k * 0.3; blur = k * k * 10; }
-  if (tin === 'flash' && t < 0.14) flash = 1 - t / 0.14;
+  if (tin === 'zoom' && t < 0.2) { const k = 1 - t / 0.2; scale *= 1 + k * k * 0.14; blur = k * k * 6; }
+  if (tin === 'flash' && t < 0.12) flash = 1 - t / 0.12;
   const video = (
     <OffthreadVideo src={staticFile(seg.src)} trimBefore={Math.round(seg.from * fps)} playbackRate={seg.speed ?? 1} muted
       style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${(seg.focusX ?? 0.5) * 100}% 50%` }} />
@@ -82,7 +82,7 @@ const Footage: React.FC<{ seg: Seg; local: number; fps: number }> = ({ seg, loca
       ) : (
         <AbsoluteFill style={{ transform: `scale(${scale})`, filter: blur ? `blur(${blur}px)` : undefined }}>{video}</AbsoluteFill>
       )}
-      {flash > 0 && <AbsoluteFill style={{ backgroundColor: 'white', opacity: flash * 0.6 }} />}
+      {flash > 0 && <AbsoluteFill style={{ backgroundColor: 'white', opacity: flash * 0.35 }} />}
       {/* A soft dark edge at top and bottom keeps text readable on bright footage. */}
       <AbsoluteFill style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.35) 100%)' }} />
     </AbsoluteFill>
@@ -93,23 +93,25 @@ const Footage: React.FC<{ seg: Seg; local: number; fps: number }> = ({ seg, loca
 
 const stroke = (px: number) => ({ WebkitTextStroke: `${px}px ${DARK}`, paintOrder: 'stroke fill' as const });
 
+// One calm line low in the picture, clear of the action: the whole line is there at once and
+// the word being spoken is yellow. No bounce, no tilt.
 const Captions: React.FC<{ caps: Cap[]; t: number; fps: number; box?: boolean }> = ({ caps, t, fps, box }) => {
   const cap = caps.find((c) => t >= c.start && t < c.end);
   if (!cap) return null;
   const since = (t - cap.start) * fps;
-  const pop = spring({ frame: since, fps, config: { damping: 11, stiffness: 260, mass: 0.6 }, from: 0.55, to: 1 });
+  const k = interpolate(since, [0, 5], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  // Grotesk 900 runs about 0.68 em per capital and the line has to fit in 800 px. Every line of
+  // up to 16 letters (the longest src/edit.mjs makes, bar a single long word) has the same size.
+  const letters = cap.words.reduce((n, w) => n + w.text.length, 0) + cap.words.length - 1;
+  const size = Math.max(48, Math.min(74, Math.floor(800 / (0.68 * letters))));
   return (
-    <div style={{ position: 'absolute', left: 90, right: 170, top: 1090, height: 330, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ transform: `scale(${pop})`, textAlign: 'center', lineHeight: 1.04, ...(box ? { background: 'rgba(16,19,23,0.92)', borderRadius: 30, padding: '18px 22px', boxShadow: '0 16px 50px rgba(0,0,0,0.55)' } : {}), fontFamily: 'Grotesk', fontWeight: 900, fontSize: 104, textTransform: 'uppercase', letterSpacing: -1 }}>
-        {cap.words.map((w, i) => {
-          const on = t >= w.start;
-          const active = t >= w.start && t < w.end + 0.05;
-          return (
-            <span key={i} style={{ color: active ? YELLOW : on ? 'white' : 'rgba(255,255,255,0.55)', ...stroke(14), display: 'inline-block', margin: '0 0.17em', transform: active ? 'scale(1.08) rotate(-1deg)' : undefined, textShadow: '0 8px 24px rgba(0,0,0,0.45)' }}>
-              {w.text}
-            </span>
-          );
-        })}
+    <div style={{ position: 'absolute', left: 90, right: 170, top: 1250, height: 170, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ opacity: k, transform: `translateY(${(1 - k) * 14}px)`, whiteSpace: 'nowrap', lineHeight: 1, ...(box ? { background: 'rgba(16,19,23,0.92)', borderRadius: 26, padding: '20px 30px', boxShadow: '0 16px 50px rgba(0,0,0,0.55)' } : {}), fontFamily: 'Grotesk', fontWeight: 900, fontSize: size, textTransform: 'uppercase', letterSpacing: -0.5 }}>
+        {cap.words.map((w, i) => (
+          <span key={i} style={{ color: t >= w.start && t < w.end + 0.05 ? YELLOW : 'white', ...stroke(9), display: 'inline-block', margin: '0 0.14em', textShadow: '0 4px 18px rgba(0,0,0,0.5)' }}>
+            {w.text}
+          </span>
+        ))}
       </div>
     </div>
   );
@@ -130,21 +132,19 @@ export function twoLines(text: string, min = 14): string[] {
 const Hook: React.FC<{ hook: NonNullable<Props['hook']>; t: number; fps: number }> = ({ hook, t, fps }) => {
   if (t < hook.start || t >= hook.end) return null;
   const f = (t - hook.start) * fps;
-  // A small pop, readable from frame 1 (the frame the feed shows first): no big slam or shake.
-  const pop = spring({ frame: f, fps, config: { damping: 12, stiffness: 260, mass: 0.6 }, from: 1.1, to: 1 });
+  // Readable from frame 1 (the frame the feed shows first): it only settles a little.
+  const pop = spring({ frame: f, fps, config: { damping: 16, stiffness: 240, mass: 0.6 }, from: 1.05, to: 1 });
   const out = interpolate(t, [hook.end - 0.15, hook.end], [1, 0], clamp);
   // Where the captions sit (they are hidden while the hook shows), so the gameplay above stays
-  // free. Two lines, as big as they fit: Grotesk 900 runs about 0.7 em per capital and a line
-  // (text + 60 px padding) has to fit in 840 px.
+  // free. One yellow card, two lines, as big as they fit: Grotesk 900 runs about 0.7 em per
+  // capital and a line (text + 68 px padding) has to fit in 840 px.
   const lines = twoLines(hook.text.toUpperCase().split('\n').map((l) => l.trim()).filter(Boolean).join(' '));
   const size = Math.max(48, Math.min(100, Math.floor(770 / (0.7 * Math.max(...lines.map((l) => l.length))))));
   return (
-    <div style={{ position: 'absolute', left: 70, right: 170, top: 1090, height: 330, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, opacity: out, transform: `scale(${pop})` }}>
-      {lines.map((l, i) => (
-        <div key={i} style={{ background: i % 2 ? 'white' : YELLOW, color: DARK, fontFamily: 'Grotesk', fontWeight: 900, fontSize: size, lineHeight: 1.05, padding: '12px 30px', borderRadius: 20, textAlign: 'center', whiteSpace: 'nowrap', boxShadow: '0 14px 40px rgba(0,0,0,0.45)', transform: `rotate(${i % 2 ? 1 : -1}deg)` }}>
-          {l}
-        </div>
-      ))}
+    <div style={{ position: 'absolute', left: 70, right: 170, top: 1090, height: 330, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: out, transform: `scale(${pop})` }}>
+      <div style={{ background: YELLOW, color: DARK, fontFamily: 'Grotesk', fontWeight: 900, fontSize: size, lineHeight: 1.08, padding: '22px 34px', borderRadius: 30, textAlign: 'center', boxShadow: '0 14px 40px rgba(0,0,0,0.4)' }}>
+        {lines.map((l, i) => <div key={i} style={{ whiteSpace: 'nowrap' }}>{l}</div>)}
+      </div>
     </div>
   );
 };
@@ -184,11 +184,11 @@ const Watermark: React.FC = () => (
 const AskCard: React.FC<{ ask: NonNullable<Props['ask']>; t: number; fps: number }> = ({ ask, t, fps }) => {
   if (t < ask.start || t >= ask.end) return null;
   const f = (t - ask.start) * fps;
-  const pop = spring({ frame: f, fps, config: { damping: 11, stiffness: 220, mass: 0.7 }, from: 0.4, to: 1 });
+  const pop = spring({ frame: f, fps, config: { damping: 15, stiffness: 220, mass: 0.7 }, from: 0.6, to: 1 });
   const lines = twoLines(ask.text, 18);
   const size = Math.max(46, Math.min(78, Math.floor(700 / (0.56 * Math.max(...lines.map((l) => l.length))))));
   return (
-    <div style={{ position: 'absolute', left: 60, right: 160, top: 320, display: 'flex', justifyContent: 'center', transform: `scale(${pop}) rotate(-1.5deg)`, transformOrigin: '85% 100%' }}>
+    <div style={{ position: 'absolute', left: 60, right: 160, top: 320, display: 'flex', justifyContent: 'center', transform: `scale(${pop})`, transformOrigin: '85% 100%' }}>
       <div style={{ position: 'relative', background: 'white', color: DARK, fontFamily: 'Grotesk', fontWeight: 900, fontSize: size, lineHeight: 1.08, padding: '26px 36px', borderRadius: 34, textAlign: 'center', boxShadow: '0 16px 50px rgba(0,0,0,0.5)' }}>
         {lines.map((l, i) => <div key={i} style={{ whiteSpace: 'nowrap' }}>{l}</div>)}
         <div style={{ position: 'absolute', right: 70, bottom: -34, width: 0, height: 0, borderLeft: '10px solid transparent', borderRight: '44px solid transparent', borderTop: '40px solid white' }} />

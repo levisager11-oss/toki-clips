@@ -196,8 +196,9 @@ Read tool and check, beyond what `qa.json` says:
 - **every frame shows what its caption says** (the frames are taken a moment after each cut):
   if the caption reads "through the hoop" and there is no hoop, fix that beat's `"at"`;
 - the story can be followed with the sound off: each shot leads to the next, nothing jumps back;
-- captions are big, readable, never cut off, never on top of the hook, and sit outside the red
-  areas in `safe-zones.jpg` (red = where YouTube / Instagram put their buttons and text);
+- captions are one calm line low in the picture, readable, never cut off, never on top of the
+  hook, and sit outside the red areas in `safe-zones.jpg` (red = where YouTube / Instagram put
+  their buttons and text); the picture looks tidy: nothing tilted, flashing or piled up;
 - the Toki logo + @playtokiapp is small in the top left on every frame;
 - no black, empty or blurred frames anywhere, including right at the cuts;
 - the ending: the gameplay is still moving and sharp, the question bubble is at the top, the

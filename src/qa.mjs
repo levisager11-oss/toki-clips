@@ -119,9 +119,9 @@ export async function qa(runDir, { stt = true } = {}) {
   }
 
   // Captions and other text inside the safe zones (from the layout in Clip.tsx).
-  const textBoxes = [{ name: 'call to action panel', x: 60, y: 1075, w: 840, h: 360 }, { name: 'captions', x: 90, y: 1090, w: 820, h: 330 }, { name: 'hook', x: 70, y: 1090, w: 840, h: 330 }, { name: 'watermark', x: 44, y: 196, w: 360, h: 80 }, { name: 'reason cards, question, game name', x: 44, y: 300, w: 876, h: 330 }];
+  const textBoxes = [{ name: 'call to action panel', x: 60, y: 1075, w: 840, h: 360 }, { name: 'captions', x: 90, y: 1250, w: 820, h: 170 }, { name: 'hook', x: 70, y: 1090, w: 840, h: 330 }, { name: 'watermark', x: 44, y: 196, w: 360, h: 80 }, { name: 'reason cards, question, game name', x: 44, y: 300, w: 876, h: 330 }];
   const hits = textBoxes.filter((b) => UNSAFE.some((z) => b.x < z.x + z.w && b.x + b.w > z.x && b.y < z.y + z.h && b.y + b.h > z.y));
-  check('text boxes inside the safe zones', !hits.length, hits.length ? hits.map((h) => h.name).join(', ') : 'captions and hook 1090-1420 px, panel 1075-1435 px, cards 300-630 px, watermark top left at 196 px');
+  check('text boxes inside the safe zones', !hits.length, hits.length ? hits.map((h) => h.name).join(', ') : 'captions 1250-1420 px, hook 1090-1420 px, panel 1075-1435 px, cards 300-630 px, watermark top left at 196 px');
   check('hook in the first 2 s', props.hook ? props.hook.start < 0.2 && props.hook.end <= 2.7 : props.caps[0]?.start < 1.5, props.hook ? `"${props.hook.text}" 0-${props.hook.end}s` : 'no hook text');
   if (props.hook) {
     const h = props.hook.text.split('\n').map((l) => l.trim()).filter(Boolean).join(' ');
