@@ -1,6 +1,8 @@
 // Writes the video's .json, uploads both files to Drive and records the video in history.json.
 //   node src/finish.mjs --run runs/2026-12-01 [--problem "text"]...
 //   node src/finish.mjs --run runs/2026-12-01 --uploaded <drive link>   (after uploading it by hand)
+//   node src/finish.mjs --run runs/x --by-hand [--note "text"]          (an extra video the owner posts
+//                                                                        himself: recorded, not uploaded)
 import fs from 'node:fs';
 import path from 'node:path';
 import { args, log, readJson, writeJson, ROOT } from './util.mjs';
@@ -33,6 +35,7 @@ function record(runDir, extra = {}) {
     scene: plan.shoot.find((s) => s.primary)?.scene,
     shots: plan.shoot.map((s) => ({ game: s.game, scene: s.scene, seed: s.seed, primary: !!s.primary, timescale: s.timescale })),
     seed: plan.seed,
+    ...(extra.note ?? script.note ? { note: extra.note ?? script.note } : {}),
     hook: script.hook ?? null,
     question: script.question ?? null,
     pinned_comment: script.pinned_comment ?? null,
@@ -55,7 +58,9 @@ function record(runDir, extra = {}) {
 function saveHistory(entry) {
   const file = path.join(ROOT, 'history.json');
   const h = readJson(file, { videos: [], skipped: [] });
-  h.videos = h.videos.filter((v) => !(v.date === entry.date));
+  // One entry per day and game: finishing a video again replaces it, an extra video of another
+  // game on the same day is kept next to it.
+  h.videos = h.videos.filter((v) => !(v.date === entry.date && (v.game ?? null) === (entry.game ?? null)));
   h.videos.push(entry);
   h.videos.sort((a, b) => a.date.localeCompare(b.date));
   writeJson(file, h);
@@ -65,6 +70,14 @@ export async function finish(runDir, extra = {}) {
   const plan = readJson(path.join(runDir, 'plan.json'));
   const name = videoName(plan);
   writeJson(path.join(runDir, 'upload.json'), { name });
+  if (extra.byHand) {
+    // Not in Drive: the owner has the file and posts it himself. The rotation still has to know.
+    const entry = { ...record(runDir, extra), drive: null, uploaded: 'posted by hand' };
+    saveHistory(entry);
+    writeJson(path.join(runDir, name + '.json'), entry);
+    log(`history updated: ${name}, posted by hand`);
+    return entry;
+  }
   if (extra.uploaded) {
     const entry = record(runDir, extra);
     saveHistory(entry);
@@ -98,5 +111,5 @@ if (process.argv[1] && path.basename(process.argv[1]) === 'finish.mjs') {
   const a = args(), argv = process.argv.slice(2);
   const problems = argv.flatMap((x, i) => (x === '--problem' ? [argv[i + 1]] : []));
   if (a.skip) { noteSkip(a.date, a.skip, a.why ?? 'recording failed'); process.exit(0); }
-  finish(path.resolve(a.run), { problems, uploaded: a.uploaded }).then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
+  finish(path.resolve(a.run), { problems, uploaded: a.uploaded, byHand: !!a['by-hand'], note: typeof a.note === 'string' ? a.note : undefined }).then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
 }
