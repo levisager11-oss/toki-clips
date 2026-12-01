@@ -259,6 +259,39 @@
       "description": "Everyone gets the same box of track pieces and two minutes to build a marble run: ramps, loops, funnels, jumps. Then the marbles race down it. Alone you build for the fastest time, and stars unlock new looks for your marbles: glass, galaxy, gold, with trails of fire or rainbow. Up to 8 friends can build and race in one room, and the sandbox has no clock: a yard as big and a tower as high as you like.",
       "mood": "playful, bouncy, colourful, satisfying, a little competitive",
       "music": "bright upbeat toy-box pop with marimba, glockenspiel, plucked bass and light claps"
+    },
+    {
+      "slug": "lot-47",
+      "title": "Lot 47",
+      "repo": "levisager11-oss/Lot-47",
+      "dir": "Lot-47",
+      "ref": "claude/eloquent-rubin-ds3qg2",
+      "build": [
+        "npm ci --no-audit --no-fund",
+        "npx vite build"
+      ],
+      "record": {
+        "serve": "dist",
+        "page": "",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "screenshot",
+        "scenes": 5,
+        "fastForward": [
+          0
+        ],
+        "loadTimeout": 120
+      },
+      "description": "An auction where everyone knows something different. Strange items go under the hammer, and each bidder is told one secret about what a lot is really worth. Bid live, bluff, and watch who gets nervous. At the end every lot is laid open and the biggest fortune wins. Play online with 3 to 6 friends, or alone against six computer bidders, each with a tell to learn.",
+      "mood": "sly, theatrical, tense and funny: an old auction house full of bluffers, going once, going twice",
+      "music": "playful sneaky swing with pizzicato strings, upright bass, brushed drums and muted brass, tension building towards the hammer",
+      "video": {
+        "captionBox": true
+      }
     }
   ]
 }
