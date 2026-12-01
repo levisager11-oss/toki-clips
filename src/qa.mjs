@@ -80,7 +80,8 @@ export async function qa(runDir, { stt = true } = {}) {
   const bd = ff(['-i', file, '-vf', 'blackdetect=d=0.3:pix_th=0.06', '-an', '-f', 'null', '-']);
   const blacks = [...bd.matchAll(/black_start:([\d.]+) black_end:([\d.]+)/g)].map((m) => [+m[1], +m[2]]);
   check('no black stretches', !blacks.length, blacks.length ? JSON.stringify(blacks) : 'none');
-  const fz = ff(['-t', String(props.end.start), '-i', file, '-vf', 'freezedetect=n=0.002:d=1.2', '-an', '-f', 'null', '-']);
+  // To the last frame: the gameplay keeps running under the call to action.
+  const fz = ff(['-i', file, '-vf', 'freezedetect=n=0.002:d=1.2', '-an', '-f', 'null', '-']);
   const frozen = [...fz.matchAll(/freeze_start: ([\d.]+)/g)].map((m) => +m[1]);
   check('no frozen gameplay (>1.2 s)', !frozen.length, frozen.length ? `frozen at ${frozen.join(', ')} s` : 'none');
 
@@ -118,30 +119,40 @@ export async function qa(runDir, { stt = true } = {}) {
   }
 
   // Captions and other text inside the safe zones (from the layout in Clip.tsx).
-  const textBoxes = [...(props.end.qr ? [{ name: 'end card QR', x: 190, y: 950, w: 700, h: 300 }] : []), { name: 'captions', x: 90, y: 1090, w: 820, h: 330 }, { name: 'hook', x: 70, y: 1110, w: 840, h: 200 }, { name: 'watermark', x: 44, y: 196, w: 360, h: 80 }, { name: 'reason cards', x: 60, y: 330, w: 860, h: 300 }];
+  const textBoxes = [{ name: 'call to action panel', x: 60, y: 1075, w: 840, h: 360 }, { name: 'captions', x: 90, y: 1250, w: 820, h: 170 }, { name: 'hook', x: 70, y: 1090, w: 840, h: 330 }, { name: 'watermark', x: 44, y: 196, w: 360, h: 80 }, { name: 'reason cards, question, game name', x: 44, y: 300, w: 876, h: 330 }];
   const hits = textBoxes.filter((b) => UNSAFE.some((z) => b.x < z.x + z.w && b.x + b.w > z.x && b.y < z.y + z.h && b.y + b.h > z.y));
-  check('text boxes inside the safe zones', !hits.length, hits.length ? hits.map((h) => h.name).join(', ') : 'captions 1090-1420 px, hook 1110-1310 px, watermark top left at 196 px');
+  check('text boxes inside the safe zones', !hits.length, hits.length ? hits.map((h) => h.name).join(', ') : 'captions 1250-1420 px, hook 1090-1420 px, panel 1075-1435 px, cards 300-630 px, watermark top left at 196 px');
   check('hook in the first 2 s', props.hook ? props.hook.start < 0.2 && props.hook.end <= 2.7 : props.caps[0]?.start < 1.5, props.hook ? `"${props.hook.text}" 0-${props.hook.end}s` : 'no hook text');
   if (props.hook) {
     const h = props.hook.text.split('\n').map((l) => l.trim()).filter(Boolean).join(' ');
-    check('hook one short line (26 letters or fewer)', h.length <= 26, `"${h}" (${h.length})`);
+    check('hook short (26 letters or fewer)', h.length <= 26, `"${h}" (${h.length})`);
   }
   check('first shot starts sharp (no transition)', !props.segs[0]?.trans || props.segs[0].trans === 'cut', `first shot: ${props.segs[0]?.trans ?? 'cut'} from ${props.segs[0]?.from}s`);
-  check('end card 2.4 s or longer', props.duration - props.end.start >= 2.4, `end card ${props.end.start.toFixed(2)}-${props.duration.toFixed(2)} s`);
+  // A transition may never show the background: only these keep the picture on its edges.
+  const odd = props.segs.filter((s) => s.trans && !['cut', 'zoom', 'flash'].includes(s.trans));
+  check('transitions keep the picture full-frame', !odd.length, odd.length ? odd.map((s) => `${s.trans} at ${s.start}s`).join(', ') : `${props.segs.filter((s) => s.trans && s.trans !== 'cut').length} accents, the rest sharp cuts`);
+  // The script says where each line's picture is; a line left to chance may show something else.
+  const takes = props._takes ?? [];
+  const guessed = takes.filter((t) => !t.placed && t.beat > 0 && takes.find((x) => x.beat < t.beat && x.src === t.src) == null);
+  check('every beat names its footage ("at")', !guessed.length || /fast-forward/.test(produced.format ?? ''), guessed.length ? `beats ${guessed.map((t) => t.beat + 1).join(', ')} have no "at": their picture was chosen by motion, not by what is said` : `${takes.filter((t) => t.placed).length} of ${takes.length} takes placed by the script`);
+  check('question for the comments on screen', !!props.ask && props.ask.text.length <= 40, props.ask ? `"${props.ask.text}" from ${props.ask.start}s` : 'script.json has no "question"');
+  check('call to action 2.4 s or longer', props.duration - props.end.start >= 2.4, `panel over gameplay ${props.end.start.toFixed(2)}-${props.duration.toFixed(2)} s`);
   if (props.end.qr) {
     // Scan the QR code off the last frame, as a phone pointed at the screen would.
     const at = Math.max(props.end.start + 1, dur - 0.3);
     const rgba = execFileSync('ffmpeg', ['-v', 'error', '-ss', String(at), '-i', file, '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-'], { maxBuffer: 64 << 20 });
     const { default: jsQR } = await import('jsqr');
     const code = jsQR(new Uint8ClampedArray(rgba.buffer, rgba.byteOffset, rgba.length), 1080, 1920);
-    check('end card QR scans to the game', code?.data === props.end.qr.url, code ? `"${code.data}" at ${at.toFixed(2)} s` : `no QR found at ${at.toFixed(2)} s`);
+    check('QR code scans to the game', code?.data === props.end.qr.url, code ? `"${code.data}" at ${at.toFixed(2)} s` : `no QR found at ${at.toFixed(2)} s`);
   }
   check('shots 4 or more', props.segs.length >= 4 || props.segs.length >= 1 && /fast-forward/.test(produced.format ?? ''), `${props.segs.length} shots`);
 
   // Frame sheets to look at.
   fs.mkdirSync(path.join(runDir, 'qa'), { recursive: true });
-  const times = [0.3, 1.0, ...(props.hook ? [props.hook.end + 0.3] : []), ...props.segs.slice(1).map((s) => s.start + Math.min(0.5, s.dur / 2)), props.end.start + 0.5, props.duration - 0.4]
-    .filter((t, i, all) => t < dur - 0.05 && all.findIndex((x) => Math.abs(x - t) < 0.4) === i).slice(0, 18);
+  // The first frame, the hook, a frame a moment into every shot and every spoken line (so each
+  // caption can be held against its picture), the call to action and the last frame.
+  const times = [0, 1.0, ...(props.hook ? [props.hook.end + 0.3] : []), ...props.segs.slice(1).map((s) => s.start + Math.min(0.5, s.dur / 2)), ...(props._beats ?? []).slice(1, -1).map((b) => b.start + 0.45), props.end.start + 0.9, props.duration - 0.1]
+    .sort((a, b) => a - b).filter((t, i, all) => t < dur - 0.05 && all.findIndex((x) => Math.abs(x - t) < 0.4) === i).slice(0, 18);
   const sheets = [sheet(file, times, path.join(runDir, 'qa', 'frames.jpg')), sheet(file, times.filter((_, i) => i % 2 === 0).slice(0, 6), path.join(runDir, 'qa', 'safe-zones.jpg'), SAFE_OVERLAY)];
   // Audio picture: the waveform of the mix.
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, '-filter_complex', 'showwavespic=s=1200x200:split_channels=0:colors=white', '-frames:v', '1', path.join(runDir, 'qa', 'wave.png')]);

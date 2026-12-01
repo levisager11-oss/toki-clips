@@ -31,15 +31,36 @@ export function wordsFrom(alignment) {
   return words.map((w) => ({ ...w, show: w.text.replace(/^[\s"'“(…-]+|[\s"'”),.;:…-]+$/g, '').replace(/\.\.\.$/, '') })).filter((w) => w.show);
 }
 
-/** Groups words into caption chunks of up to 3 words / 16 letters, broken at punctuation. */
+// A caption is one line: at most this many letters (it has to fit the width at a size that
+// reads on a phone) and words.
+const CAP_LETTERS = 16, CAP_WORDS = 3;
+
+/**
+ * Splits a phrase into the fewest lines that fit, as even in length as they can be: "you build
+ * the track" becomes "you build / the track", never "you build the / track".
+ */
+function balance(ws) {
+  const len = (a, b) => ws.slice(a, b).reduce((n, w) => n + w.show.length, 0) + (b - a - 1);
+  const n = ws.length, best = Array(n + 1).fill(null);
+  best[n] = { lines: 0, sq: 0, next: n };
+  for (let i = n - 1; i >= 0; i--) for (let j = i + 1; j <= Math.min(n, i + CAP_WORDS); j++) {
+    if (j - i > 1 && len(i, j) > CAP_LETTERS) break;
+    const c = { lines: 1 + best[j].lines, sq: len(i, j) ** 2 + best[j].sq, next: j };
+    if (!best[i] || c.lines < best[i].lines || (c.lines === best[i].lines && c.sq < best[i].sq)) best[i] = c;
+  }
+  const out = [];
+  for (let i = 0; i < n; i = best[i].next) out.push(ws.slice(i, best[i].next));
+  return out;
+}
+
+/** Groups words into one-line captions: phrases end at punctuation or a pause, long ones are split evenly. */
 export function captionChunks(words, from, to) {
   const caps = [];
   let cur = [];
-  const flush = () => { if (cur.length) caps.push(cur); cur = []; };
+  const flush = () => { if (cur.length) caps.push(...balance(cur)); cur = []; };
   for (const w of words) {
     if (w.start < from - 0.02 || w.start >= to) continue;
-    const len = cur.reduce((n, x) => n + x.show.length + 1, 0);
-    if (cur.length >= 3 || len + w.show.length > 16 || (cur.length && w.start - cur.at(-1).end > 0.45)) flush();
+    if (cur.length && w.start - cur.at(-1).end > 0.45) flush();
     cur.push(w);
     if (/[.!?,:;…]$/.test(w.text)) flush();
   }
@@ -111,10 +132,19 @@ function mulberry32(a) {
 
 // ------------------------------------------------------------------ the timeline
 
+const clampN = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+
 /**
+ * The edit tells what happens in the order it happens. Every beat of the script gets one "take":
+ * a continuous stretch of one scene's footage that plays while the beat is spoken. A long take is
+ * cut into shots that differ only in framing (wide, punched in), so the pace stays high while
+ * the viewer can still follow the action. Time or scene only jumps between beats.
+ *
  * @param o.format   one of FORMATS
- * @param o.clips    [{ src, seconds, moments, motion, game, title, fit, focusX }]
- * @param o.script   { hook, beats: [{ say, card? }], cta: true if the last beat is the call to action }
+ * @param o.clips    [{ src, seconds, moments, motion, game, scene, title, fit, focusX }]
+ * @param o.script   { hook, question, beats: [{ say, scene?, game?, at?, until?, card?, ask? }] };
+ *                   the last beat is the call to action. "at"/"until" are seconds into the
+ *                   scene's footage (as printed on the contact sheet).
  * @param o.voice    { src, alignment, duration } or null (no voice: captions come from the beats)
  * @param o.game     { title, slug } or null for the montage
  */
@@ -124,7 +154,8 @@ export function buildTimeline(o) {
   const rnd = mulberry32(o.seed ?? 1);
   const fps = o.fps ?? 60;
   const VO_AT = 0.12;
-  const { spans } = joinBeats(o.script.beats);
+  const sb = o.script.beats;
+  const { spans } = joinBeats(sb);
   let words = [], beats = [];
   if (o.voice) {
     words = wordsFrom(o.voice.alignment);
@@ -132,9 +163,9 @@ export function buildTimeline(o) {
   } else {
     // No voice (budget fallback): give each beat a reading time.
     let t = 0.2;
-    for (const b of o.script.beats) {
+    for (const b of sb) {
       const n = b.say.replace(/\[[^\]]*\]/g, '').split(/\s+/).filter(Boolean);
-      const ws = n.map((x, i) => ({ text: x, show: x.replace(/[,.;:]+$/, ''), start: t + i * 0.32, end: t + i * 0.32 + 0.3 }));
+      const ws = n.map((x, i) => ({ text: x, show: x.replace(/[,.;:]+$/, ''), start: t + i * 0.32, end: t + i * 0.32 + 0.26 }));
       words.push(...ws);
       beats.push({ start: t, end: t + n.length * 0.32 });
       t += n.length * 0.32 + 0.35;
@@ -143,17 +174,18 @@ export function buildTimeline(o) {
   if (beats.some((b) => !b)) throw new Error('could not find every beat in the voice timing');
   const voEnd = o.voice ? o.voice.duration : beats.at(-1).end;
 
-  // The last beat is the call to action, spoken over the end card. The rest is gameplay.
+  // The last beat is the call to action. It is spoken while the game's link slides in over the
+  // gameplay, which keeps running to the last frame.
   const cta = beats.at(-1);
   const mainEnd = beats.length > 1 ? beats.at(-2).end : cta.end;
   const ctaLen = cta.end - cta.start;
   const endLen = Math.max(F.endCard ?? 2.6, ctaLen + 0.7);
-  let gameplay = Math.max(mainEnd + VO_AT + 0.35, F.minGameplay ?? 0, MIN_LEN - endLen);
+  const gameplay = Math.max(mainEnd + VO_AT + 0.35, F.minGameplay ?? 0, MIN_LEN - endLen);
   let total = gameplay + endLen;
   if (total > MAX_LEN + 0.01) throw new Error(`too long: ${total.toFixed(1)}s (voice ${voEnd.toFixed(1)}s). Shorten the voiceover to about ${(MAX_LEN - 3).toFixed(0)}s.`);
   total = +total.toFixed(3);
   const endStart = +gameplay.toFixed(3);
-  // Voice pieces: everything before the call to action at the start, the call to action on the end card.
+  // Voice pieces: everything before the call to action at the start, the call to action at the end.
   const ctaAt = endStart + 0.25;
   const shift = (t) => (t >= cta.start - 0.01 ? t - cta.start + ctaAt : t + VO_AT);
   const W = words.map((w) => ({ ...w, start: shift(w.start), end: shift(w.end) }));
@@ -167,59 +199,94 @@ export function buildTimeline(o) {
   const hookEnd = o.script.hook ? Math.min(2.6, Math.max(1.3, B[0].end + 0.15)) : 0;
   const hook = o.script.hook ? { text: o.script.hook, start: 0, end: +hookEnd.toFixed(3) } : null;
 
-  // Cut points: every beat start, then split long shots.
-  const cuts = new Set([0]);
-  for (const b of B.slice(0, -1)) if (b.start > 0.6 && b.start < endStart - 0.6) cuts.add(+b.start.toFixed(3));
-  if (hook) cuts.add(+hookEnd.toFixed(3));
-  if (F.cutsAt) for (const c of F.cutsAt(endStart, B)) cuts.add(c);
-  let pts = [...cuts].filter((c) => c < endStart - 0.5).sort((a, b) => a - b);
-  // Merge cuts that are too close, then split shots that are too long.
-  pts = pts.filter((c, i) => i === 0 || c - pts[i - 1] >= F.shot[0] * 0.8);
-  const shots = [];
-  for (let i = 0; i < pts.length; i++) {
-    const a = pts[i], b = i + 1 < pts.length ? pts[i + 1] : endStart;
-    const n = Math.max(1, Math.round((b - a) / ((F.shot[0] + F.shot[1]) / 2)));
-    for (let k = 0; k < n; k++) shots.push([a + ((b - a) * k) / n, a + ((b - a) * (k + 1)) / n]);
+  // ---- takes: one per beat. The picture changes a moment before the line starts.
+  const LEAD = 0.08, n = sb.length;
+  const clipOf = (k) => {
+    const b = sb[k];
+    const mine = b.game != null ? o.clips.filter((c) => c.game === b.game) : b.scene != null ? o.clips.filter((c) => c.scene === b.scene) : [];
+    return mine[0] ?? null;
+  };
+  let takes = [];
+  if (F.continuous) {
+    // Fast-forward: the whole recording in one take, sped up (or, if it is short, slowed) to fit the video.
+    const clip = clipOf(0) ?? o.clips[0];
+    takes.push({ k: 0, clip, start: 0, end: total, from: 0.2, speed: +Math.max(0.1, (clip.seconds - 0.5) / total).toFixed(3), jump: false });
+  } else {
+    const starts = sb.map((_, k) => (k === 0 ? 0 : k === n - 1 ? endStart : Math.max(0, B[k].start - LEAD)));
+    for (let k = 0; k < n; k++) {
+      const b = sb[k], last = k === n - 1;
+      const prev = takes.at(-1);
+      const own = clipOf(k), placed = typeof b.at === 'number';
+      // The call to action stays on the running gameplay unless it names footage of its own.
+      // A beat too short to read as a shot stays on the picture before it.
+      if (prev && ((last && !own && !placed) || (!last && starts[k + 1] - starts[k] < 0.6))) continue;
+      // No scene named: a beat with a place stays in the scene before it, others move on to the next clip.
+      const clip = own ?? (F.clipFor ? F.clipFor(k, Math.max(1, n - 1), o.clips) : !prev ? o.clips[0] : placed ? prev.clip : o.clips[(o.clips.indexOf(prev.clip) + 1) % o.clips.length]);
+      takes.push({ k, clip, start: starts[k], at: placed ? b.at : undefined, until: typeof b.until === 'number' ? b.until : undefined });
+    }
+    takes.forEach((t, i) => { t.end = i + 1 < takes.length ? takes[i + 1].start : total; });
+    // Where in the footage each take plays.
+    const used = new Map();
+    takes.forEach((t, i) => {
+      const dur = t.end - t.start, prev = takes[i - 1], room = t.clip.seconds - 0.2;
+      const u = used.get(t.clip.src) ?? []; used.set(t.clip.src, u);
+      let from, speed = 1;
+      if (t.at != null) {
+        from = clampN(t.at, 0.2, Math.max(0.2, room - 0.5));
+        // "until": show the stretch from "at" to "until" in this beat, faster or slower as needed.
+        if (t.until != null && t.until > t.at + 0.3) speed = clampN((Math.min(t.until, room) - from) / dur, 0.5, 4);
+        t.jump = !(prev && prev.clip === t.clip && Math.abs(prev.from + (prev.end - prev.start) * prev.speed - from) < 0.25);
+      } else if (prev && prev.clip === t.clip && prev.from + (prev.end - prev.start) * prev.speed + dur <= room) {
+        // Same scene as the beat before: the action simply goes on.
+        from = prev.from + (prev.end - prev.start) * prev.speed;
+        t.jump = false;
+      } else {
+        // No place given: the liveliest stretch nobody has seen yet (the opening leans late,
+        // where the payoff usually is).
+        from = pickWindow(t.clip, Math.min(dur, room - 0.4), u, rnd, i === 0 ? 4 : 0);
+        t.jump = true;
+      }
+      // Never run past the end of the recording: start earlier, or as a last resort play slower.
+      if (from + dur * speed > room) from = Math.max(0.2, room - dur * speed);
+      if (from + dur * speed > room) speed = Math.max(0.02, (room - from) / dur);
+      t.from = +from.toFixed(3); t.speed = +speed.toFixed(3);
+      u.push([t.from, t.from + dur * t.speed]);
+    });
+    takes[0].jump = false;
   }
 
-  // Footage for each shot.
-  const used = new Map();
+  // ---- shots: a take longer than the format's shot length is cut into framings.
+  const avg = (F.shot[0] + F.shot[1]) / 2;
   const segs = [];
-  let start = 0;
-  shots.forEach(([a, b], i) => {
-    const dur = +(b - a).toFixed(3);
-    // A beat may ask for a scene ("scene": n); otherwise the clips take turns.
-    const beat = B.findIndex((x, k) => a + 0.05 >= (k === 0 ? 0 : x.start) && (k + 1 >= B.length || a + 0.05 < B[k + 1].start));
-    const bt = o.script.beats[Math.max(0, beat)] ?? {};
-    // A beat may also name its game ("game": slug), as in the montage.
-    const byScene = bt.game != null ? o.clips.filter((c) => c.game === bt.game) : bt.scene != null ? o.clips.filter((c) => c.scene === bt.scene) : [];
-    const clip = byScene.length ? byScene[i % byScene.length] : F.clipFor ? F.clipFor(i, shots.length, o.clips) : o.clips[i % o.clips.length];
-    const u = used.get(clip.src) ?? []; used.set(clip.src, u);
-    // Fast-forward: the whole recording, sped up further to fit the shot (one shot per clip).
-    const speed = F.continuous ? Math.max(1, +((clip.seconds - 0.5) / Math.max(0.1, endStart - a)).toFixed(3)) : 1;
-    // The opening shot is the payoff: where the first beat says it is ("at": seconds into its
-    // scene's footage, read off the contact sheet), otherwise the best window, leaning late.
-    const at = i === 0 && !F.continuous ? o.script.beats[0]?.at : undefined;
-    let from;
-    if (F.continuous) from = +(0.2 + a * speed).toFixed(3);
-    else if (typeof at === 'number') {
-      from = +Math.min(Math.max(0.4, at), Math.max(0.4, clip.seconds - dur - 0.2)).toFixed(3);
-      u.push([from, from + dur]);
-    } else from = pickWindow(clip, dur, u, rnd, i === 0 ? 4 : 0);
-    // Frame 1 is sharp: no transition into the first shot (it is also the frame the feed shows first).
-    const trans = i === 0 ? 'cut' : F.transitions[i % F.transitions.length];
-    const punch = B.map((x) => x.start - a).filter((d) => d > 0.35 && d < dur - 0.3).map((d) => +d.toFixed(3));
-    for (const mo of clip.moments ?? []) { const d = mo.t - from; if (d > 0.35 && d < dur - 0.3 && punch.length < 2) punch.push(+d.toFixed(3)); }
-    const z = F.zooms[i % F.zooms.length];
-    segs.push({ src: clip.src, from, dur, start: +start.toFixed(3), trans, ...(speed !== 1 ? { speed } : {}), punch: F.punch ? punch : [], zoom: z, fit: clip.fit ?? 'cover', focusX: clip.focusX ?? 0.5, ...(F.label && (i === 0 || segs[i - 1].src !== clip.src) ? { label: F.label(i, shots.length, clip) } : {}) });
-    start += dur;
+  takes.forEach((t, ti) => {
+    const dur = t.end - t.start;
+    const pieces = F.continuous ? 1 : Math.max(1, Math.round(dur / avg));
+    for (let j = 0; j < pieces; j++) {
+      const a = t.start + (dur * j) / pieces, b = t.start + (dur * (j + 1)) / pieces;
+      const i = segs.length, d = +(b - a).toFixed(3);
+      const from = +(t.from + (a - t.start) * t.speed).toFixed(3);
+      // Sharp cut inside a take and into the first shot; an accent only where time or place jumps.
+      const trans = j === 0 && t.jump ? F.transitions[ti % F.transitions.length] : 'cut';
+      const punch = [];
+      if (F.punch) for (const mo of t.clip.moments ?? []) { const at = (mo.t - from) / t.speed; if (at > 0.35 && at < d - 0.3 && !punch.length) punch.push(+at.toFixed(3)); }
+      const label = F.label && (ti === 0 || takes[ti - 1].clip !== t.clip) && j === 0 ? F.label(ti, takes.length, t.clip) : undefined;
+      // The label stays for as long as that clip is on screen, over however many beats.
+      let until = ti;
+      while (label && until + 1 < takes.length && takes[until + 1].clip === t.clip) until++;
+      segs.push({ src: t.clip.src, from, dur: d, start: +a.toFixed(3), trans, ...(t.speed !== 1 ? { speed: t.speed } : {}), punch, zoom: F.zooms[i % F.zooms.length], fit: t.clip.fit ?? 'cover', focusX: t.clip.focusX ?? 0.5, ...(label ? { label, labelEnd: +takes[until].end.toFixed(3) } : {}) });
+    }
   });
-  // Keep the last shot running under the end card's blur.
-  const last = segs.at(-1);
-  last.dur = +(endStart - last.start).toFixed(3);
+  // Frame-exact: every shot starts where the one before ends.
+  segs.forEach((s, i) => { s.dur = +((i + 1 < segs.length ? segs[i + 1].start : total) - s.start).toFixed(3); });
 
-  // Captions: everything said, except while the hook is on screen and on the end card.
-  const caps = captionChunks(W, hook ? hook.end - 0.05 : 0, endStart);
+  // The question for the comments: on screen from the beat that asks it to the last frame.
+  const askAt = sb.findIndex((b) => b.ask);
+  const ask = o.script.question ? { text: o.script.question, start: +(askAt >= 0 ? B[askAt].start : endStart).toFixed(3), end: total } : null;
+
+  // Captions: everything said, except while the hook is on screen, while the question is asked
+  // (its bubble says it) and during the call to action (the panel says it).
+  const asked = ask && askAt >= 0 ? B[askAt] : null;
+  const caps = captionChunks(asked ? W.filter((w) => w.start < asked.start - 0.02 || w.start > asked.end + 0.02) : W, hook ? hook.end - 0.05 : 0, endStart);
 
   // Ducking: the music goes down wherever the voice speaks.
   const duck = [];
@@ -228,37 +295,37 @@ export function buildTimeline(o) {
     if (lastD && w.start - lastD[1] < 0.35) lastD[1] = w.end; else duck.push([w.start, w.end]);
   }
 
-  // Reason cards (three-reasons).
+  // Reason cards (three-reasons): each until the next beat begins.
   const cards = [];
-  o.script.beats.forEach((b, i) => { if (b.card) cards.push({ kind: 'reason', n: cards.length + 1, text: b.card, start: +B[i].start.toFixed(3), end: +(i + 1 < B.length - 1 ? B[i + 1].start : endStart).toFixed(3) }); });
+  sb.forEach((b, i) => { if (b.card) cards.push({ kind: 'reason', n: cards.length + 1, text: b.card, start: +B[i].start.toFixed(3), end: +Math.min(i + 1 < B.length - 1 ? B[i + 1].start : endStart, ask ? ask.start : Infinity).toFixed(3) }); });
 
-  // Sound effects.
+  // Sound effects: few and quiet, each on something the viewer sees. A push in on a big moment
+  // has no sound of its own: the music carries it.
   const sfx = [];
-  if (hook) sfx.push({ src: 'sfx/slam.mp3', at: 0.02, vol: 0.55 });
+  if (hook) sfx.push({ src: 'sfx/pop.mp3', at: 0.02, vol: 0.4 });
   segs.forEach((s, i) => {
     if (i === 0) return;
-    if (s.trans === 'whip' || s.trans === 'slide') sfx.push({ src: i % 2 ? 'sfx/whoosh.mp3' : 'sfx/whoosh2.mp3', at: s.start - 0.12, vol: 0.45 });
-    if (s.trans === 'zoom') sfx.push({ src: 'sfx/whoosh2.mp3', at: s.start - 0.1, vol: 0.4 });
-    if (s.trans === 'flash') sfx.push({ src: 'sfx/impact.mp3', at: s.start, vol: 0.32 });
-    for (const p of s.punch ?? []) sfx.push({ src: 'sfx/impact.mp3', at: s.start + p, vol: 0.22 });
+    if (s.trans === 'zoom') sfx.push({ src: i % 2 ? 'sfx/whoosh.mp3' : 'sfx/whoosh2.mp3', at: s.start - 0.1, vol: 0.26 });
+    if (s.trans === 'flash') sfx.push({ src: 'sfx/impact.mp3', at: s.start, vol: 0.26 });
   });
   for (const c of cards) sfx.push({ src: 'sfx/pop.mp3', at: c.start, vol: 0.5 });
-  sfx.push({ src: 'sfx/riser.mp3', at: endStart - 1.5, vol: 0.28 });
-  sfx.push({ src: 'sfx/chime.mp3', at: endStart + 0.08, vol: 0.6 });
+  if (ask) sfx.push({ src: 'sfx/pop.mp3', at: ask.start, vol: 0.45 });
+  sfx.push({ src: 'sfx/chime.mp3', at: endStart + 0.08, vol: 0.45 });
   sfx.sort((a, b) => a.at - b.at);
 
-  const badge = F.badge ? F.badge({ ...o, timescale: Math.round((o.timescale ?? 1) * (segs[0].speed ?? 1)) }, endStart) : null;
+  const badge = F.badge ? F.badge({ ...o, timescale: Math.round((o.timescale ?? 1) * (segs[0].speed ?? 1)) }, total) : null;
   const end = o.game
-    ? { start: endStart, title: o.game.title, url: `playtoki.app/game/${o.game.slug}`, line1: `Play ${o.game.title} free on`, line2: 'playtoki.app' }
+    ? { start: endStart, title: o.game.title, url: `playtoki.app/game/${o.game.slug}`, line1: `Play ${o.game.title} free`, line2: 'playtoki.app' }
     : { start: endStart, title: 'Toki', url: 'playtoki.app', line1: 'All free on', line2: 'playtoki.app' };
   end.qr = qrFor(`https://${end.url}`);
 
   return {
-    fps, duration: total, segs, caps, cards, hook, badge, end,
+    fps, duration: total, segs, caps, cards, hook, ask, badge, end,
     audio: { voPieces, music: null, musicVol: o.voice ? 0.5 : 0.6, duckVol: 0.21, duck, sfx },
     watermark: true,
     // Per game (games.json → video): captions on a dark box where the game has text of its own.
     look: { captionBox: !!o.game?.video?.captionBox },
     _words: W, _beats: B,
+    _takes: takes.map((t) => ({ beat: t.k, src: t.clip.src, start: +t.start.toFixed(3), end: +t.end.toFixed(3), from: t.from, speed: t.speed, placed: t.at != null })),
   };
 }

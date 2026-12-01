@@ -10,7 +10,8 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { ROOT, readJson } from './util.mjs';
 
-const API = 'https://api.elevenlabs.io';
+// ELEVENLABS_API_URL points the calls at a stand-in server when testing the pipeline without the key.
+const API = process.env.ELEVENLABS_API_URL || 'https://api.elevenlabs.io';
 const CACHE = path.join(ROOT, 'runs', 'cache');
 fs.mkdirSync(CACHE, { recursive: true });
 

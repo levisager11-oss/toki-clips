@@ -4,8 +4,9 @@ What a scheduled session does each day (about 15:30 Swiss time). Follow it step 
 Every command runs from the `toki-clips` folder. Times: recording ~10 min, rendering ~5 min.
 
 The goal: one finished vertical video (1080x1920, 60 fps, 15-25 s) about one Toki game (on
-Sundays a montage), uploaded to the Drive folder "Toki Clips" with a .json next to it, and the
-video recorded in `history.json`, committed and pushed to `main`.
+Sundays a montage), told by its maker in the first person so that people watch to the end, answer
+the question in it and follow the channel. It is uploaded to the Drive folder "Toki Clips" with a
+.json next to it and recorded in `history.json`, committed and pushed to `main`.
 
 **Never give up without uploading something.** If a step fails, fix it if you can; if not, take
 the best version you have, upload it, and write what went wrong into the problems (step 8).
@@ -48,68 +49,120 @@ if at least 3 games worked.
 
 ## 3. Look at the footage
 
-Open every image in `runs/<date>/look/` with the Read tool. Note what actually happens and
-when: what is on screen at which second, the most striking moments, anything ugly (empty
-frames, glitches) to avoid. Read the game's `description` in `plan.json` and each clip's `about`.
+Open every image in `runs/<date>/look/` with the Read tool: one frame a second, with the second
+printed on it. Note what actually happens and when: what is on screen at which second, the most
+striking moment (the payoff), what leads up to it, anything ugly (empty frames, glitches) to
+avoid. `plan.json` → `clips[].moments` lists the big moments the game reported, with their
+second. Read the game's `description` in `plan.json` and each clip's `about`.
 
 ## 4. Write the script
+
+A viewer in the feed owes the video nothing. It has to earn the first second, then the next
+three, then the end. What earns them is a small story the picture tells and the voice only
+points at: **something is about to happen, it happens, and the viewer is asked what they think.**
+A list of features is an advert, and adverts get swiped.
 
 Write `runs/<date>/script.json`:
 
 ```json
 {
-  "hook": "THE CITY BUILDS ITSELF",
+  "hook": "I BUILT A MARBLE RACE GAME",
+  "question": "What would you build?",
   "beats": [
-    { "say": "[excited] You draw the roads... and the city builds itself!", "scene": 0, "at": 34 },
-    { "say": "Houses, shops, skyscrapers, popping up everywhere.", "scene": 0 },
-    { "say": "[whispers] Then the sun goes down... [excited] and it all lights up!", "scene": 1 },
-    { "say": "[excited] Blocktown. Play free on playtoki.app!" }
+    { "say": "[excited] I made a game about racing marbles!", "scene": 2, "at": 18.6 },
+    { "say": "You build the track, piece by piece.", "scene": 1, "at": 0.4, "until": 5.4 },
+    { "say": "[mischievously] Then you let them go.", "scene": 1, "at": 5.7 },
+    { "say": "Down the drop, through the hoop...", "scene": 1, "at": 8.8, "until": 12.4 },
+    { "say": "[excited] and the first one home wins!", "scene": 1, "at": 13.5 },
+    { "say": "[curious] What would you build?", "scene": 2, "at": 9.0, "ask": true },
+    { "say": "[excited] Marble Yard is free on playtoki.app!" }
   ],
-  "music_prompt": "Upbeat modern electronic pop instrumental for a city-building game ad: ...",
+  "music_prompt": "Bright upbeat toy-box pop instrumental for a marble race: marimba, glockenspiel, plucked bass, light claps, 124 bpm, a lift at four seconds, clean ending, no vocals",
   "music_mood": "upbeat",
-  "youtube_title": "You draw the roads. The city builds itself 🏙️ #Shorts",
+  "youtube_title": "I built a marble race game. What would you build? #Shorts",
   "description": "Two or three sentences of what the video shows.\n\n<Game> is ... Free, no download.\n▶ Play: https://playtoki.app/game/<slug>\n\n#tag #tag #browsergames #indiegame #Shorts",
-  "instagram_caption": "Hook line with one emoji\n\nTwo sentences.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#tag #tag #browsergames #indiegame"
+  "instagram_caption": "Hook line with one emoji\n\nTwo sentences.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#tag #tag #browsergames #indiegame",
+  "pinned_comment": "What would you build first: a loop, a jump or a giant funnel?"
 }
 ```
 
-Rules:
-- **English, punchy, spoken like a channel host.** Short sentences. The plan's `brief` says what
-  the format wants and `words` gives the word range for all beats together.
-- **Open on the payoff.** Most viewers decide in the first second whether to swipe, and the
-  first two Shorts lost 65-75% of them there. The first shot is the most impressive thing in
-  today's footage: the grown town, the full board, the biggest combo, the closest finish. Never
-  the empty start of a round, a menu or a loading screen. Find it on the contact sheet and put
-  it on the first beat with `"scene"` and `"at"` (seconds into that scene's footage, as printed
-  on the sheet). Without `"at"` the edit leans towards late footage, which is only a guess.
-- **Hook** (one line under the gameplay in the first 1.3-2.6 s, while the first beat is
-  spoken): **one line, at most 26 letters**, a curiosity gap or a bold claim the first shot
-  proves at a glance ("THE CITY BUILDS ITSELF", not "THIS CARD GAME FIGHTS BACK"). The first
-  beat says the same idea out loud. Never open with the game's name: nobody in the feed knows
-  it yet. The name belongs in the call to action.
+### Who is talking
+
+- **The maker, in the first person.** The owner made these games and this is their channel: "I made a
+  game where...", "I added...", "my favourite part". Never a host selling a product ("this game
+  has...", "you can enjoy..."). English, spoken, short sentences, the way you would show a
+  friend something you built. The plan's `brief` says what the format wants and `words` gives
+  the word range for all beats together.
 - **Only true claims.** Everything said must be visible in today's footage or in the game's
-  description. No numbers you cannot back up ("1 million players"), no "best game ever", no
-  features the game does not have. The game is free on Toki: "play free" is fine.
+  description. "I made" is true; how long it took, how hard it was, how many people play it are
+  things you do not know, so never say them. No "best game ever", no features the game does not
+  have. The game is free on Toki: "it's free" is fine.
+
+### Every line points at its picture
+
+- **Each beat names its footage:** `"scene"` (the scene numbers in `plan.json` → `shoot`) and
+  `"at"`, the second on that scene's contact sheet where the beat's picture starts. The footage
+  then plays on from there, unbroken, while the line is spoken, so what is said is what is
+  seen. Check every beat against the sheet: if the line says "through the hoop", the hoop is on
+  screen in those seconds.
+- **`"until"`** (optional) squeezes a longer stretch into the beat: `"at": 0.4, "until": 5.4`
+  shows those five seconds faster, in the time the line takes. Use it for build-ups (a track
+  being laid, a city growing); leave it out where the moment should play at its real speed.
+- **Tell it in the order it happens.** After the opening, beats on the same scene move forward
+  in time. Jumping back and forth breaks cause and effect and is the fastest way to lose a
+  viewer who was following the marble.
+- A beat without `"at"` continues where the beat before it stopped (same scene) or gets the
+  liveliest unseen stretch (new scene). That is a guess: the check in step 6 lists such beats.
+
+### The shape
+
+1. **Open on the payoff** (beat 1, its `"at"` on the most impressive second of the day: the
+   swirl in the funnel, the grown town, the closest finish). Most viewers decide in the first
+   second, and the first two Shorts lost 65-75% of them there. Never the empty start of a
+   round, a menu or a loading screen. The line says in the first person what this is: "I made a
+   game about racing marbles!"
+2. **Hook** (on screen during beat 1): **at most 26 letters**, shown big on two lines. The same
+   idea as beat 1, as a claim the first shot proves or a question it raises ("I BUILT A MARBLE
+   RACE GAME", "THE CITY BUILDS ITSELF"). Never the game's name: nobody in the feed knows it
+   yet. The name belongs in the call to action.
+3. **How it gets there** (2 to 4 beats): go back to the start and let it build to the payoff,
+   one visible step per beat. Leave something open until the last of them ("...and the first
+   one home wins!"). Write three versions of this middle and keep the one where every line
+   could be understood with the picture alone.
+4. **The question** (the beat before last, `"ask": true`, and `"question"`): one question a
+   viewer can answer in a few words without having played ("What would you build?", "Loop or
+   jump?", "Would you have survived that?"). `"question"` is what the speech bubble shows, **at
+   most 34 letters**; the beat says the same words. It stays on screen to the last frame.
+   Not "what do you think?" and not a quiz about the game.
+5. **The call to action** (last beat, spoken while the link and the QR code slide in over the
+   gameplay, which keeps running): one short sentence with the game's name and
+   `playtoki.app`, e.g. `"[excited] <Game> is free on playtoki.app!"`; for the montage
+   `"[excited] They're all free on playtoki.app!"`. No "link in bio", no "subscribe".
+
+### The rest
+
 - **Audio tags** (Eleven v4) set the delivery per beat: `[excited]`, `[whispers]`, `[laughs]`,
   `[curious]`, `[sarcastic]`, `[gasps]`, `[sighs]`, `[mischievously]`, `[impressed]`. Match them to
-  the moment (whisper before a reveal, laugh at a funny moment). One or two per beat at most.
-- **`scene`** on a beat shows that scene's footage while it is spoken (the scene numbers in
-  `plan.json` → `shoot`). Put the most striking footage on the first beat.
-- **The last beat is the call to action** and is spoken over the end card: for one game
-  `"[excited] <Game>. Play free on playtoki.app!"`, for the montage `"All free on playtoki.app!"`.
-- **three-reasons:** three middle beats with `"card": "<max 4 words>"`, e.g. `"card": "It builds itself"`.
+  the moment (whisper before a reveal, laugh at a funny moment). One per beat, two at most.
+- **three-reasons:** three middle beats with `"card": "<max 4 words>"`, e.g. `"card": "It builds itself"`,
+  each on footage that shows that thing.
 - **montage:** one beat per game in the order of `plan.json` → `shoot`, each about one short line,
-  with `"game": "<slug>"` so that game is on screen while its line is spoken.
+  with `"game": "<slug>"` and `"at"`, so that game's best second is on screen while its line is
+  spoken. The question asks which one they would play first.
+- **fast-forward:** the whole recording plays through once, so beats need no `"at"`. Read off
+  the sheet what is on screen when each line is spoken and react to that.
 - **Music prompt:** instrumental only, the game's `mood` and `music` from `plan.json`, the energy
-  of the format (best-moments: driving with an early drop; hook-voiceover: lighter, room for the
+  of the format (best-moments: driving with an early lift; hook-voiceover: lighter, room for the
   voice; fast-forward: building, accelerating; montage: upbeat, varied). Name the genre,
   instruments, tempo and "clean ending, no vocals". Never name real artists or songs.
-- **Post texts:** `youtube_title` (under 70 letters, ends with `#Shorts`, the hook idea, at most
-  one emoji), `description` (what the video shows, one line about the game, the game's link,
-  4-6 hashtags), `instagram_caption` (same idea, "link in bio" instead of a link, since Instagram
-  captions have no clickable links). Same truth rule as the voiceover.
+- **Post texts:** `youtube_title` (under 70 letters, ends with `#Shorts`, the hook idea in the
+  first person, the question if it fits, at most one emoji), `description` (what the video shows,
+  one line about the game, the game's link, 4-6 hashtags), `instagram_caption` (same idea, "link
+  in bio" instead of a link, since Instagram captions have no clickable links), `pinned_comment`
+  (the question again, a little more concrete, for the owner to post and pin under the video:
+  the first comment is the hardest one to get). Same truth rule as the voiceover.
 - Different from the last videos: look at the last 10 entries in `history.json` and do not repeat
-  their hook or opening line.
+  their hook, opening line or question.
 
 ## 5. Make the video
 
@@ -131,18 +184,21 @@ node src/qa.mjs --run runs/<date>
 Then **look** at `runs/<date>/qa/frames.jpg`, `qa/safe-zones.jpg` and `qa/wave.png` with the
 Read tool and check, beyond what `qa.json` says:
 - the first frame is sharp and already shows the payoff (would you stop scrolling for it with
-  the sound off?), and the one-line hook is readable and inside the frame;
-- captions are big, readable, never cut off, never on top of the hook, and sit outside the red
-  areas in `safe-zones.jpg` (red = where YouTube / Instagram put their buttons and text);
-- the Toki logo + @playtokiapp is small in the top left on every gameplay frame;
-- cuts land on different shots (no two neighbouring frames nearly the same, no black or empty
-  frames);
-- the end card shows the Toki logo, "Play <game> free on" and "playtoki.app", fully visible;
+  the sound off?), and the hook is big, readable and inside the frame;
+- **every frame shows what its caption says** (the frames are taken a moment after each cut):
+  if the caption reads "through the hoop" and there is no hoop, fix that beat's `"at"`;
+- the story can be followed with the sound off: each shot leads to the next, nothing jumps back;
+- captions are one calm line low in the picture, readable, never cut off, never on top of the
+  hook, and sit outside the red areas in `safe-zones.jpg` (red = where YouTube / Instagram put
+  their buttons and text); the picture looks tidy: nothing tilted, flashing or piled up;
+- the Toki logo + @playtokiapp is small in the top left on every frame;
+- no black, empty or blurred frames anywhere, including right at the cuts;
+- the ending: the gameplay is still moving and sharp, the question bubble is at the top, the
+  panel shows the QR code, "Play <game> free" and "playtoki.app", fully visible;
 - `qa.json`: voice at least 10 dB above the music, loudness about -14 LUFS, the transcript
   matches the script.
 
-If something is off, fix the cause (script, `script.json` → `clipOrder`, a beat's `scene`, or the
-code) and run steps 5-6 again. **At most 2 retries.** Count them in `script.json` → `"retries"`.
+If something is off, fix the cause (the script, a beat's `scene` / `at` / `until`, or the code) and run steps 5-6 again. **At most 2 retries.** Count them in `script.json` → `"retries"`.
 After that, keep the best version and list what is still wrong in `script.json` → `"problems"`.
 
 ## 7. Upload and record
@@ -169,4 +225,5 @@ rejected, `git pull --rebase origin main` and push again.
 
 ## 9. Report
 
-End with a short summary: game, format, hook, length, cost, Drive link, and any problems.
+End with a short summary: game, format, hook, question, length, cost, Drive link, the comment
+to pin (`pinned_comment`), and any problems.
