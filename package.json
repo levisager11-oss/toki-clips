@@ -9,7 +9,9 @@
     "pick": "node src/pick.mjs",
     "produce": "node src/produce.mjs",
     "qa": "node src/qa.mjs",
-    "upload": "node src/upload.mjs"
+    "upload": "node src/upload.mjs",
+    "test": "NODE_USE_ENV_PROXY=1 node --test test/*.test.mjs",
+    "stats": "node src/stats.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.542",

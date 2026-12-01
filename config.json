@@ -34,5 +34,8 @@
     "bitrate": "14M",
     "audioBitrate": "320k",
     "lufs": -14
+  },
+  "youtube": {
+    "handle": "playtokiapp"
   }
 }

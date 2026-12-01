@@ -34,6 +34,8 @@ function record(runDir, extra = {}) {
     shots: plan.shoot.map((s) => ({ game: s.game, scene: s.scene, seed: s.seed, primary: !!s.primary, timescale: s.timescale })),
     seed: plan.seed,
     hook: script.hook ?? null,
+    question: script.question ?? null,
+    pinned_comment: script.pinned_comment ?? null,
     youtube_title: script.youtube_title ?? null,
     description: script.description ?? null,
     instagram_caption: script.instagram_caption ?? null,

@@ -1,33 +1,38 @@
 // The five video formats. `shot` is the range of shot lengths in seconds; the rest steers
 // src/edit.mjs. `brief` is what the daily run reads before writing the script.
+//
+// Every beat of the script gets one continuous take of footage (src/edit.mjs). `shot` says how
+// often a take changes framing (`zooms`: wide, punched in...) and `transitions` what marks a jump
+// in time or place between beats: 'cut', 'zoom' (a quick push in) or 'flash'. Nothing here may
+// move the picture off its edges: a frame that shows the background reads as a glitch.
 export const FORMATS = {
   'best-moments': {
-    brief: 'Fast ad: the best moments of one game, cut hard to the music. Hook line, then 2 to 4 short punchy lines, then the call to action. Mostly music, little talk.',
-    words: [25, 45],
-    shot: [0.8, 1.4],
-    transitions: ['whip', 'zoom', 'cut', 'flash', 'whip', 'slide'],
-    zooms: [[1.0, 1.1], [1.12, 1.0], [1.04, 1.14], [1.1, 1.02]],
+    brief: 'One run, one payoff. Open on the payoff for a second, then tell how it got there in 2 to 4 short first-person lines, in the order it happens on screen, and end on the payoff again or what comes after it. Mostly picture, little talk.',
+    words: [28, 48],
+    shot: [1.2, 2.0],
+    transitions: ['cut', 'zoom', 'cut', 'flash'],
+    zooms: [[1.0, 1.05], [1.17, 1.22], [1.06, 1.1], [1.2, 1.15]],
     punch: true,
     scenes: 3,
     clipSeconds: 22,
   },
   'hook-voiceover': {
-    brief: 'Hook, then the host talks the viewer through what makes the game fun while the gameplay plays in longer shots. Conversational, 4 to 6 lines, then the call to action.',
-    words: [40, 60],
-    shot: [2.0, 3.4],
-    transitions: ['cut', 'slide', 'cut', 'zoom'],
-    zooms: [[1.0, 1.08], [1.08, 1.0], [1.02, 1.1]],
+    brief: 'The maker talks. Hook, then 4 to 6 conversational first-person lines about what I built and what happens when you play it, each over the footage that shows it, in longer takes.',
+    words: [42, 62],
+    shot: [2.2, 3.4],
+    transitions: ['cut', 'zoom', 'cut', 'cut'],
+    zooms: [[1.0, 1.06], [1.15, 1.2], [1.05, 1.0]],
     punch: true,
     scenes: 2,
     clipSeconds: 30,
   },
   'fast-forward': {
-    brief: 'One whole run of the game fast-forwarded (recorded at several times speed). Few words: a hook, one or two lines reacting to what happens, then the call to action.',
-    words: [20, 35],
+    brief: 'One whole run of the game fast-forwarded (recorded at several times speed). Few words: a hook that says what will have happened by the end, one or two first-person lines reacting to what is on screen at that moment, the question, the call to action.',
+    words: [22, 38],
     shot: [30, 30], // one continuous shot
     continuous: true,
     transitions: ['cut'],
-    zooms: [[1.0, 1.05], [1.05, 1.0]],
+    zooms: [[1.0, 1.05]],
     punch: false,
     scenes: 1,
     timescale: 4,
@@ -35,29 +40,28 @@ export const FORMATS = {
     badge: (o, end) => ({ text: `x${o.timescale ?? 4}`, start: 0.2, end }),
   },
   'three-reasons': {
-    brief: '"3 reasons to play <game>": a hook, then three beats each with a short card text (max 4 words) and one spoken line, then the call to action. Each reason must be true and visible in the footage.',
-    words: [40, 60],
-    shot: [1.4, 2.4],
-    transitions: ['whip', 'zoom', 'whip', 'slide'],
-    zooms: [[1.0, 1.08], [1.08, 1.0]],
+    brief: '"3 things I put in <game>": a hook, then three beats each with a short card text (max 4 words) and one spoken first-person line, then the question and the call to action. Each thing must be true and on screen while it is said.',
+    words: [42, 62],
+    shot: [1.6, 2.6],
+    transitions: ['zoom', 'cut', 'flash', 'cut'],
+    zooms: [[1.0, 1.06], [1.16, 1.2], [1.06, 1.0]],
     punch: true,
     scenes: 3,
     clipSeconds: 24,
   },
   montage: {
-    brief: 'Sunday montage of 4 to 5 Toki games, about 4 seconds each with the game name on screen. Hook, one short line per game (in the same order), then "All free on playtoki.app".',
-    words: [30, 50],
-    shot: [1.6, 2.2],
-    transitions: ['whip', 'zoom', 'flash', 'slide'],
-    zooms: [[1.0, 1.08], [1.08, 1.0]],
+    brief: 'Sunday montage of 4 to 5 Toki games I made, about 4 seconds each with the game name on screen. Hook, one short first-person line per game (in the same order), the question "which one would you play first?", then "All free on playtoki.app".',
+    words: [32, 52],
+    shot: [1.6, 2.4],
+    transitions: ['zoom', 'flash', 'cut', 'zoom'],
+    zooms: [[1.0, 1.06], [1.14, 1.18]],
     punch: false,
     scenes: 1,
     clipSeconds: 10,
     endCard: 3.0,
-    // Two shots per game, games in order; the label names the game.
+    // A beat names its game ("game": slug); one that does not takes the games in order.
     clipFor: (i, n, clips) => clips[Math.min(clips.length - 1, Math.floor((i / n) * clips.length))],
     label: (i, n, clip) => clip.title,
-    cutsAt: (end, beats) => [],
   },
 };
 
