@@ -265,7 +265,7 @@
       "title": "Lot 47",
       "repo": "levisager11-oss/Lot-47",
       "dir": "Lot-47",
-      "ref": "claude/eloquent-rubin-ds3qg2",
+      "ref": "main",
       "build": [
         "npm ci --no-audit --no-fund",
         "npx vite build"
