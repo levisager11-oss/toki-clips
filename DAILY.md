@@ -24,17 +24,12 @@ attach it with the add_repo tool; a game that still cannot be found is skipped t
 ## 1. Choose
 
 ```bash
-node src/stats.mjs
 node src/pick.mjs
 ```
 
-`stats` reads how the posted Shorts are doing (views, likes, comments, subscribers) into
-`stats.json`. It never stops the run: without the YouTube key it says so and you carry on.
-
-`pick` writes `runs/<date>/plan.json`: the game (or games), format, scenes, seed and why, and
-`learn` (the best and worst Shorts so far, once there are numbers). Do not override the choice
-unless a rule in `src/pick.mjs` is broken. If it says today's video is already done (exit code
-3), stop here and report that.
+Writes `runs/<date>/plan.json`: the game (or games), format, scenes, seed and why. Do not
+override the choice unless a rule in `src/pick.mjs` is broken. If it says today's video is
+already done (exit code 3), stop here and report that.
 
 ## 2. Build and record
 
@@ -166,9 +161,6 @@ Write `runs/<date>/script.json`:
   in bio" instead of a link, since Instagram captions have no clickable links), `pinned_comment`
   (the question again, a little more concrete, for the owner to post and pin under the video:
   the first comment is the hardest one to get). Same truth rule as the voiceover.
-- **Learn from the numbers.** `plan.json` → `learn` (when the channel's numbers are available,
-  see `README.md`) lists the Shorts that did best and worst with their hooks, formats and
-  questions. Lean towards what the best have in common; do not copy a hook.
 - Different from the last videos: look at the last 10 entries in `history.json` and do not repeat
   their hook, opening line or question.
 
@@ -225,10 +217,10 @@ try the Google Drive connector: it cannot carry a video.
 ## 8. Commit
 
 ```bash
-git add history.json $(ls stats.json 2>/dev/null) && git commit -m "Video for <date>: <game>, <format>" && git push origin HEAD:main
+git add history.json && git commit -m "Video for <date>: <game>, <format>" && git push origin HEAD:main
 ```
 
-Only `history.json`, `stats.json` (and code you fixed) go into git; `runs/` is ignored. If the push is
+Only `history.json` (and code you fixed) goes into git; `runs/` is ignored. If the push is
 rejected, `git pull --rebase origin main` and push again.
 
 ## 9. Report

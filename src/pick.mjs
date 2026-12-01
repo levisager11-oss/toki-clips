@@ -7,14 +7,11 @@
 //    "round"; a game added later joins the running round).
 //  - Never the same game + scene + format within 60 days.
 //  - Never the same format as the day before.
-//  - Among the formats a game has had equally often, the choice leans towards the ones whose
-//    Shorts get more views (stats.json, from src/stats.mjs), without ever dropping one for good.
 //  - A game whose recording mode fails is skipped for the day (--skip) and noted in history.json.
 import fs from 'node:fs';
 import path from 'node:path';
 import { args, games as allGames, log, readJson, writeJson, ROOT } from './util.mjs';
 import { FORMATS } from './formats.mjs';
-import { formatScores, learn } from './stats.mjs';
 
 const DAY = 86400000;
 export const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' });
@@ -76,14 +73,7 @@ export function pick({ date = today(), game: forceGame, format: forceFormat, ski
     if (scenes.length) options.push({ f, scenes });
   }
   if (!options.length) throw new Error(`no format + scene left for ${g.slug} within the 60-day rule`);
-  // The format this game had least. Among equals the channel's numbers lean the draw: a format
-  // whose Shorts get twice the usual views is twice as likely, one with half is half as likely
-  // (never less than 0.5 or more than 2, and 1 while fewer than two of its videos have settled),
-  // so no format is dropped for good on the strength of a few videos.
-  const scores = formatScores(readJson(path.join(ROOT, 'stats.json'), null));
-  const weight = (f) => (scores[f]?.n >= 2 ? Math.min(2, Math.max(0.5, scores[f].score)) : 1);
-  const draw = (f) => -Math.log(1 - ((hashOf(f + date) % 9973) + 0.5) / 9973) / weight(f);
-  options.sort((a, b) => used(a.f) - used(b.f) || draw(a.f) - draw(b.f));
+  options.sort((a, b) => used(a.f) - used(b.f) || (hashOf(a.f + date) % 97) - (hashOf(b.f + date) % 97));
   const { f, scenes } = options[0];
   const F = FORMATS[f];
   // The primary scene (the hook) is the one used longest ago; then others for variety.
@@ -91,7 +81,7 @@ export function pick({ date = today(), game: forceGame, format: forceFormat, ski
   const rest = [...Array(sceneCount(g)).keys()].filter((s) => s !== byAge[0]).sort((a, b) => last(a).localeCompare(last(b)) || a - b);
   const sceneList = [byAge[0], ...rest].slice(0, Math.min(F.scenes, sceneCount(g)));
   const shoot = sceneList.map((s, i) => ({ game: g.slug, scene: s, seed: seed + i, seconds: F.clipSeconds, timescale: F.timescale ?? 1, primary: i === 0 }));
-  return finish({ date, format: f, seed, games: [g], shoot, round: thisRound, timescale: F.timescale, why: `round ${thisRound}: ${g.title} (shown ${lastShown(g) === '0000' ? 'never' : 'last on ' + lastShown(g)}), format ${f} (yesterday: ${yesterday?.format ?? 'none'}${scores[f]?.n >= 2 ? `; its Shorts get ${scores[f].score}x the usual views` : ''})` });
+  return finish({ date, format: f, seed, games: [g], shoot, round: thisRound, timescale: F.timescale, why: `round ${thisRound}: ${g.title} (shown ${lastShown(g) === '0000' ? 'never' : 'last on ' + lastShown(g)}), format ${f} (yesterday: ${yesterday?.format ?? 'none'})` });
 }
 
 function finish(p) {
@@ -101,9 +91,6 @@ function finish(p) {
     games: p.games.map((g) => ({ slug: g.slug, title: g.title, url: `https://playtoki.app/game/${g.slug}`, description: g.description, mood: g.mood, music: g.music, fit: g.record?.fit, video: g.video })),
     shoot: p.shoot,
   };
-  // What the posted Shorts say so far (best and worst hooks, formats), for writing the script.
-  const learned = learn(readJson(path.join(ROOT, 'stats.json'), null));
-  if (learned) plan.learn = learned;
   return plan;
 }
 

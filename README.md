@@ -8,17 +8,16 @@ step-by-step guide.
 ## How a video is made
 
 ```
-stats ──> pick ──> prepare ──> shoot ──> (Claude writes script.json) ──> produce ──> qa ──> finish
-numbers   rules     build the    record the    looks at the footage,        voice, edit,    checks    upload,
-                    games        game in its   writes the story: hook,      music, render   + frames  history
-                                 recording     lines placed on the
-                                 mode          footage, question
+pick ──> prepare ──> shoot ──> (Claude writes script.json) ──> produce ──> qa ──> finish
+rules     build the    record the    looks at the footage,        voice, edit,    checks    upload,
+          games        game in its   writes the story: hook,      music, render   + frames  history
+                       recording     lines placed on the
+                       mode          footage, question
 ```
 
 | Step | File | What it does |
 | --- | --- | --- |
-| stats | `src/stats.mjs` | Reads views, likes, comments and subscribers of the posted Shorts from YouTube into `stats.json`. Skips itself when there is no key. |
-| pick | `src/pick.mjs` | Chooses game, format, scenes and seed by the rotation rules (below), and adds what the numbers say so far (`plan.json` → `learn`). |
+| pick | `src/pick.mjs` | Chooses game, format, scenes and seed by the rotation rules (below). |
 | prepare | `src/prepare.mjs` | Checks out each game's `ref` from `games.json` and builds it. |
 | shoot | `src/shoot.mjs`, `src/record.mjs` | Films the game in its recording mode with Playwright and headless Chromium, frame by frame on a virtual clock (`src/vt-shim.js`), so the footage is perfectly smooth at 60 fps however slow software rendering is. Writes contact sheets (one frame a second) to look at. |
 | script | written by the daily session | `script.json`: hook, beats (first-person lines with Eleven v4 audio tags, each placed on a second of the footage), the question for the comments, music prompt, post texts. |
@@ -69,9 +68,6 @@ play first?").
 - Every game gets a video once before any game repeats (a "round"; a new game joins the round).
 - Never the same game + scene + format within 60 days.
 - Never the same format as the day before. Sundays are montages.
-- Among the formats a game has had equally often, the draw leans towards the ones whose Shorts
-  get more views than the channel's usual (`stats.json`): at most twice as likely, at least half,
-  and only once two videos of a format have been up for two days. No format is ever dropped.
 - A game whose recording mode fails is skipped that day and noted in `history.json` → `skipped`.
 
 ## Adding a game
@@ -99,22 +95,13 @@ Then the video is made with the free fallback: no voice, captions only, music fr
   web app in the owner's Google account (`drive/SETUP.md`). It is required: the Google Drive
   connector cannot carry a video (a few MB per call at most), and scheduled sessions have no
   connectors anyway.
-- YouTube numbers: a **network secret** on the cloud environment for `youtube.googleapis.com`
-  (header `X-Goog-Api-Key`) holding a YouTube Data API v3 key. To make one: Google Cloud console →
-  a project → "APIs & Services" → enable "YouTube Data API v3" → "Credentials" → "Create
-  credentials" → "API key", restricted to that API. It is free (the daily read uses about 4 of
-  10,000 quota units) and only reads public numbers. Locally, `YOUTUBE_API_KEY`. Without it
-  `src/stats.mjs` says so and the day's video is made as before. Uploads are matched to
-  `history.json` by the title written for the video, then its hook, then the day it went up, so
-  post each Short with its `youtube_title`.
-- `config.json`: the Toki voice, the budget, the Drive folder, the YouTube handle, video settings.
+- `config.json`: the Toki voice, the budget, the Drive folder, video settings.
 
 ## Running by hand
 
 ```bash
 bash setup.sh
-npm test                           # the edit's timeline, the stats, the rotation
-node src/stats.mjs                 # the channel's numbers (skips itself without a key)
+npm test                           # the edit's timeline and captions, the rotation
 node src/pick.mjs                  # or --game blocktown --format three-reasons
 node src/prepare.mjs --run runs/<date>
 node src/shoot.mjs --run runs/<date>

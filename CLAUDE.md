@@ -26,8 +26,6 @@ the scheduled daily run, `RECORDING.md` is the contract a game's recording mode 
 - The look is calm on purpose (the owner asked for "cleaner", 2026-12-01): one-line captions low
   in the frame, no tilted or bouncing text, no flashes, small differences in framing, quiet sound
   effects. Do not add decoration back.
-- `stats.json` (the channel's numbers) is written only by `src/stats.mjs`. The YouTube key is a
-  network secret for `youtube.googleapis.com`, like the ElevenLabs one: never in the repository.
 - Text positions in `remotion/Clip.tsx` (captions, hook, cards, question bubble, link panel) are
   checked against the YouTube Shorts / Instagram Reels interface areas in `src/qa.mjs` (`UNSAFE`,
   `textBoxes`). Move both together.
