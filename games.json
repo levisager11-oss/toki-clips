@@ -289,6 +289,39 @@
       "description": "A first-person power-empire sim. The AI boom has eaten the grid and Grimcoal's smoky coal plant runs the town. Start with empty pockets, pick up litter, buy a salvaged solar panel and sell your first watts. Build wind turbines, sun trackers and batteries, run cables on power poles, knock on doors to win customers and ride out storms until the last smokestack goes cold. Then take the train to two more towns, launch your own rockets and walk on the Moon and Mars.",
       "mood": "hopeful underdog to power empire, satisfying growth, scrappy and a little cheeky",
       "music": "upbeat electronic indie pop with bright synth plucks, a driving beat and a warm build, hopeful and energetic"
+    },
+    {
+      "slug": "lot-47",
+      "title": "Lot 47",
+      "repo": "levisager11-oss/Lot-47",
+      "dir": "Lot-47",
+      "ref": "main",
+      "build": [
+        "npm ci --no-audit --no-fund",
+        "npx vite build"
+      ],
+      "record": {
+        "serve": "dist",
+        "page": "",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "screenshot",
+        "scenes": 5,
+        "fastForward": [
+          0
+        ],
+        "loadTimeout": 120
+      },
+      "description": "An auction where everyone knows something different. Strange items go under the hammer, and each bidder is told one secret about what a lot is really worth. Bid live, bluff, and watch who gets nervous. At the end every lot is laid open and the biggest fortune wins. Play online with 3 to 6 friends, or alone against six computer bidders, each with a tell to learn.",
+      "mood": "sly, theatrical, tense and funny: an old auction house full of bluffers, going once, going twice",
+      "music": "playful sneaky swing with pizzicato strings, upright bass, brushed drums and muted brass, tension building towards the hammer",
+      "video": {
+        "captionBox": true
+      }
     }
   ]
 }
