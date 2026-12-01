@@ -118,10 +118,15 @@ export async function qa(runDir, { stt = true } = {}) {
   }
 
   // Captions and other text inside the safe zones (from the layout in Clip.tsx).
-  const textBoxes = [...(props.end.qr ? [{ name: 'end card QR', x: 190, y: 950, w: 700, h: 300 }] : []), { name: 'captions', x: 90, y: 1090, w: 820, h: 330 }, { name: 'hook', x: 70, y: 330, w: 940, h: 420 }, { name: 'watermark', x: 44, y: 196, w: 360, h: 80 }, { name: 'reason cards', x: 60, y: 330, w: 860, h: 300 }];
+  const textBoxes = [...(props.end.qr ? [{ name: 'end card QR', x: 190, y: 950, w: 700, h: 300 }] : []), { name: 'captions', x: 90, y: 1090, w: 820, h: 330 }, { name: 'hook', x: 70, y: 1110, w: 840, h: 200 }, { name: 'watermark', x: 44, y: 196, w: 360, h: 80 }, { name: 'reason cards', x: 60, y: 330, w: 860, h: 300 }];
   const hits = textBoxes.filter((b) => UNSAFE.some((z) => b.x < z.x + z.w && b.x + b.w > z.x && b.y < z.y + z.h && b.y + b.h > z.y));
-  check('text boxes inside the safe zones', !hits.length, hits.length ? hits.map((h) => h.name).join(', ') : 'captions 1090-1420 px, hook 330-750 px, watermark top left at 196 px');
+  check('text boxes inside the safe zones', !hits.length, hits.length ? hits.map((h) => h.name).join(', ') : 'captions 1090-1420 px, hook 1110-1310 px, watermark top left at 196 px');
   check('hook in the first 2 s', props.hook ? props.hook.start < 0.2 && props.hook.end <= 2.7 : props.caps[0]?.start < 1.5, props.hook ? `"${props.hook.text}" 0-${props.hook.end}s` : 'no hook text');
+  if (props.hook) {
+    const h = props.hook.text.split('\n').map((l) => l.trim()).filter(Boolean).join(' ');
+    check('hook one short line (26 letters or fewer)', h.length <= 26, `"${h}" (${h.length})`);
+  }
+  check('first shot starts sharp (no transition)', !props.segs[0]?.trans || props.segs[0].trans === 'cut', `first shot: ${props.segs[0]?.trans ?? 'cut'} from ${props.segs[0]?.from}s`);
   check('end card 2.4 s or longer', props.duration - props.end.start >= 2.4, `end card ${props.end.start.toFixed(2)}-${props.duration.toFixed(2)} s`);
   if (props.end.qr) {
     // Scan the QR code off the last frame, as a phone pointed at the screen would.

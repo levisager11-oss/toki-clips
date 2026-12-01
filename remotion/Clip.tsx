@@ -123,19 +123,19 @@ const Captions: React.FC<{ caps: Cap[]; t: number; fps: number; box?: boolean }>
 const Hook: React.FC<{ hook: NonNullable<Props['hook']>; t: number; fps: number }> = ({ hook, t, fps }) => {
   if (t < hook.start || t >= hook.end) return null;
   const f = (t - hook.start) * fps;
-  const slam = spring({ frame: f, fps, config: { damping: 9, stiffness: 220, mass: 0.7 }, from: 1.7, to: 1 });
+  // A small pop, readable from frame 1 (the frame the feed shows first): no big slam or shake.
+  const pop = spring({ frame: f, fps, config: { damping: 12, stiffness: 260, mass: 0.6 }, from: 1.12, to: 1 });
   const out = interpolate(t, [hook.end - 0.15, hook.end], [1, 0], clamp);
-  const shake = f < 10 ? Math.sin(f * 2.3) * (10 - f) * 1.4 : 0;
-  const lines = hook.text.toUpperCase().split('\n');
-  // As big as fits: the longest line has to stay on one line inside 940 px.
-  const size = Math.max(54, Math.min(96, Math.floor(840 / (0.6 * Math.max(...lines.map((l) => l.length))))));
+  // One compact line where the captions sit (they are hidden while the hook shows), so the
+  // gameplay fills the screen from the first frame.
+  const text = hook.text.toUpperCase().split('\n').map((l) => l.trim()).filter(Boolean).join(' ');
+  // Grotesk 900 runs about 0.68 em per capital: the pill (text + 52 px padding) has to fit in 840 px.
+  const size = Math.max(40, Math.min(76, Math.floor(740 / (0.7 * text.length))));
   return (
-    <div style={{ position: 'absolute', left: 70, right: 70, top: 330, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, opacity: out, transform: `translateX(${shake}px) scale(${slam}) rotate(-2deg)` }}>
-      {lines.map((l, i) => (
-        <div key={i} style={{ background: i % 2 ? 'white' : YELLOW, color: DARK, fontFamily: 'Grotesk', fontWeight: 900, fontSize: size, lineHeight: 1.05, padding: '10px 26px', borderRadius: 18, textAlign: 'center', whiteSpace: 'nowrap', boxShadow: '0 14px 40px rgba(0,0,0,0.45)' }}>
-          {l}
-        </div>
-      ))}
+    <div style={{ position: 'absolute', left: 70, right: 170, top: 1110, height: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: out, transform: `scale(${pop})` }}>
+      <div style={{ background: YELLOW, color: DARK, fontFamily: 'Grotesk', fontWeight: 900, fontSize: size, lineHeight: 1.05, padding: '12px 26px', borderRadius: 18, textAlign: 'center', whiteSpace: 'nowrap', boxShadow: '0 14px 40px rgba(0,0,0,0.45)' }}>
+        {text}
+      </div>
     </div>
   );
 };
