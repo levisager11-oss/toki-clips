@@ -86,7 +86,7 @@ export async function produce(runDir, { free = false } = {}) {
 
   const game = plan.format === 'montage' ? null : plan.games[0];
   const props = buildTimeline({ format: plan.format, clips, script, voice, game, seed: plan.seed, fps: CONFIG.video.fps, timescale: plan.timescale });
-  log(`timeline ${props.duration.toFixed(2)}s, ${props.segs.length} shots, end card at ${props.end.start.toFixed(2)}s`);
+  log(`timeline ${props.duration.toFixed(2)}s, ${props.segs.length} shots, call to action at ${props.end.start.toFixed(2)}s`);
 
   // Music: exactly as long as the video.
   const ms = Math.round(props.duration * 1000);

@@ -1,5 +1,5 @@
 // The promo video: gameplay segments with punch-ins and transitions, Shorts-style captions
-// synced to the voice, a hook, Toki branding and an end card. Everything comes from props
+// synced to the voice, a hook, Toki branding, a question for the comments and the call to action. Everything comes from props
 // (see src/edit.mjs), so this file holds only the look.
 import React from 'react';
 import {
@@ -15,8 +15,8 @@ const YELLOW = '#ffd23f', DARK = '#101317';
 
 export type Seg = {
   src: string; from: number; dur: number; start: number;
-  zoom?: [number, number]; punch?: number[]; trans?: 'cut' | 'whip' | 'zoom' | 'flash' | 'slide';
-  fit?: 'cover' | 'blur'; focusX?: number; label?: string; speed?: number;
+  zoom?: [number, number]; punch?: number[]; trans?: 'cut' | 'zoom' | 'flash';
+  fit?: 'cover' | 'blur'; focusX?: number; label?: string; labelEnd?: number; speed?: number;
 };
 export type Word = { text: string; start: number; end: number };
 export type Cap = { start: number; end: number; words: Word[] };
@@ -25,6 +25,7 @@ export type Props = {
   fps: number; duration: number;
   segs: Seg[]; caps: Cap[]; cards: Card[];
   hook: { text: string; start: number; end: number } | null;
+  ask?: { text: string; start: number; end: number } | null;
   badge: { text: string; start: number; end: number } | null;
   end: { start: number; title: string; url: string; line1: string; line2: string; games?: string[]; qr?: { url: string; size: number; d: string } };
   audio: { voPieces: { src: string; from: number; to: number; at: number }[]; music?: string; musicVol: number; duckVol: number; duck: [number, number][]; sfx: { src: string; at: number; vol: number }[] };
@@ -54,23 +55,17 @@ const Footage: React.FC<{ seg: Seg; local: number; fps: number }> = ({ seg, loca
   const t = local / fps;
   const [z0, z1] = seg.zoom ?? [1.0, 1.06];
   let scale = interpolate(t, [0, seg.dur], [z0, z1], { ...clamp, easing: Easing.inOut(Easing.quad) });
-  // Punch-ins: a quick zoom on a beat that settles back a little.
+  // A big moment: a small push in that settles back.
   for (const p of seg.punch ?? []) {
     const d = t - p;
-    if (d >= 0 && d < 0.6) scale *= 1 + 0.14 * Math.exp(-d * 5) * Math.min(1, d * 30);
+    if (d >= 0 && d < 0.8) scale *= 1 + 0.07 * Math.exp(-d * 4) * Math.min(1, d * 12);
   }
-  let x = 0, blur = 0, flash = 0;
-  const tin = seg.trans ?? 'cut', inT = 0.18;
-  if (t < inT) {
-    const k = 1 - t / inT;
-    if (tin === 'whip') { x = k * k * 900; blur = k * 30; }
-    if (tin === 'slide') { x = -k * k * 1080; }
-    if (tin === 'zoom') { scale *= 1 + k * k * 0.45; blur = k * 18; }
-    if (tin === 'flash') flash = k;
-  }
-  // The end of a segment leaves towards the next one's whip.
-  const outT = seg.dur - t;
-  if (outT < 0.1) { x -= (1 - outT / 0.1) ** 2 * 500; blur = Math.max(blur, (1 - outT / 0.1) * 20); }
+  // Marks of a jump in time or place. The picture never leaves its edges (scale stays at 1 or
+  // above, no sideways move): a frame that shows the background reads as a glitch.
+  let blur = 0, flash = 0;
+  const tin = seg.trans ?? 'cut';
+  if (tin === 'zoom' && t < 0.2) { const k = 1 - t / 0.2; scale *= 1 + k * k * 0.14; blur = k * k * 6; }
+  if (tin === 'flash' && t < 0.12) flash = 1 - t / 0.12;
   const video = (
     <OffthreadVideo src={staticFile(seg.src)} trimBefore={Math.round(seg.from * fps)} playbackRate={seg.speed ?? 1} muted
       style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${(seg.focusX ?? 0.5) * 100}% 50%` }} />
@@ -80,14 +75,14 @@ const Footage: React.FC<{ seg: Seg; local: number; fps: number }> = ({ seg, loca
       {seg.fit === 'blur' ? (
         <>
           <AbsoluteFill style={{ filter: 'blur(40px) brightness(0.55)', transform: 'scale(1.3)' }}>{video}</AbsoluteFill>
-          <AbsoluteFill style={{ transform: `translateX(${x}px) scale(${scale})`, filter: blur ? `blur(${blur}px)` : undefined, display: 'flex', alignItems: 'center' }}>
+          <AbsoluteFill style={{ transform: `scale(${scale})`, filter: blur ? `blur(${blur}px)` : undefined, display: 'flex', alignItems: 'center' }}>
             <OffthreadVideo src={staticFile(seg.src)} trimBefore={Math.round(seg.from * fps)} playbackRate={seg.speed ?? 1} muted style={{ width: '100%', objectFit: 'contain' }} />
           </AbsoluteFill>
         </>
       ) : (
-        <AbsoluteFill style={{ transform: `translateX(${x}px) scale(${scale})`, filter: blur ? `blur(${blur}px)` : undefined }}>{video}</AbsoluteFill>
+        <AbsoluteFill style={{ transform: `scale(${scale})`, filter: blur ? `blur(${blur}px)` : undefined }}>{video}</AbsoluteFill>
       )}
-      {flash > 0 && <AbsoluteFill style={{ backgroundColor: 'white', opacity: flash * 0.85 }} />}
+      {flash > 0 && <AbsoluteFill style={{ backgroundColor: 'white', opacity: flash * 0.35 }} />}
       {/* A soft dark edge at top and bottom keeps text readable on bright footage. */}
       <AbsoluteFill style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.35) 100%)' }} />
     </AbsoluteFill>
@@ -98,44 +93,58 @@ const Footage: React.FC<{ seg: Seg; local: number; fps: number }> = ({ seg, loca
 
 const stroke = (px: number) => ({ WebkitTextStroke: `${px}px ${DARK}`, paintOrder: 'stroke fill' as const });
 
+// One calm line low in the picture, clear of the action: the whole line is there at once and
+// the word being spoken is yellow. No bounce, no tilt.
 const Captions: React.FC<{ caps: Cap[]; t: number; fps: number; box?: boolean }> = ({ caps, t, fps, box }) => {
   const cap = caps.find((c) => t >= c.start && t < c.end);
   if (!cap) return null;
   const since = (t - cap.start) * fps;
-  const pop = spring({ frame: since, fps, config: { damping: 11, stiffness: 260, mass: 0.6 }, from: 0.55, to: 1 });
+  const k = interpolate(since, [0, 5], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  // Grotesk 900 runs about 0.68 em per capital and the line has to fit in 800 px. Every line of
+  // up to 16 letters (the longest src/edit.mjs makes, bar a single long word) has the same size.
+  const letters = cap.words.reduce((n, w) => n + w.text.length, 0) + cap.words.length - 1;
+  const size = Math.max(48, Math.min(74, Math.floor(800 / (0.68 * letters))));
   return (
-    <div style={{ position: 'absolute', left: 90, right: 170, top: 1090, height: 330, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ transform: `scale(${pop})`, textAlign: 'center', lineHeight: 1.04, ...(box ? { background: 'rgba(16,19,23,0.92)', borderRadius: 30, padding: '18px 22px', boxShadow: '0 16px 50px rgba(0,0,0,0.55)' } : {}), fontFamily: 'Grotesk', fontWeight: 900, fontSize: 104, textTransform: 'uppercase', letterSpacing: -1 }}>
-        {cap.words.map((w, i) => {
-          const on = t >= w.start;
-          const active = t >= w.start && t < w.end + 0.05;
-          return (
-            <span key={i} style={{ color: active ? YELLOW : on ? 'white' : 'rgba(255,255,255,0.55)', ...stroke(14), display: 'inline-block', margin: '0 0.17em', transform: active ? 'scale(1.08) rotate(-1deg)' : undefined, textShadow: '0 8px 24px rgba(0,0,0,0.45)' }}>
-              {w.text}
-            </span>
-          );
-        })}
+    <div style={{ position: 'absolute', left: 90, right: 170, top: 1250, height: 170, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ opacity: k, transform: `translateY(${(1 - k) * 14}px)`, whiteSpace: 'nowrap', lineHeight: 1, ...(box ? { background: 'rgba(16,19,23,0.92)', borderRadius: 26, padding: '20px 30px', boxShadow: '0 16px 50px rgba(0,0,0,0.55)' } : {}), fontFamily: 'Grotesk', fontWeight: 900, fontSize: size, textTransform: 'uppercase', letterSpacing: -0.5 }}>
+        {cap.words.map((w, i) => (
+          <span key={i} style={{ color: t >= w.start && t < w.end + 0.05 ? YELLOW : 'white', ...stroke(9), display: 'inline-block', margin: '0 0.14em', textShadow: '0 4px 18px rgba(0,0,0,0.5)' }}>
+            {w.text}
+          </span>
+        ))}
       </div>
     </div>
   );
 };
 
+/** Splits a short line into two of about the same length (or leaves it as one). */
+export function twoLines(text: string, min = 14): string[] {
+  const words = text.trim().split(/\s+/);
+  if (text.length <= min || words.length < 2) return [text.trim()];
+  let best = [text], bestLen = text.length;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(' '), b = words.slice(i).join(' ');
+    if (Math.max(a.length, b.length) < bestLen) { best = [a, b]; bestLen = Math.max(a.length, b.length); }
+  }
+  return best;
+}
+
 const Hook: React.FC<{ hook: NonNullable<Props['hook']>; t: number; fps: number }> = ({ hook, t, fps }) => {
   if (t < hook.start || t >= hook.end) return null;
   const f = (t - hook.start) * fps;
-  const slam = spring({ frame: f, fps, config: { damping: 9, stiffness: 220, mass: 0.7 }, from: 1.7, to: 1 });
+  // Readable from frame 1 (the frame the feed shows first): it only settles a little.
+  const pop = spring({ frame: f, fps, config: { damping: 16, stiffness: 240, mass: 0.6 }, from: 1.05, to: 1 });
   const out = interpolate(t, [hook.end - 0.15, hook.end], [1, 0], clamp);
-  const shake = f < 10 ? Math.sin(f * 2.3) * (10 - f) * 1.4 : 0;
-  const lines = hook.text.toUpperCase().split('\n');
-  // As big as fits: the longest line has to stay on one line inside 940 px.
-  const size = Math.max(54, Math.min(96, Math.floor(840 / (0.6 * Math.max(...lines.map((l) => l.length))))));
+  // Where the captions sit (they are hidden while the hook shows), so the gameplay above stays
+  // free. One yellow card, two lines, as big as they fit: Grotesk 900 runs about 0.7 em per
+  // capital and a line (text + 68 px padding) has to fit in 840 px.
+  const lines = twoLines(hook.text.toUpperCase().split('\n').map((l) => l.trim()).filter(Boolean).join(' '));
+  const size = Math.max(48, Math.min(100, Math.floor(770 / (0.7 * Math.max(...lines.map((l) => l.length))))));
   return (
-    <div style={{ position: 'absolute', left: 70, right: 70, top: 330, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 14, opacity: out, transform: `translateX(${shake}px) scale(${slam}) rotate(-2deg)` }}>
-      {lines.map((l, i) => (
-        <div key={i} style={{ background: i % 2 ? 'white' : YELLOW, color: DARK, fontFamily: 'Grotesk', fontWeight: 900, fontSize: size, lineHeight: 1.05, padding: '10px 26px', borderRadius: 18, textAlign: 'center', whiteSpace: 'nowrap', boxShadow: '0 14px 40px rgba(0,0,0,0.45)' }}>
-          {l}
-        </div>
-      ))}
+    <div style={{ position: 'absolute', left: 70, right: 170, top: 1090, height: 330, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: out, transform: `scale(${pop})` }}>
+      <div style={{ background: YELLOW, color: DARK, fontFamily: 'Grotesk', fontWeight: 900, fontSize: size, lineHeight: 1.08, padding: '22px 34px', borderRadius: 30, textAlign: 'center', boxShadow: '0 14px 40px rgba(0,0,0,0.4)' }}>
+        {lines.map((l, i) => <div key={i} style={{ whiteSpace: 'nowrap' }}>{l}</div>)}
+      </div>
     </div>
   );
 };
@@ -170,47 +179,51 @@ const Watermark: React.FC = () => (
   </div>
 );
 
-// For TV and computer viewers: point the phone at the screen. Dark modules on white with a
-// quiet zone, so phones read it even off a TV across the room.
-const QrTile: React.FC<{ qr: NonNullable<Props['end']['qr']>; label: string; k: number; rise: number }> = ({ qr, label, k, rise }) => (
-  <div style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 30, opacity: k, transform: `translateY(${rise}px)` }}>
-    <div style={{ background: 'white', padding: 18, borderRadius: 24, boxShadow: '0 16px 50px rgba(0,0,0,0.45)' }}>
-      <svg width={250} height={250} viewBox={`-1 -1 ${qr.size + 2} ${qr.size + 2}`} shapeRendering="crispEdges" style={{ display: 'block' }}>
-        <path d={qr.d} fill={DARK} />
-      </svg>
-    </div>
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 10, maxWidth: 380 }}>
-      <div style={{ fontFamily: 'Grotesk', fontWeight: 900, fontSize: 52, color: YELLOW, lineHeight: 1.05 }}>Scan to play</div>
-      <div style={{ fontFamily: 'Grotesk', fontWeight: 600, fontSize: 34, color: 'rgba(255,255,255,0.8)', lineHeight: 1.2 }}>{label.replace(/\//g, '/\u200b')}</div>
-    </div>
-  </div>
-);
-
-const EndCard: React.FC<{ end: Props['end']; t: number; fps: number; last?: Seg }> = ({ end, t, fps, last }) => {
-  const f = (t - end.start) * fps;
-  const fade = interpolate(f, [0, 8], [0, 1], clamp);
-  const pop = spring({ frame: f - 4, fps, config: { damping: 10, stiffness: 180 } });
-  const rise = (d: number) => interpolate(f, [d, d + 10], [60, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
-  const show = (d: number) => interpolate(f, [d, d + 8], [0, 1], clamp);
-  const pulse = 1 + Math.sin(f / 5) * 0.035 * show(26);
+// The question for the comments: a speech bubble at the top whose tail points at the comment
+// button on the right. It stays to the last frame, so it is still there when the video loops.
+const AskCard: React.FC<{ ask: NonNullable<Props['ask']>; t: number; fps: number }> = ({ ask, t, fps }) => {
+  if (t < ask.start || t >= ask.end) return null;
+  const f = (t - ask.start) * fps;
+  const pop = spring({ frame: f, fps, config: { damping: 15, stiffness: 220, mass: 0.7 }, from: 0.6, to: 1 });
+  const lines = twoLines(ask.text, 18);
+  const size = Math.max(46, Math.min(78, Math.floor(700 / (0.56 * Math.max(...lines.map((l) => l.length))))));
   return (
-    <AbsoluteFill style={{ opacity: fade }}>
-      {last && (
-        <AbsoluteFill style={{ filter: 'blur(28px) brightness(0.4)', transform: 'scale(1.2)' }}>
-          <OffthreadVideo src={staticFile(last.src)} trimBefore={Math.round((last.from + last.dur) * fps)} muted style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-        </AbsoluteFill>
-      )}
-      <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 42%, rgba(16,19,23,0.55), rgba(16,19,23,0.95) 70%)' }} />
-      <div style={{ position: 'absolute', left: 80, right: 80, top: end.qr ? 330 : 470, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: end.qr ? 24 : 34 }}>
-        <Img src={logo} style={{ width: end.qr ? 190 : 300, height: end.qr ? 190 : 300, borderRadius: end.qr ? 40 : 60, transform: `scale(${pop}) rotate(${(1 - pop) * -12}deg)`, boxShadow: '0 20px 70px rgba(255,210,63,0.25)' }} />
-        <div style={{ fontFamily: 'Pixel', fontSize: end.qr ? 96 : 120, color: 'white', letterSpacing: 12, opacity: show(8), transform: `translateY(${rise(8)}px)` }}>TOKI</div>
-        <div style={{ fontFamily: 'Grotesk', fontWeight: 800, fontSize: end.qr ? 62 : 70, color: 'white', textAlign: 'center', lineHeight: 1.15, opacity: show(14), transform: `translateY(${rise(14)}px)` }}>{end.line1}</div>
-        <div style={{ fontFamily: 'Grotesk', fontWeight: 900, fontSize: end.qr ? 88 : 96, color: DARK, background: YELLOW, padding: '14px 44px', borderRadius: 26, opacity: show(22), transform: `translateY(${rise(22)}px) scale(${pulse})`, boxShadow: '0 16px 50px rgba(255,210,63,0.35)' }}>{end.line2}</div>
-        {end.qr ? <QrTile qr={end.qr} label={end.url} k={show(30)} rise={rise(30)} /> : (
-          <div style={{ fontFamily: 'Grotesk', fontWeight: 600, fontSize: 44, color: 'rgba(255,255,255,0.8)', opacity: show(30) }}>{end.url}</div>
-        )}
+    <div style={{ position: 'absolute', left: 60, right: 160, top: 320, display: 'flex', justifyContent: 'center', transform: `scale(${pop})`, transformOrigin: '85% 100%' }}>
+      <div style={{ position: 'relative', background: 'white', color: DARK, fontFamily: 'Grotesk', fontWeight: 900, fontSize: size, lineHeight: 1.08, padding: '26px 36px', borderRadius: 34, textAlign: 'center', boxShadow: '0 16px 50px rgba(0,0,0,0.5)' }}>
+        {lines.map((l, i) => <div key={i} style={{ whiteSpace: 'nowrap' }}>{l}</div>)}
+        <div style={{ position: 'absolute', right: 70, bottom: -34, width: 0, height: 0, borderLeft: '10px solid transparent', borderRight: '44px solid transparent', borderTop: '40px solid white' }} />
       </div>
-    </AbsoluteFill>
+    </div>
+  );
+};
+
+// The call to action: a panel that slides in over the gameplay, which keeps running. For phone
+// viewers the address, for TV and computer viewers (about 30% of Shorts watch time) a QR code to
+// point the phone at: dark modules on white with a quiet zone, so phones read it across a room.
+const EndPanel: React.FC<{ end: Props['end']; t: number; fps: number }> = ({ end, t, fps }) => {
+  const f = (t - end.start) * fps;
+  const inY = spring({ frame: f, fps, config: { damping: 15, stiffness: 170, mass: 0.8 }, from: 560, to: 0 });
+  const shade = interpolate(f, [0, 10], [0, 1], clamp);
+  const pulse = 1 + Math.sin(f / 5) * 0.03 * interpolate(f, [22, 32], [0, 1], clamp);
+  const qr = end.qr;
+  return (
+    <>
+      <AbsoluteFill style={{ opacity: shade, background: 'linear-gradient(to bottom, rgba(0,0,0,0) 46%, rgba(0,0,0,0.45) 72%, rgba(0,0,0,0.6) 100%)' }} />
+      <div style={{ position: 'absolute', left: 60, top: 1075, width: 840, height: 360, boxSizing: 'border-box', padding: 28, borderRadius: 44, background: 'rgba(16,19,23,0.93)', boxShadow: '0 24px 70px rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 30, transform: `translateY(${inY}px)` }}>
+        {qr && (
+          <div style={{ flex: 'none', background: 'white', padding: 16, borderRadius: 24 }}>
+            <svg width={250} height={250} viewBox={`-1 -1 ${qr.size + 2} ${qr.size + 2}`} shapeRendering="crispEdges" style={{ display: 'block' }}>
+              <path d={qr.d} fill={DARK} />
+            </svg>
+          </div>
+        )}
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: qr ? 'flex-start' : 'center', gap: 16, minWidth: 0 }}>
+          <div style={{ fontFamily: 'Grotesk', fontWeight: 800, fontSize: 54, color: 'white', lineHeight: 1.08, textWrap: 'balance' } as React.CSSProperties}>{end.line1}</div>
+          <div style={{ fontFamily: 'Grotesk', fontWeight: 900, fontSize: 58, color: DARK, background: YELLOW, padding: '10px 22px', borderRadius: 20, whiteSpace: 'nowrap', transform: `scale(${pulse})`, transformOrigin: qr ? '0% 50%' : '50% 50%', boxShadow: '0 12px 40px rgba(255,210,63,0.3)' }}>{end.line2}</div>
+          {qr && <div style={{ fontFamily: 'Grotesk', fontWeight: 600, fontSize: 34, color: 'rgba(255,255,255,0.75)' }}>or scan to play</div>}
+        </div>
+      </div>
+    </>
   );
 };
 
@@ -250,17 +263,19 @@ export const Clip: React.FC<Props> = (p) => {
           </Sequence>
         );
       })}
-      {p.segs.map((s, i) => s.label && t >= s.start && t < s.start + s.dur && (
-        <div key={'l' + i} style={{ position: 'absolute', left: 0, right: 0, top: 1480, display: 'flex', justifyContent: 'center' }}>
-          <div style={{ fontFamily: 'Grotesk', fontWeight: 900, fontSize: 70, color: DARK, background: YELLOW, padding: '8px 30px', borderRadius: 18, transform: `scale(${spring({ frame: (t - s.start) * fps, fps, config: { damping: 12 } })})` }}>{s.label}</div>
+      {/* Montage: the game's name, top left under the watermark, while that game is on screen. */}
+      {p.segs.map((s, i) => s.label && t >= s.start && t < (s.labelEnd ?? s.start + s.dur) && !(p.ask && t >= p.ask.start) && (
+        <div key={'l' + i} style={{ position: 'absolute', left: 44, top: 300, display: 'flex' }}>
+          <div style={{ fontFamily: 'Grotesk', fontWeight: 900, fontSize: 76, color: DARK, background: YELLOW, padding: '8px 30px', borderRadius: 20, boxShadow: '0 12px 36px rgba(0,0,0,0.45)', transformOrigin: '0% 50%', transform: `scale(${spring({ frame: (t - s.start) * fps, fps, config: { damping: 12 } })})` }}>{s.label}</div>
         </div>
       ))}
-      {!inEnd && p.cards.map((c, i) => <ReasonCard key={i} card={c} t={t} fps={fps} />)}
-      {!inEnd && p.hook && <Hook hook={p.hook} t={t} fps={fps} />}
+      {p.cards.map((c, i) => <ReasonCard key={i} card={c} t={t} fps={fps} />)}
+      {p.hook && <Hook hook={p.hook} t={t} fps={fps} />}
       {!inEnd && <Captions caps={p.caps} t={t} fps={fps} box={p.look?.captionBox} />}
-      {!inEnd && p.badge && <Badge badge={p.badge} t={t} />}
-      {inEnd && <EndCard end={p.end} t={t} fps={fps} last={p.segs[p.segs.length - 1]} />}
-      {p.watermark && !inEnd && <Watermark />}
+      {p.badge && <Badge badge={p.badge} t={t} />}
+      {inEnd && <EndPanel end={p.end} t={t} fps={fps} />}
+      {p.ask && <AskCard ask={p.ask} t={t} fps={fps} />}
+      {p.watermark && <Watermark />}
       {p.audio.voPieces.map((v, i) => (
         <Sequence key={'v' + i} from={Math.round(v.at * fps)}>
           <Audio src={staticFile(v.src)} trimBefore={Math.round(v.from * fps)} trimAfter={Math.round(v.to * fps)} />

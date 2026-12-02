@@ -10,35 +10,58 @@ step-by-step guide.
 ```
 pick ──> prepare ──> shoot ──> (Claude writes script.json) ──> produce ──> qa ──> finish
 rules     build the    record the    looks at the footage,        voice, edit,    checks    upload,
-          games        game in its   writes hook, lines, music    music, render   + frames  history
-                       recording     prompt
-                       mode
+          games        game in its   writes the story: hook,      music, render   + frames  history
+                       recording     lines placed on the
+                       mode          footage, question
 ```
 
 | Step | File | What it does |
 | --- | --- | --- |
 | pick | `src/pick.mjs` | Chooses game, format, scenes and seed by the rotation rules (below). |
 | prepare | `src/prepare.mjs` | Checks out each game's `ref` from `games.json` and builds it. |
-| shoot | `src/shoot.mjs`, `src/record.mjs` | Films the game in its recording mode with Playwright and headless Chromium, frame by frame on a virtual clock (`src/vt-shim.js`), so the footage is perfectly smooth at 60 fps however slow software rendering is. Writes contact sheets to look at. |
-| script | written by the daily session | `script.json`: hook, beats (lines with Eleven v4 audio tags), music prompt. |
-| produce | `src/produce.mjs`, `src/edit.mjs`, `remotion/` | Voice (ElevenLabs Eleven v4, with word timings), the edit (cuts on the beats, punch-ins, transitions, captions word by word, hook, reason cards, sound effects, ducking), music from Eleven Music at exactly the video's length, render with Remotion, loudness to -14 LUFS. |
-| qa | `src/qa.mjs` | Format, length, bitrate, black or frozen picture, loudness, voice vs music, a transcript compared with the script, safe zones, the end card's QR code scanned off the last frame, and frame sheets for a person (or Claude) to look at. |
-| finish | `src/finish.mjs`, `src/upload.mjs` | Writes `<date>_<slug>_<format>.json`, uploads it and the video to Drive, adds the video to `history.json`. |
+| shoot | `src/shoot.mjs`, `src/record.mjs` | Films the game in its recording mode with Playwright and headless Chromium, frame by frame on a virtual clock (`src/vt-shim.js`), so the footage is perfectly smooth at 60 fps however slow software rendering is. Writes contact sheets (one frame a second) to look at. |
+| script | written by the daily session | `script.json`: hook, beats (first-person lines with Eleven v4 audio tags, each placed on a second of the footage), the question for the comments, music prompt, post texts. |
+| produce | `src/produce.mjs`, `src/edit.mjs`, `remotion/` | Voice (ElevenLabs Eleven v4, with word timings), the edit (below), music from Eleven Music at exactly the video's length, render with Remotion, loudness to -14 LUFS. |
+| qa | `src/qa.mjs` | Format, length, bitrate, black or frozen picture, loudness, voice vs music, a transcript compared with the script, safe zones, every beat placed on footage, the question on screen, the QR code scanned off the last frame, and frame sheets for a person (or Claude) to look at. |
+| finish | `src/finish.mjs`, `src/upload.mjs` | Writes `<date>_<slug>_<format>.json` (with the post texts and the comment to pin), uploads it and the video to Drive, adds the video to `history.json`. |
 
-**End card:** the big `playtoki.app` pill for phone viewers, plus a QR code to the game's page
-for people watching on a TV or computer (about 30% of Shorts watch time), who can point their phone
-at the screen. The QR is built in `src/edit.mjs` (`qrFor`) and drawn in `remotion/Clip.tsx` (`QrTile`).
+## The edit (`src/edit.mjs`, `remotion/Clip.tsx`)
 
-**Why Remotion for the edit:** animated captions, punch-ins, transitions and the end card are
+The videos are told by the games' maker in the first person, as one small story: the payoff
+first, how it got there, a question for the comments, the link. What keeps a viewer is being able
+to follow what happens, so:
+
+- **One continuous take per beat.** Each line of the script names its footage (`scene`, `at`,
+  optionally `until` to show a longer stretch faster), and that footage plays unbroken while the
+  line is spoken. What is said is what is seen, in the order it happened.
+- **Pace comes from framing, not from shuffling.** A long take is cut into shots that only
+  change the framing (wide, punched in). Time and place jump only between beats, marked by a
+  sharp cut, a quick push in or a flash. Nothing moves the picture off its edges: a transition
+  that shows the background for a few frames looks like a glitch.
+- **Opening:** frame 1 is sharp and shows the payoff, with the hook big on two lines where the
+  captions sit.
+- **Ending:** no end card. The gameplay keeps running to the last frame while the question
+  stays in a speech bubble at the top and a panel slides in with `playtoki.app` for phone viewers
+  and a QR code to the game's page for people watching on a TV or computer (about 30% of Shorts
+  watch time). A full-screen card is where viewers swipe; a video that is watched to its last
+  frame, and loops, is ranked higher. The QR is built in `qrFor` and drawn in `EndPanel`.
+- **A calm picture.** Captions are one line low in the frame, clear of the action, split into
+  even lines ("you build / the track", never "you build the / track"), with the spoken word in
+  yellow. Nothing is tilted or bounces, there are no flashes, framings differ only a little, and
+  the few sound effects are quiet. The game is what the viewer should look at.
+- Reason cards, music ducked under the voice.
+
+**Why Remotion for the edit:** animated captions, punch-ins, transitions and the panel are
 plain React and CSS, timed to the exact frame, rendered by headless Chrome. ffmpeg alone would
 mean hand-written filter graphs for every animation. ffmpeg still does the heavy lifting around
 it (recording to H.264, loudness, checks).
 
 ## Formats
 
-`src/formats.mjs`: `best-moments` (fast cuts on the music), `hook-voiceover` (longer shots, the
-host talks), `fast-forward` (one run recorded at x4), `three-reasons` (numbered cards),
-`montage` (Sundays: 4-5 games, about 4 s each, "All free on playtoki.app").
+`src/formats.mjs`: `best-moments` (one run, one payoff, little talk), `hook-voiceover` (longer
+takes, the maker talks), `fast-forward` (one run recorded at x4), `three-reasons` ("3 things I put
+in <game>", numbered cards), `montage` (Sundays: 4-5 games, about 4 s each, "which one would you
+play first?").
 
 ## Rotation rules (`src/pick.mjs`)
 
@@ -78,6 +101,7 @@ Then the video is made with the free fallback: no voice, captions only, music fr
 
 ```bash
 bash setup.sh
+npm test                           # the edit's timeline and captions, the rotation
 node src/pick.mjs                  # or --game blocktown --format three-reasons
 node src/prepare.mjs --run runs/<date>
 node src/shoot.mjs --run runs/<date>

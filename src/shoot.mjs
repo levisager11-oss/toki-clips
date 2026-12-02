@@ -15,7 +15,7 @@ export function motion(file) {
 }
 
 /** A sheet of frames every `every` seconds, with the time printed on each. */
-export function contactSheet(file, out, every = 2, cols = 6, width = 180) {
+export function contactSheet(file, out, every = 1, cols = 8, width = 180) {
   const dur = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', file]).toString();
   const n = Math.max(1, Math.floor(dur / every));
   const rows = Math.ceil(n / cols);
@@ -42,7 +42,8 @@ export async function shoot(runDir) {
     }
     info.motion ??= motion(raw);
     writeJson(raw.replace(/\.mp4$/, '.json'), info);
-    const sheet = contactSheet(raw, path.join(runDir, 'look', path.basename(raw).replace(/\.mp4$/, '.jpg')), job.seconds > 40 ? 4 : 2);
+    // One frame a second: the script places every line on the second that shows it ("at").
+    const sheet = contactSheet(raw, path.join(runDir, 'look', path.basename(raw).replace(/\.mp4$/, '.jpg')), job.seconds > 40 ? 2 : 1);
     const still = info.motion.length > 20 && info.motion.slice(10).every((v) => v < 0.15);
     clips.push({ ...job, ok: !still, error: still ? 'the picture does not move' : undefined, src: path.basename(raw), sheet: path.relative(ROOT, sheet), about: info.sceneInfo?.about, moments: info.moments, errors: info.errors });
   }

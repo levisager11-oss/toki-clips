@@ -103,6 +103,125 @@
       "drive": "https://drive.google.com/file/d/1uWR_n_liyPbXZnFTT7UAeU6bsF6eg2Lz/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-01",
+      "game": "localhost",
+      "games": [
+        "localhost"
+      ],
+      "title": "localhost",
+      "link": "https://playtoki.app/game/localhost",
+      "format": "three-reasons",
+      "round": 1,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "localhost",
+          "scene": 0,
+          "seed": 15600,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "localhost",
+          "scene": 1,
+          "seed": 15601,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "localhost",
+          "scene": 2,
+          "seed": 15602,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 15600,
+      "hook": "FROM BEDROOM TO THE SUN",
+      "youtube_title": "From a bedroom server to the sun ☀️ #Shorts",
+      "description": "A bedroom server grows into a datacenter, survives a DDoS and a Friday deploy (almost), then moves under the sea, into orbit, onto the Moon and around the sun.\n\nlocalhost is a browser game where you buy machines, balance power and cooling, and click away the alerts before everything goes down. Free, no download.\n▶ Play: https://playtoki.app/game/localhost\n\n#tycoon #servers #sysadmin #browsergames #indiegame #Shorts",
+      "instagram_caption": "From a bedroom server to the sun ☀️\n\nBuy machines, keep power and cooling in balance, and click away the DDoS before everything goes down. Then take your servers under the sea, into orbit and onto the Moon.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#tycoon #servers #sysadmin #browsergames #indiegame",
+      "voiceover": "[excited] From your bedroom... all the way to the sun! One: a Raspberry Pi grows into a datacenter. [laughs] Two: a DDoS, a deploy on Friday. Miss one, everything goes down. [impressed] Three: under the sea, into orbit, onto the Moon. [excited] localhost. Play free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Driving synthwave chiptune instrumental for a nerdy server-tycoon game ad: pulsing analog bass, bright 8-bit arpeggios and blips, a tense alarm-like synth stab in the middle, numbers-going-up energy but light enough to leave room for a voiceover, 120 bpm, clean ending, no vocals",
+      "music": "music-95ec239712c1423dcff1.mp3",
+      "length": 23.09,
+      "cost": {
+        "credits": 402,
+        "usd": 0.0652,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1zddfPjlDaai6h245N6-2fCdiiGz-AJ27/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
+    },
+    {
+      "date": "2026-12-01",
+      "game": "marble-yard",
+      "games": [
+        "marble-yard"
+      ],
+      "title": "Marble Yard",
+      "link": "https://playtoki.app/game/marble-yard",
+      "format": "best-moments",
+      "round": 1,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "marble-yard",
+          "scene": 0,
+          "seed": 93219,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "marble-yard",
+          "scene": 1,
+          "seed": 93220,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "marble-yard",
+          "scene": 2,
+          "seed": 93221,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 93219,
+      "note": "Extra video of 2026-12-01, made while reworking the edit and posted by the owner by hand (not in Drive). Voice through the ElevenLabs connector, music from the library.",
+      "hook": "I BUILT A MARBLE RACE GAME",
+      "question": "What would you build?",
+      "pinned_comment": "What would you build first: a loop, a jump or a giant funnel?",
+      "youtube_title": "I built a marble race game. What would you build? #Shorts",
+      "description": "I made a game about racing marbles: you build the track piece by piece, let eight marbles go, and the first one home wins.\n\nMarble Yard is a marble run builder with ramps, loops, funnels and jumps. Build against the clock on your own, or with up to 8 friends in one room. Free, no download.\n▶ Play: https://playtoki.app/game/marble-yard\n\n#marblerun #marblerace #browsergames #indiegame #Shorts",
+      "instagram_caption": "I built a marble race game 🏁\n\nYou build the track piece by piece, let the marbles go, and the first one home wins. What would you build?\n\n🎮 Play free on playtoki.app (link in bio)\n\n#marblerun #marblerace #browsergames #indiegame #gamedev",
+      "voiceover": "[excited] I made a game about racing marbles! You build the track, piece by piece. [mischievously] Then you let them go. Down the drop, through the hoop... [excited] and the first one home wins! [curious] What would you build? [excited] Marble Yard is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": null,
+      "music": "upbeat.mp3",
+      "length": 15.33,
+      "cost": {
+        "credits": 273,
+        "usd": 0.0443,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": null,
+      "uploaded": "posted by hand",
+      "problems": []
     }
   ],
   "skipped": []
