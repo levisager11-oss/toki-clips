@@ -259,6 +259,39 @@
       "description": "Everyone gets the same box of track pieces and two minutes to build a marble run: ramps, loops, funnels, jumps. Then the marbles race down it. Alone you build for the fastest time, and stars unlock new looks for your marbles: glass, galaxy, gold, with trails of fire or rainbow. Up to 8 friends can build and race in one room, and the sandbox has no clock: a yard as big and a tower as high as you like.",
       "mood": "playful, bouncy, colourful, satisfying, a little competitive",
       "music": "bright upbeat toy-box pop with marimba, glockenspiel, plucked bass and light claps"
+    },
+    {
+      "slug": "sketchy",
+      "title": "Sketchy",
+      "repo": "levisager11-oss/Sketchy",
+      "dir": "Sketchy",
+      "ref": "main",
+      "build": [
+        "npm ci --no-audit --no-fund",
+        "npx vite build"
+      ],
+      "record": {
+        "serve": "dist",
+        "page": "",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "screenshot",
+        "scenes": 5,
+        "fastForward": [
+          0
+        ],
+        "loadTimeout": 120
+      },
+      "description": "One draws, the others guess. Pick one of three words, draw it, and watch the guesses roll in: the faster someone gets it, the more points for both of you. Twist turns keep it silly (one single line, fading ink, mirrored strokes), the best drawings get a thumbs up and a place in the gallery. Open a room for up to 16 friends, press \"Play now\" for a quick game with other players, or guess doodles alone in the solo run.",
+      "mood": "playful, silly, hand-drawn, party-game chaos, the race to guess first",
+      "music": "bouncy playful indie pop with ukulele, marimba, pencil-scratch percussion and handclaps, cheerful and quick",
+      "video": {
+        "captionBox": true
+      }
     }
   ]
 }
