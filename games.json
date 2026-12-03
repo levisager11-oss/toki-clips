@@ -355,6 +355,37 @@
       "video": {
         "captionBox": true
       }
+    },
+    {
+      "slug": "tackt",
+      "title": "Tackt",
+      "repo": "levisager11-oss/Tackt",
+      "dir": "Tackt",
+      "ref": "claude/admiring-brahmagupta-96clfi",
+      "build": [
+        "npm ci --no-audit --no-fund",
+        "npx vite build"
+      ],
+      "record": {
+        "serve": "dist",
+        "page": "",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 4,
+        "fastForward": [
+          1,
+          2
+        ],
+        "loadTimeout": 120
+      },
+      "description": "Draw railway lines across twelve real countries, keep the trains moving and get travellers there on time. Single track, crossings, mountains and rush hours will test your network.",
+      "mood": "calm, tidy, clockwork, a little cosy: tracing railways across a real map, trains gliding by on time",
+      "music": "light instrumental minimal pop with pizzicato strings, soft marimba and a gentle piano ostinato, steady like a train rhythm"
     }
   ]
 }
