@@ -282,6 +282,67 @@
       "drive": "https://drive.google.com/file/d/1anUX8ahIqNgH7_sUPCfUL8qKh52_LRNW/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-03",
+      "slot": 1,
+      "game": "hub",
+      "games": [
+        "hub"
+      ],
+      "title": "Hub",
+      "link": "https://playtoki.app/game/hub",
+      "format": "best-moments",
+      "round": 1,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "hub",
+          "scene": 0,
+          "seed": 70838,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "hub",
+          "scene": 1,
+          "seed": 70839,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "hub",
+          "scene": 2,
+          "seed": 70840,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 70838,
+      "hook": "I BUILT A WHOLE AIRPORT",
+      "question": "What would you name your airport?",
+      "pinned_comment": "What would you name your airport? Give me your best three-letter airport code too ✈️",
+      "youtube_title": "I built a whole airport. What would you name yours? ✈️ #Shorts",
+      "description": "A bare field becomes a busy airport: runway, taxiways, stands and a terminal go down tile by tile, then the planes land and taxi to their gates.\n\nHub is an airport builder for the browser. Free, no download.\n▶ Play: https://playtoki.app/game/hub\n\n#airport #tycoon #citybuilder #browsergames #indiegame #Shorts",
+      "instagram_caption": "I built a whole airport ✈️\n\nIt starts as an empty field, then the terminal, the stands and the road go in tile by tile, and the planes start landing.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#airport #tycoon #citybuilder #browsergames #indiegame",
+      "voiceover": "[excited] I made a game where you build a whole airport! You start on an empty field, tile by tile. A terminal, the stands, a road out to the city... [impressed] and then the first plane comes in to land. [curious] What would you name your airport? [excited] Hub is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Calm cinematic chill electronic instrumental, ambient house with soft pads, gentle pulsing synth bass, light plucked mallets and airy piano, 110 bpm, a soft lift at four seconds, clean ending, no vocals",
+      "music": "music-eb828a0a4772ebe6f90c.mp3",
+      "length": 17.14,
+      "cost": {
+        "credits": 341,
+        "usd": 0.0553,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/17heeeJNgNqEpvKkgMm3DRyDh4QO33J4W/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
@@ -289,6 +350,11 @@
       "date": "2026-12-02",
       "game": "sketchy",
       "why": "Repository levisager11-oss/Sketchy is not attached to the scheduled session (clone failed: no access)"
+    },
+    {
+      "date": "2026-12-03",
+      "game": "sketchy",
+      "why": "private repo not reachable from this session (no add_repo tool, not in session's GitHub scope)"
     }
   ]
 }
