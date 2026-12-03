@@ -447,6 +447,68 @@
       "description": "Build an airline from one propeller plane in 1955 into a world network by 2040. Draw routes between 150 real cities on a world map, buy, lease and refit planes, set fares for economy, business and first, and watch your planes fly them live. Up to five rival airlines open routes against you and undercut your prices. The whole look changes with the era: a travel poster in the fifties, neon in the eighties, glass in the future.",
       "mood": "wanderlust, adventurous, sleek: a world network growing from travel poster to neon to glass",
       "music": "jazzy retro-futurist lounge that grows into synthwave, then shimmering ambient electronica; upright bass, vibraphone, warm analog synth pads, soft brushed drums; instrumental"
+    },
+    {
+      "slug": "hub",
+      "title": "Hub",
+      "repo": "levisager11-oss/Hub",
+      "dir": "Hub",
+      "ref": "claude/admiring-brahmagupta-96clfi",
+      "build": [
+        "npm ci --no-audit --no-fund",
+        "npx vite build"
+      ],
+      "record": {
+        "serve": "dist",
+        "page": "",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 4,
+        "fastForward": [
+          0,
+          1
+        ],
+        "loadTimeout": 120
+      },
+      "description": "Build an airport that works. Lay out runways, taxiways and stands tile by tile, put together a terminal from modules (check-in, security, gates, baggage claim, shops) and connect it to the road. Then sign contracts with airlines and watch it come alive: planes land, taxi, get fuel and bags, and passengers walk through your terminal as tiny people, queue, shop and board. Day and night, rain, fog, snow and storms. Career from a grass strip to a mega hub, Sandbox and a Daily challenge.",
+      "mood": "calm, busy, a little cinematic: planes gliding through golden light, a city of tiny people, from a bare field to a hub",
+      "music": "instrumental chill electronic / ambient house with soft pads, a gentle pulsing synth bass, light plucked mallets and airy piano"
+    },
+    {
+      "slug": "vertex",
+      "title": "Vertex",
+      "repo": "levisager11-oss/Vertex",
+      "dir": "vertex",
+      "ref": "claude/admiring-brahmagupta-96clfi",
+      "build": [
+        "npm ci --no-audit --no-fund",
+        "npx vite build"
+      ],
+      "record": {
+        "serve": "dist",
+        "page": "",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 5,
+        "fastForward": [
+          0,
+          2
+        ],
+        "loadTimeout": 120
+      },
+      "description": "A low-poly time-trial racer. Drift through ten tracks built high in the sky, with wall rides, steep drops, banked turns, spirals, jumps and loops. Chase the ghost of your best run, and build and share your own tracks in the editor.",
+      "mood": "fast, airy, daredevil stunts high in the sky",
+      "music": "driving synthwave-flavoured electro with punchy kick, pulsing analog bass, bright arpeggio synths and crisp hi-hats, building on the jumps and loops"
     }
   ]
 }
