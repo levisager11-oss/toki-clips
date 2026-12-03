@@ -2,6 +2,7 @@
 //   node src/prepare.mjs --run runs/2026-12-01     (the games in that plan)
 //   node src/prepare.mjs --game blocktown          (one game)
 //   node src/prepare.mjs --all [--clone]           (every game; --clone fetches missing repositories)
+//   node src/prepare.mjs --clone-only              (only clone the missing public repositories, no builds)
 //   node src/prepare.mjs --entry my-game.json --local   (a new game, built as checked out, no git)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -48,6 +49,13 @@ if (process.argv[1] && path.basename(process.argv[1]) === 'prepare.mjs') {
   else if (a.game) list = all.filter((g) => g.slug === a.game);
   else if (a.entry) { const g = readJson(path.resolve(a.entry)); g.path = path.resolve(ROOT, '..', g.dir); list = [g]; }
   let failed = 0;
+  if (a['clone-only']) {
+    for (const g of all.filter((x) => !fs.existsSync(x.path))) {
+      try { fs.mkdirSync(path.dirname(g.path), { recursive: true }); sh(`git clone --depth 1 https://github.com/${g.repo} ${JSON.stringify(g.path)}`, ROOT); log(`${g.slug}: cloned`); }
+      catch { failed++; log(`${g.slug}: cannot clone ${g.repo} (private: attach it with add_repo)`); }
+    }
+    process.exit(failed ? 2 : 0);
+  }
   for (const g of list) {
     try { prepareGame(g, { clone: !!a.clone, local: !!a.local }); }
     catch (e) { failed++; log(`${g.slug}: FAILED ${String(e.stderr ?? e.message).slice(-800)}`); }

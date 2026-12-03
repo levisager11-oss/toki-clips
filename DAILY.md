@@ -18,8 +18,12 @@ bash setup.sh
 ```
 
 It installs the pipeline's packages and checks that the game repositories are next to this
-folder. If a game's repository is missing, run `node src/prepare.mjs --clone` (public ones) or
-attach it with the add_repo tool; a game that still cannot be found is skipped today (step 2).
+folder. If a game's repository is missing, run `node src/prepare.mjs --clone-only` (clones the
+public ones, builds nothing). For every game still listed as MISSING (private repositories), call the add_repo tool with the
+owner and name from its `repo` in `games.json` (read access is enough), clone it next to this
+folder as add_repo says, and run `bash setup.sh` again. Do this before step 1, not only when the
+game is picked: "clone failed: no access" means add_repo was not called. Only a game that add_repo
+refuses is skipped today (step 2).
 
 ## 1. Choose
 
