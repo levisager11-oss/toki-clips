@@ -417,6 +417,36 @@
       "description": "Run the ground crew of a busy airport. Give every arriving plane a gate, send out fuel, baggage, catering and cleaning crews, and call the tug before the clock runs out. Six airports, 40 shifts, an endless shift and free play.",
       "mood": "busy, bright and satisfying: vehicles buzzing around planes, every minute counts, calm island mornings to rush-hour hubs",
       "music": "upbeat instrumental indie-electronic with plucked synth arpeggios, soft marimba, light percussion and a bouncy bass, a tick of urgency"
+    },
+    {
+      "slug": "contrail",
+      "title": "Contrail",
+      "repo": "levisager11-oss/Contrail",
+      "dir": "Contrail",
+      "ref": "claude/admiring-brahmagupta-96clfi",
+      "build": [
+        "npm ci --no-audit --no-fund",
+        "npx vite build"
+      ],
+      "record": {
+        "serve": "dist",
+        "page": "",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 5,
+        "fastForward": [
+          4
+        ],
+        "loadTimeout": 120
+      },
+      "description": "Build an airline from one propeller plane in 1955 into a world network by 2040. Draw routes between 150 real cities on a world map, buy, lease and refit planes, set fares for economy, business and first, and watch your planes fly them live. Up to five rival airlines open routes against you and undercut your prices. The whole look changes with the era: a travel poster in the fifties, neon in the eighties, glass in the future.",
+      "mood": "wanderlust, adventurous, sleek: a world network growing from travel poster to neon to glass",
+      "music": "jazzy retro-futurist lounge that grows into synthwave, then shimmering ambient electronica; upright bass, vibraphone, warm analog synth pads, soft brushed drums; instrumental"
     }
   ]
 }
