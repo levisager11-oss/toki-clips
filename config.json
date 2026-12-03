@@ -18,6 +18,7 @@
       "name": "Charlie"
     }
   ],
+  "videosPerDay": 2,
   "budget": {
     "monthlyUsd": 10,
     "planUsd": 6.49,

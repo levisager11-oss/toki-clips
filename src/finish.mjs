@@ -26,6 +26,7 @@ function record(runDir, extra = {}) {
   const game = plan.games[0];
   return {
     date: plan.date,
+    slot: plan.slot ?? 1,
     game: plan.format === 'montage' ? null : game.slug,
     games: plan.games.map((g) => g.slug),
     title: plan.format === 'montage' ? 'Toki montage' : game.title,
@@ -62,7 +63,7 @@ function saveHistory(entry) {
   // game on the same day is kept next to it.
   h.videos = h.videos.filter((v) => !(v.date === entry.date && (v.game ?? null) === (entry.game ?? null)));
   h.videos.push(entry);
-  h.videos.sort((a, b) => a.date.localeCompare(b.date));
+  h.videos.sort((a, b) => a.date.localeCompare(b.date) || (a.slot ?? 1) - (b.slot ?? 1));
   writeJson(file, h);
 }
 

@@ -222,7 +222,73 @@
       "drive": null,
       "uploaded": "posted by hand",
       "problems": []
+    },
+    {
+      "date": "2026-12-02",
+      "game": "debtdrifter",
+      "games": [
+        "debtdrifter"
+      ],
+      "title": "Debtdrifter",
+      "link": "https://playtoki.app/game/debtdrifter",
+      "format": "three-reasons",
+      "round": 1,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "debtdrifter",
+          "scene": 0,
+          "seed": 93219,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "debtdrifter",
+          "scene": 1,
+          "seed": 93220,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "debtdrifter",
+          "scene": 2,
+          "seed": 93221,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 93219,
+      "hook": "I'M IN DEBT. IN SPACE.",
+      "question": "Would you fight it, or run?",
+      "pinned_comment": "A giant guardian wakes up and your debt is still not paid. Fight it, or run for it?",
+      "youtube_title": "I made a game where you pay off debt in space. Fight or run? #Shorts",
+      "description": "A rusty tug tows scrap home to pay off its debt, shoots down drones, and then a giant guardian wakes up.\n\nDebtdrifter is a space salvage game: collect scrap, pay your debts, fight drones and upgrade your ship and base. Free, no download.\n▶ Play: https://playtoki.app/game/debtdrifter\n\n#spacegame #indiegame #browsergames #gamedev #Shorts",
+      "instagram_caption": "I'm in debt. In space. 🚀\n\nTow scrap home, pay off the debt, shoot down drones... until a giant guardian wakes up.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#spacegame #indiegame #browsergames #gamedev",
+      "voiceover": "[excited] I made a game where you pay off your debt... in space! Tow your scrap home, sell it, and the debt shrinks. [mischievously] Then the drones show up. Shoot them down. [whispers] And then... a giant guardian wakes up. [curious] Would you fight it, or run? [excited] Debtdrifter is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Dark synthwave instrumental for a gritty space salvage game: pulsing analog bass, tight arpeggios, punchy drum machine, a dry playful edge, 118 bpm, a lift at four seconds, room for a voice, clean ending, no vocals",
+      "music": "music-84f35793dffa3a086176.mp3",
+      "length": 18.25,
+      "cost": {
+        "credits": 365,
+        "usd": 0.0592,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1anUX8ahIqNgH7_sUPCfUL8qKh52_LRNW/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
-  "skipped": []
+  "skipped": [
+    {
+      "date": "2026-12-02",
+      "game": "sketchy",
+      "why": "Repository levisager11-oss/Sketchy is not attached to the scheduled session (clone failed: no access)"
+    }
+  ]
 }

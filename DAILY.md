@@ -1,10 +1,11 @@
 # The daily run
 
-What a scheduled session does each day (about 15:30 Swiss time). Follow it step by step.
+What a scheduled session does, twice a day (about 13:15 and 15:15 Swiss time): each run makes
+the **next** of the day's videos (`config.json` → `videosPerDay`, now 2). Follow it step by step.
 Every command runs from the `toki-clips` folder. Times: recording ~10 min, rendering ~5 min.
 
-The goal: one finished vertical video (1080x1920, 60 fps, 15-25 s) about one Toki game (on
-Sundays a montage), told by its maker in the first person so that people watch to the end, answer
+The goal: one finished vertical video (1080x1920, 60 fps, 15-25 s) about one Toki game (the
+first video on Sundays is a montage), told by its maker in the first person so that people watch to the end, answer
 the question in it and follow the channel. It is uploaded to the Drive folder "Toki Clips" with a
 .json next to it and recorded in `history.json`, committed and pushed to `main`.
 
@@ -28,12 +29,17 @@ refuses is skipped today (step 2).
 ## 1. Choose
 
 ```bash
+node src/sync-history.mjs
 node src/pick.mjs
 ```
 
-Writes `runs/<date>/plan.json`: the game (or games), format, scenes, seed and why. Do not
-override the choice unless a rule in `src/pick.mjs` is broken. If it says today's video is
-already done (exit code 3), stop here and report that.
+`sync-history` first adds the videos that earlier runs recorded on other branches (when a run
+could not push to `main`), so the rotation knows today's first video and does not pick its game
+again. `pick` then chooses the next video of today and writes its `plan.json` into the run
+folder it prints on the last line (`RUN FOLDER: runs/<date>` for the first video,
+`runs/<date>-2` for the second). **In every step below, `runs/<date>` means that run folder.**
+Do not override the choice unless a rule in `src/pick.mjs` is broken. If it says today's videos
+are already done (exit code 3), stop here and report that.
 
 ## 2. Build and record
 
@@ -225,7 +231,10 @@ git add history.json && git commit -m "Video for <date>: <game>, <format>" && gi
 ```
 
 Only `history.json` (and code you fixed) goes into git; `runs/` is ignored. If the push is
-rejected, `git pull --rebase origin main` and push again.
+rejected because `main` moved on, `git pull --rebase origin main` and push again. If pushing to
+`main` is not allowed at all, push the commit to this session's own branch instead
+(`git push origin HEAD`): the next run's `sync-history` reads it from there. Say in the report
+which branch it went to.
 
 ## 9. Report
 

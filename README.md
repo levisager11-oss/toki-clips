@@ -1,6 +1,6 @@
 # toki-clips
 
-Makes one vertical promo video a day (YouTube Shorts / Instagram Reels, 1080x1920, 60 fps,
+Makes two vertical promo videos a day (`config.json` → `videosPerDay`) (YouTube Shorts / Instagram Reels, 1080x1920, 60 fps,
 15-25 s) about a game on [Toki](https://playtoki.app), and puts it in the Google Drive folder
 "Toki Clips". A scheduled Claude Code session in the cloud runs it every day; `DAILY.md` is its
 step-by-step guide.
@@ -65,9 +65,14 @@ play first?").
 
 ## Rotation rules (`src/pick.mjs`)
 
+- Each run makes the next of the day's videos (slot 1, 2); today's earlier videos count for all
+  rules, so the two videos of a day differ in game and format (on Sundays the single video may
+  show a game from the montage when no other is left in the round).
 - Every game gets a video once before any game repeats (a "round"; a new game joins the round).
 - Never the same game + scene + format within 60 days.
-- Never the same format as the day before. Sundays are montages.
+- Never the same format as the video before. The first video on Sundays is a montage.
+- `src/sync-history.mjs` runs before `pick`: it adds the videos that runs pushed to their own
+  `claude/...` branch (when they could not push to `main`), so the rotation never loses one.
 - A game whose recording mode fails is skipped that day and noted in `history.json` → `skipped`.
 
 ## Adding a game
