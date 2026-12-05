@@ -282,6 +282,290 @@
       "drive": "https://drive.google.com/file/d/1anUX8ahIqNgH7_sUPCfUL8qKh52_LRNW/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-03",
+      "slot": 1,
+      "game": "hub",
+      "games": [
+        "hub"
+      ],
+      "title": "Hub",
+      "link": "https://playtoki.app/game/hub",
+      "format": "best-moments",
+      "round": 1,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "hub",
+          "scene": 0,
+          "seed": 70838,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "hub",
+          "scene": 1,
+          "seed": 70839,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "hub",
+          "scene": 2,
+          "seed": 70840,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 70838,
+      "hook": "I BUILT A WHOLE AIRPORT",
+      "question": "What would you name your airport?",
+      "pinned_comment": "What would you name your airport? Give me your best three-letter airport code too ✈️",
+      "youtube_title": "I built a whole airport. What would you name yours? ✈️ #Shorts",
+      "description": "A bare field becomes a busy airport: runway, taxiways, stands and a terminal go down tile by tile, then the planes land and taxi to their gates.\n\nHub is an airport builder for the browser. Free, no download.\n▶ Play: https://playtoki.app/game/hub\n\n#airport #tycoon #citybuilder #browsergames #indiegame #Shorts",
+      "instagram_caption": "I built a whole airport ✈️\n\nIt starts as an empty field, then the terminal, the stands and the road go in tile by tile, and the planes start landing.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#airport #tycoon #citybuilder #browsergames #indiegame",
+      "voiceover": "[excited] I made a game where you build a whole airport! You start on an empty field, tile by tile. A terminal, the stands, a road out to the city... [impressed] and then the first plane comes in to land. [curious] What would you name your airport? [excited] Hub is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Calm cinematic chill electronic instrumental, ambient house with soft pads, gentle pulsing synth bass, light plucked mallets and airy piano, 110 bpm, a soft lift at four seconds, clean ending, no vocals",
+      "music": "music-eb828a0a4772ebe6f90c.mp3",
+      "length": 17.14,
+      "cost": {
+        "credits": 341,
+        "usd": 0.0553,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/17heeeJNgNqEpvKkgMm3DRyDh4QO33J4W/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
+    },
+    {
+      "date": "2026-12-03",
+      "slot": 2,
+      "game": "contrail",
+      "games": [
+        "contrail"
+      ],
+      "title": "Contrail",
+      "link": "https://playtoki.app/game/contrail",
+      "format": "three-reasons",
+      "round": 1,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "contrail",
+          "scene": 0,
+          "seed": 83823,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "contrail",
+          "scene": 1,
+          "seed": 83824,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "contrail",
+          "scene": 2,
+          "seed": 83825,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 83823,
+      "hook": "MY AIRLINE, 1955 TO 2040",
+      "question": "Which era would you fly in?",
+      "pinned_comment": "Which era would you run your airline in: fifties propliners, eighties neon, or the glass future?",
+      "youtube_title": "I made an airline game from 1955 to 2040. Which era? #Shorts",
+      "description": "My airline game goes through the eras: propeller planes on a travel-poster map in the fifties, a neon network in the eighties, and a glass world map full of planes in the future.\n\nContrail: build an airline from one propeller plane in 1955 into a world network by 2040, against up to five rival airlines. Free, no download.\n▶ Play: https://playtoki.app/game/contrail\n\n#airline #tycoon #strategygame #browsergames #indiegame #Shorts",
+      "instagram_caption": "My airline, 1955 to 2040 ✈️\n\nTravel posters in the fifties, neon in the eighties, glass in the future. Which era would you fly in?\n\n🎮 Play free on playtoki.app (link in bio)\n\n#airline #tycoon #browsergames #indiegame",
+      "voiceover": "[excited] I made a game where you build an airline from 1955 to 2040! It starts with propeller planes, on a map like an old travel poster. [impressed] In the eighties, the whole map turns neon. And in the future, it's all glass, with planes everywhere. [curious] Which era would you fly in? [excited] Contrail is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Jazzy retro-futurist lounge that grows into synthwave and then shimmering ambient electronica: upright bass, vibraphone, warm analog synth pads, soft brushed drums, 112 bpm, a lift at four seconds, light and spacious under a voice, clean ending, no vocals",
+      "music": "music-be8bced15688ec98bb19.mp3",
+      "length": 20.77,
+      "cost": {
+        "credits": 407,
+        "usd": 0.066,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1buIlqTCW1GLFxmZ2jDuzPSRt4pL6au7b/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
+    },
+    {
+      "date": "2026-12-04",
+      "slot": 1,
+      "game": "fabric",
+      "games": [
+        "fabric"
+      ],
+      "title": "Fabric",
+      "link": "https://playtoki.app/game/fabric",
+      "format": "fast-forward",
+      "round": 1,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "fabric",
+          "scene": 0,
+          "seed": 27505,
+          "primary": true,
+          "timescale": 4
+        }
+      ],
+      "seed": 27505,
+      "hook": "WATCH MY FACTORY SPREAD",
+      "question": "How big would yours get?",
+      "pinned_comment": "How big would your factory get before you relocate: one screen, ten, or the whole asteroid?",
+      "youtube_title": "I made a factory that takes over an asteroid #Shorts",
+      "description": "A time-lapse of one factory in Fabric: a bare asteroid fills with drills, belts and machines, from gears and motors up to circuits and lasers.\n\nFabric is an endless pixel-art factory game on a dark asteroid field: mine ore, lay belts, smelt, assemble and launch. Free, no download.\n▶ Play: https://playtoki.app/game/fabric\n\n#factorygame #pixelart #automation #browsergames #indiegame #Shorts",
+      "instagram_caption": "Watch my factory spread across an asteroid 🏭\n\nOre goes in, gears, motors, circuits and lasers come out. The map never ends.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#factorygame #pixelart #automation #browsergames #indiegame",
+      "voiceover": "[excited] I made a game where a factory takes over an asteroid! Ore goes in... gears and motors come out. [impressed] Then circuits. Then lasers. [curious] How big would yours get? [excited] Fabric is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Mellow chiptune synth ambient for a factory time-lapse: soft arpeggios, steady pulse, low warm bass, building and accelerating layer by layer, 110 bpm, clean ending, no vocals",
+      "music": "music-e64ff5de914319bf6734.mp3",
+      "length": 15,
+      "cost": {
+        "credits": 286,
+        "usd": 0.0464,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1qfqenuvG3ATgu1cybG161uItA_skyIvK/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
+    },
+    {
+      "date": "2026-12-04",
+      "slot": 2,
+      "game": "lot-47",
+      "games": [
+        "lot-47"
+      ],
+      "title": "Lot 47",
+      "link": "https://playtoki.app/game/lot-47",
+      "format": "hook-voiceover",
+      "round": 1,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "lot-47",
+          "scene": 0,
+          "seed": 25904,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "lot-47",
+          "scene": 1,
+          "seed": 25905,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 25904,
+      "hook": "EVERYONE HERE IS BLUFFING",
+      "question": "Would you bid, or bluff?",
+      "pinned_comment": "You know the lot is a fake and someone just bid 150. Do you bid again, or let them have it?",
+      "youtube_title": "I made an auction game where everyone bluffs. Bid or bluff? #Shorts",
+      "description": "Everyone at the table knows one secret about the lot. Mine: this storm in a bottle is one of ten thousand from a factory. I bid it up anyway, and Dot takes it for 200.\n\nLot 47 is an auction game of secrets and bluffs, online with 3 to 6 friends or alone against six computer bidders. Free, no download.\n▶ Play: https://playtoki.app/game/lot-47\n\n#auction #bluffing #partygame #browsergames #indiegame #Shorts",
+      "instagram_caption": "Everyone at this auction is bluffing 🔨\n\nEach bidder knows one secret about the lot. Mine: this bottle is one of ten thousand, and I bid it up anyway.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#auction #bluffing #partygame #browsergames #indiegame",
+      "voiceover": "[excited] I made an auction game where everyone is bluffing! [whispers] Everyone gets one secret. Mine? This bottle is one of ten thousand. So I bid it up anyway, and watch who gets nervous. [mischievously] Dot goes to two hundred... [laughs] Sold, to Dot! [curious] Would you bid, or bluff? [excited] Lot 47 is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Playful sneaky swing instrumental for a tense, funny auction: pizzicato strings, upright bass, brushed drums, muted brass, 120 bpm, light and sly with room for a voice, tension building towards a hammer hit, clean ending, no vocals",
+      "music": "music-919b83e506807fca9c6f.mp3",
+      "length": 22.37,
+      "cost": {
+        "credits": 427,
+        "usd": 0.0693,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1d63qU5mhgurTNZIBXq7tSC4DNOU4x3gS/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
+    },
+    {
+      "date": "2026-12-05",
+      "slot": 1,
+      "game": "popline",
+      "games": [
+        "popline"
+      ],
+      "title": "Popline",
+      "link": "https://playtoki.app/game/popline",
+      "format": "three-reasons",
+      "round": 1,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "popline",
+          "scene": 0,
+          "seed": 5124,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "popline",
+          "scene": 1,
+          "seed": 5125,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "popline",
+          "scene": 2,
+          "seed": 5126,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 5124,
+      "hook": "INK IS FLOODING THE PAGE",
+      "question": "Pencil, stapler or paper plane?",
+      "pinned_comment": "First tower on a blank page: pencil, stapler or paper plane? I'll start with yours.",
+      "youtube_title": "Ink is flooding my notebook. I made a game about it #Shorts",
+      "description": "A blank notebook page, two pencils, a giant ink boss and my doodle hero's storm. Three things I put in my hand-drawn tower defense game.\n\nPopline is a hand-drawn tower defense: pencils, staplers, paper planes and a doodle hero against floods of ink. 12 towers, 144 upgrades, 8 pages, big ink bosses and an endless mode. Free, no download.\n▶ Play: https://playtoki.app/game/popline\n\n#towerdefense #indiegame #browsergames #handdrawn #gamedev #Shorts",
+      "instagram_caption": "Ink is flooding my notebook ✏️\n\nI made a hand-drawn tower defense: pencils, staplers and a doodle hero against giant ink bosses. Pencil, stapler or paper plane?\n\n🎮 Play free on playtoki.app (link in bio)\n\n#towerdefense #indiegame #browsergames #handdrawn #gamedev",
+      "voiceover": "[excited] I made a tower defense game where ink floods my notebook! [curious] Every page starts blank. I put down two pencils... [gasps] then a giant ink boss crawls in! [excited] So my doodle hero hits it with a storm, and pop! [curious] Pencil, stapler or paper plane? [excited] Popline is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Bouncy quirky instrumental for a hand-drawn tower defense game: pizzicato strings, marimba and handclaps, cheerful upbeat 128 bpm, playful and a little frantic, a small lift at four seconds and a bigger build for a boss moment, clean ending, no vocals",
+      "music": "music-2f72cdc9330a8e62c9de.mp3",
+      "length": 18.89,
+      "cost": {
+        "credits": 375,
+        "usd": 0.0608,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1qRGU15zOZ-csCwH84XLq7ynk6zTS15ku/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
@@ -289,6 +573,21 @@
       "date": "2026-12-02",
       "game": "sketchy",
       "why": "Repository levisager11-oss/Sketchy is not attached to the scheduled session (clone failed: no access)"
+    },
+    {
+      "date": "2026-12-03",
+      "game": "sketchy",
+      "why": "private repo not reachable from this session (no add_repo tool, not in session's GitHub scope)"
+    },
+    {
+      "date": "2026-12-04",
+      "game": "sketchy",
+      "why": "private repository not attached (no add_repo in this session)"
+    },
+    {
+      "date": "2026-12-05",
+      "game": "sketchy",
+      "why": "private repository, add_repo not available in this session"
     }
   ]
 }
