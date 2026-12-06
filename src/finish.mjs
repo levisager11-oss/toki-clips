@@ -24,17 +24,22 @@ function record(runDir, extra = {}) {
   for (const c of plan.clips ?? []) if (!c.ok) problems.push(`recording ${c.game} scene ${c.scene}: ${c.error}`);
   if (qa && !qa.ok) problems.push(...qa.checks.filter((c) => !c.ok).map((c) => `check failed: ${c.name} (${c.detail})`));
   const game = plan.games[0];
+  // A montage game whose recording failed was not in the video: leave it out, so the rotation
+  // still counts it as unshown.
+  const failed = new Set((plan.clips ?? []).filter((c) => !c.ok).map((c) => c.game));
+  const shown = (plan.clips ?? []).filter((c) => c.ok).map((c) => c.game);
+  const keep = (g) => plan.format !== 'montage' || !failed.has(g) || shown.includes(g);
   return {
     date: plan.date,
     slot: plan.slot ?? 1,
     game: plan.format === 'montage' ? null : game.slug,
-    games: plan.games.map((g) => g.slug),
+    games: plan.games.map((g) => g.slug).filter(keep),
     title: plan.format === 'montage' ? 'Toki montage' : game.title,
     link: plan.format === 'montage' ? 'https://playtoki.app' : game.url,
     format: plan.format,
     round: plan.round,
     scene: plan.shoot.find((s) => s.primary)?.scene,
-    shots: plan.shoot.map((s) => ({ game: s.game, scene: s.scene, seed: s.seed, primary: !!s.primary, timescale: s.timescale })),
+    shots: plan.shoot.filter((s) => keep(s.game)).map((s) => ({ game: s.game, scene: s.scene, seed: s.seed, primary: !!s.primary, timescale: s.timescale })),
     seed: plan.seed,
     ...(extra.note ?? script.note ? { note: extra.note ?? script.note } : {}),
     hook: script.hook ?? null,
