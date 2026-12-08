@@ -10,8 +10,12 @@ import { speak, compose, subscription, ledger, MUSIC_CREDITS_PER_SECOND } from '
 import { buildTimeline, joinBeats } from './edit.mjs';
 import { FORMATS } from './formats.mjs';
 import { budgetState } from './budget.mjs';
+import { loadPlaybook } from './playbook.mjs';
 
 const CONFIG = readJson(path.join(ROOT, 'config.json'));
+// The optimizer may switch the voice to another of config.json → voiceCandidates (playbook.json → voice).
+const PB_VOICE = loadPlaybook().voice;
+if (PB_VOICE?.id) CONFIG.voice = { ...CONFIG.voice, ...CONFIG.voiceCandidates.find((v) => v.id === PB_VOICE.id), ...PB_VOICE };
 
 /** Loudness-normalises an audio stream (two passes, so it is exact). With dst null it only measures. */
 export function normalise(src, dst, target, tp = -1.5, extra = []) {
@@ -67,7 +71,7 @@ export async function produce(runDir, { free = false } = {}) {
   // Voice.
   let voice = null;
   if (paid) {
-    const v = await speak(text, CONFIG.voice.id, CONFIG.voice.model);
+    const v = await speak(text, CONFIG.voice.id, CONFIG.voice.model, CONFIG.voice.settings);
     const dst = path.join(runDir, 'vo.mp3');
     normalise(v.file, dst, -16, -1.5, ['-ar', '44100', '-b:a', '192k']);
     voice = { src: 'vo.mp3', alignment: v.alignment, duration: v.duration };

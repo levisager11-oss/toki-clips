@@ -13,8 +13,18 @@ the scheduled daily run, `RECORDING.md` is the contract a game's recording mode 
   nothing. Keep it that way for any new paid call, and add its credits to `ledger` (`src/eleven.mjs`).
 - `history.json` is the memory of the rotation and the budget. Only `src/finish.mjs` writes it.
   The daily run commits it to `main`.
-- The voice is chosen once (`config.json` → `voice`, currently Charlie). Do not change it without
-  the owner.
+- The voice is `config.json` → `voice` (Charlie). The optimizer may switch it to another of
+  `voiceCandidates` or change its delivery (`playbook.json` → `voice`), but only as a block of 7+
+  days, never alternating from video to video: there is one Toki voice at a time.
+- **The optimizer** (`OPTIMIZER.md`, daily) learns from the Shorts' numbers and changes
+  `playbook.json` (game and format weights, videos per day, publish times, length, script and
+  music rules, experiments) and, when needed, the pipeline's code, on its own (the owner decided
+  this on 2026-12-08). Bounds it cannot cross are in `src/playbook.mjs` → `BOUNDS` and `check()`;
+  do not loosen them without the owner. Its goal: reach and subscribers.
+- Branches: `main` is the owner's baseline, `auto` the live branch (daily runs check it out and
+  push `history.json` there; the optimizer merges `main` into it every day), `outbox` holds only
+  today's videos for the upload task.
+- DeepSub is not filmed (the owner's decision, 2026-12-08).
 - Only true claims in scripts: what is visible in the footage or in the game's description.
 - The videos are told by the games' maker in the first person ("I made a game where..."), end on
   a question for the comments and have no end card: the gameplay runs to the last frame under

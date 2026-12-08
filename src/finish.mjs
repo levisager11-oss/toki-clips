@@ -36,6 +36,10 @@ function record(runDir, extra = {}) {
     scene: plan.shoot.find((s) => s.primary)?.scene,
     shots: plan.shoot.map((s) => ({ game: s.game, scene: s.scene, seed: s.seed, primary: !!s.primary, timescale: s.timescale })),
     seed: plan.seed,
+    // What the optimizer needs to learn from this video (OPTIMIZER.md).
+    playbook_version: plan.playbook?.version ?? null,
+    experiments: (plan.experiments ?? []).map((e) => ({ id: e.id, knob: e.knob, arm: e.arm })),
+    publish_time: plan.publish?.time ?? null,
     ...(extra.note ?? script.note ? { note: extra.note ?? script.note } : {}),
     hook: script.hook ?? null,
     question: script.question ?? null,

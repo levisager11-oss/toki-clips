@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "updated": "2026-12-08",
+  "goal": "reach+subs",
+  "score": {
+    "weights": { "views": 0.35, "stayed": 0.25, "viewthrough": 0.15, "subs": 0.15, "engagement": 0.10 }
+  },
+  "videosPerDay": 2,
+  "schedule": {
+    "slots": { "1": "17:30", "2": "20:00", "3": "12:30" }
+  },
+  "length": { "seconds": [16, 21] },
+  "games": {
+    "weights": {
+      "blocktown": 1.6, "hub": 1.3, "apex": 1.2, "marble-yard": 1.2, "debtdrifter": 1.15, "contrail": 1.1,
+      "fabric": 1.0, "popline": 0.95, "localhost": 0.95, "pushback": 0.75, "lot-47": 0.7, "dos": 0.65
+    },
+    "newGameWeight": 1.3,
+    "cooldownDays": 4,
+    "maxGapDays": 14
+  },
+  "formats": {
+    "weights": { "best-moments": 1.15, "three-reasons": 1.1, "fast-forward": 0.8, "hook-voiceover": 0.7 },
+    "montageSunday": true
+  },
+  "script": {
+    "rules": [
+      "The opening second decides everything: the 3 Shorts with the best 'stayed to watch' (Apex 46 %, Debtdrifter 41 %, Hub 40 %) all open on big, moving, readable action. For UI-heavy games (cards, auctions, menus) open on the most visual moment there is, never on a table of cards or numbers.",
+      "Titles: first person ('I made…', 'I built…'), under 60 letters, the striking idea first. These scored higher than titles in the third person (score 0.56 vs 0.42, 13 Shorts, 30 Nov – 6 Dec)."
+    ]
+  },
+  "voice": null,
+  "music": { "rules": [] },
+  "experiments": [
+    {
+      "id": "hook-claim-vs-result",
+      "knob": "hook",
+      "question": "Does a hook in the first person ('I BUILT A WHOLE AIRPORT') keep more viewers than one that only states what is on screen ('THE TRACK GOES STRAIGHT UP')?",
+      "arms": {
+        "A": { "label": "first person", "instruction": "Hook (on-screen text) starts with I / I'M / MY and says what I made, as a claim the first shot proves, e.g. 'I BUILT A WHOLE AIRPORT'." },
+        "B": { "label": "result only", "instruction": "Hook (on-screen text) says only the striking result that is on screen, without I / MY, e.g. 'THE TRACK GOES STRAIGHT UP', 'THE CITY BUILDS ITSELF'. The spoken first line stays in the first person." }
+      },
+      "minPerArm": 5,
+      "status": "running",
+      "started": "2026-12-09"
+    },
+    {
+      "id": "length-short-vs-mid",
+      "knob": "length",
+      "question": "Do shorter videos (15-17 s) get watched further and pushed more than 19-22 s ones?",
+      "arms": {
+        "A": { "label": "15-17 s", "instruction": "Keep the whole video 15-17 s: fewer, shorter beats (about 30-40 words in all).", "params": { "seconds": [15, 17] } },
+        "B": { "label": "19-22 s", "instruction": "Make the whole video 19-22 s (about 45-55 words in all).", "params": { "seconds": [19, 22] } }
+      },
+      "formats": ["best-moments", "three-reasons", "hook-voiceover"],
+      "minPerArm": 5,
+      "status": "running",
+      "started": "2026-12-09"
+    },
+    {
+      "id": "slot1-evening-vs-midday",
+      "knob": "publish_time",
+      "question": "Does the day's first Short do better at 17:30 or at 12:30 (the next day, when 12:30 has already passed)?",
+      "arms": {
+        "A": { "label": "17:30", "params": { "time": "17:30" } },
+        "B": { "label": "12:30", "params": { "time": "12:30" } }
+      },
+      "slots": [1],
+      "minPerArm": 5,
+      "status": "running",
+      "started": "2026-12-09"
+    }
+  ],
+  "findings": [
+    "Games: Blocktown, Hub, Apex and Marble Yard lead (scores 0.62-0.87, 1,200-1,300 views); Dos, Lot 47 and Pushback trail (150-270 views, stayed 14-20 %). Visual games that move on their own beat card, auction and management games. 1 Short each, so weights stay moderate.",
+    "Formats: best-moments (0.54, n 4) and three-reasons (0.53, n 4) ahead of fast-forward (0.40, n 2) and hook-voiceover (0.28, n 1).",
+    "Slots: Short 1 averages 1,020 views, Short 2 634 (n 4 each, 3-6 Dec), but Short 2 had the weaker games. Not yet a finding.",
+    "Subscribers: 19 → 20 in 8 days; subs per video are too rare to compare yet, so subs weigh 15 % of the score."
+  ]
+}

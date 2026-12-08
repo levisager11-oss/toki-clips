@@ -63,17 +63,29 @@ takes, the maker talks), `fast-forward` (one run recorded at x4), `three-reasons
 in <game>", numbered cards), `montage` (Sundays: 4-5 games, about 4 s each, "which one would you
 play first?").
 
-## Rotation rules (`src/pick.mjs`)
+## Choice rules (`src/pick.mjs`)
 
-- Each run makes the next of the day's videos (slot 1, 2); today's earlier videos count for all
-  rules, so the two videos of a day differ in game and format (on Sundays the single video may
-  show a game from the montage when no other is left in the round).
-- Every game gets a video once before any game repeats (a "round"; a new game joins the round).
+- Each run makes the next of the day's videos (slot 1, 2, 3; `playbook.json` → `videosPerDay`);
+  today's earlier videos count for all rules, so the videos of a day differ in game and format.
+- Games are chosen by their weight in `playbook.json` x days since they were last shown. A game
+  waits `games.cooldownDays` after its video; one not shown for `games.maxGapDays` comes first,
+  so every game keeps its turn. New games start with `games.newGameWeight`.
+- Formats by `formats.weights` (0 = off) and how often the game had them.
 - Never the same game + scene + format within 60 days.
 - Never the same format as the video before. The first video on Sundays is a montage.
 - `src/sync-history.mjs` runs before `pick`: it adds the videos that runs pushed to their own
   `claude/...` branch (when they could not push to `main`), so the rotation never loses one.
 - A game whose recording mode fails is skipped that day and noted in `history.json` → `skipped`.
+
+## The optimizer (`OPTIMIZER.md`)
+
+A daily scheduled run reads the Shorts' numbers (Toki growth dashboard → `data/snapshots/`),
+scores every Short at about 48 hours (`src/analyze.mjs` → `data/report.md`) and changes
+`playbook.json`: game and format weights, videos per day, publish times, target length, rules for
+the script and the music, and up to three A/B experiments (`src/playbook.mjs` gives each video
+its arms; `finish.mjs` records them in `history.json`). It may change the pipeline's code too, and
+works on the branch `auto`, which the daily runs use. Bounds: `src/playbook.mjs` → `BOUNDS`.
+Its decisions: `OPTIMIZER_LOG.md`.
 
 ## Adding a game
 
@@ -106,7 +118,7 @@ Then the video is made with the free fallback: no voice, captions only, music fr
 
 ```bash
 bash setup.sh
-npm test                           # the edit's timeline and captions, the rotation
+npm test                           # the edit's timeline and captions, the choice rules, the playbook
 node src/pick.mjs                  # or --game blocktown --format three-reasons
 node src/prepare.mjs --run runs/<date>
 node src/shoot.mjs --run runs/<date>

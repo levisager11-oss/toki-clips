@@ -1,13 +1,15 @@
 # The daily run
 
-What a scheduled session does, twice a day (about 13:15 and 15:15 Swiss time): each run makes
-the **next** of the day's videos (`config.json` → `videosPerDay`, now 2). Follow it step by step.
-Every command runs from the `toki-clips` folder. Times: recording ~10 min, rendering ~5 min.
+What a scheduled session does, up to three times a day (about 12:31, 13:46 and 15:01 Swiss
+time): each run makes the **next** of the day's videos (`playbook.json` → `videosPerDay`). Follow
+it step by step. Every command runs from the `toki-clips` folder, checked out on the branch
+`auto` (the live branch: the daily optimizer, OPTIMIZER.md, keeps `playbook.json` there).
+Times: recording ~10 min, rendering ~5 min.
 
-The goal: one finished vertical video (1080x1920, 60 fps, 15-25 s) about one Toki game (the
+The goal: one finished vertical video (1080x1920, 60 fps, the length in `plan.json` → `playbook.seconds`) about one Toki game (the
 first video on Sundays is a montage), told by its maker in the first person so that people watch to the end, answer
 the question in it and follow the channel. It is uploaded to the Drive folder "Toki Clips" with a
-.json next to it and recorded in `history.json`, committed and pushed to `main`.
+.json next to it and recorded in `history.json`, committed and pushed to `auto`.
 
 **Never give up without uploading something.** If a step fails, fix it if you can; if not, take
 the best version you have, upload it, and write what went wrong into the problems (step 8).
@@ -38,7 +40,10 @@ could not push to `main`), so the rotation knows today's first video and does no
 again. `pick` then chooses the next video of today and writes its `plan.json` into the run
 folder it prints on the last line (`RUN FOLDER: runs/<date>` for the first video,
 `runs/<date>-2` for the second). **In every step below, `runs/<date>` means that run folder.**
-Do not override the choice unless a rule in `src/pick.mjs` is broken. If it says today's videos
+Do not override the choice unless a rule in `src/pick.mjs` is broken. The choice follows
+`playbook.json` (game and format weights the optimizer learned), and `plan.json` also carries
+what the optimizer wants from this video: `playbook` (target length and rules for the script),
+`experiments` (the arms this video tests) and `publish` (its publish time). If it says today's videos
 are already done (exit code 3), stop here and report that.
 
 ## 2. Build and record
@@ -95,6 +100,25 @@ Write `runs/<date>/script.json`:
   "pinned_comment": "What would you build first: a loop, a jump or a giant funnel?"
 }
 ```
+
+### The playbook and the experiments come first
+
+The optimizer learns from every Short what keeps viewers and brings subscribers, and puts it in
+`plan.json`:
+
+- **`playbook.seconds`**: the target length of the finished video. Pick the number of words for
+  it (about 2.5 spoken words a second, minus the first second and the call to action); it takes
+  the place of the format's `words` where they differ.
+- **`playbook.rules`** and **`playbook.music`**: lessons from the numbers. Follow them. Where one
+  differs from the advice in this guide, the rule wins.
+- **`experiments`**: each is a deliberate test with one arm chosen for this video. Do exactly
+  what its `instruction` says, even where this guide or your own taste says otherwise, and keep
+  everything else as usual, so the test measures only that one thing. (`params` are read by the
+  code; nothing to do for you.) `finish.mjs` records the arms.
+
+Nothing in the playbook or an experiment can override these: only true claims, the maker in the
+first person, the question near the end, the call to action with `playtoki.app`, the safe areas
+of step 6.
 
 ### Who is talking
 
@@ -227,16 +251,16 @@ try the Google Drive connector: it cannot carry a video.
 ## 8. Commit
 
 ```bash
-git add history.json && git commit -m "Video for <date>: <game>, <format>" && git push origin HEAD:main
+git add history.json && git commit -m "Video for <date>: <game>, <format>" && git push origin HEAD:auto
 ```
 
 Only `history.json` (and code you fixed) goes into git; `runs/` is ignored. If the push is
-rejected because `main` moved on, `git pull --rebase origin main` and push again. If pushing to
-`main` is not allowed at all, push the commit to this session's own branch instead
+rejected because `auto` moved on, `git pull --rebase origin auto` and push again. If pushing to
+`auto` is not allowed at all, push the commit to this session's own branch instead
 (`git push origin HEAD`): the next run's `sync-history` reads it from there. Say in the report
-which branch it went to.
+which branch it went to. Never push to `main` (the owner's baseline).
 
 ## 9. Report
 
 End with a short summary: game, format, hook, question, length, cost, Drive link, the comment
-to pin (`pinned_comment`), and any problems.
+to pin (`pinned_comment`), the experiment arms it tested, its publish time, and any problems.
