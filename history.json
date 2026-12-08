@@ -927,6 +927,81 @@
       "drive": "https://drive.google.com/file/d/1bpIGbepDktqdXVwq4TQfAFEoh7NR4bJp/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-08",
+      "slot": 2,
+      "game": "coastr",
+      "games": [
+        "coastr"
+      ],
+      "title": "Coastr",
+      "link": "https://playtoki.app/game/coastr",
+      "format": "best-moments",
+      "round": null,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "coastr",
+          "scene": 0,
+          "seed": 91244,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "coastr",
+          "scene": 1,
+          "seed": 91245,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "coastr",
+          "scene": 2,
+          "seed": 91246,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 91244,
+      "playbook_version": 1,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "I MADE A COASTER GAME",
+      "question": "What ride would you build first?",
+      "pinned_comment": "What would you build first: a giant loop coaster, a log flume or a Ferris wheel?",
+      "youtube_title": "I made a roller coaster game. What would you build first? #Shorts",
+      "description": "A coaster train rolls past the rides of a desert park and into a big loop, then night falls and fireworks burst over the glowing park.\n\nCoastr is my theme park builder: lay paths, place rides and design roller coasters piece by piece. Free, no download.\n▶ Play: https://playtoki.app/game/coastr\n\n#rollercoaster #themepark #tycoon #browsergames #indiegame #Shorts",
+      "instagram_caption": "I made a roller coaster game 🎢\n\nBuild your own theme park, design coasters piece by piece with loops and drops, and watch it light up at night.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#rollercoaster #themepark #tycoon #browsergames #indiegame",
+      "voiceover": "[excited] I made a game where you build roller coasters! This one starts slow, past the rides... [gasps] and then, the loop! [impressed] At night, fireworks! [curious] What ride would you build first? [excited] Coastr is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Bright upbeat fairground pop instrumental for a theme park: bouncy synth, glockenspiel, plucked bass, bright claps, 128 bpm, a big swell at five seconds like a coaster drop, sparkly finish, clean ending, no vocals",
+      "music": "music-9d4377ba7996b3fbee0b.mp3",
+      "length": 15,
+      "cost": {
+        "credits": 294,
+        "usd": 0.0477,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1aKGRCDuPBh2zFDYsspmT7QwaGxBw8no4/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
@@ -963,7 +1038,7 @@
     {
       "date": "2026-12-08",
       "game": "sketchy",
-      "why": "private repository, no access in this session (add_repo not available)"
+      "why": "private repository could not be attached in this run (no add_repo)"
     }
   ]
 }
