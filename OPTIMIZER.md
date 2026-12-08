@@ -1,6 +1,6 @@
 # The daily optimizer run
 
-What the scheduled optimizer session does once a day (about 11:53 Swiss time, after the dashboard
+What the scheduled optimizer session does once a day (about 12:17 Swiss time, after the dashboard
 refresh at 11:30 and before the first video of the day). It learns from how the Shorts did and
 changes how the next videos are made and posted. Nobody is watching: decide, finish, report.
 
@@ -118,7 +118,7 @@ numbers behind it.
    budget line in the report says it fits, at least 14 games are enabled, and the second Short of
    the day has not been clearly weaker than the first (bySlot, 6+ days). Down if Short 2 scores
    below 60 % of Short 1 over 6+ days or views per Short fall since the last increase. A third
-   video needs `schedule.slots.3`; the video runs at 12:31, 13:46 and 15:01 make the 1st, 2nd and
+   video needs `schedule.slots.3`; the video runs at 12:56, 13:56 and 14:56 make the 1st, 2nd and
    3rd video (a run with nothing to do stops at once).
 5. **Publish times** (`schedule.slots`): only through `publish_time` experiments, then adopt the
    winner. A time that has passed when the upload task runs (~16:00) means the next day at that

@@ -1,6 +1,6 @@
 # The daily run
 
-What a scheduled session does, up to three times a day (about 12:31, 13:46 and 15:01 Swiss
+What a scheduled session does, up to three times a day (about 12:56, 13:56 and 14:56 Swiss
 time): each run makes the **next** of the day's videos (`playbook.json` → `videosPerDay`). Follow
 it step by step. Every command runs from the `toki-clips` folder, checked out on the branch
 `auto` (the live branch: the daily optimizer, OPTIMIZER.md, keeps `playbook.json` there).
