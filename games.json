@@ -478,6 +478,103 @@
       "description": "Build an airport that works. Lay out runways, taxiways and stands tile by tile, put together a terminal from modules (check-in, security, gates, baggage claim, shops) and connect it to the road. Then sign contracts with airlines and watch it come alive: planes land, taxi, get fuel and bags, and passengers walk through your terminal as tiny people, queue, shop and board. Day and night, rain, fog, snow and storms. Career from a grass strip to a mega hub, Sandbox and a Daily challenge.",
       "mood": "calm, busy, a little cinematic: planes gliding through golden light, a city of tiny people, from a bare field to a hub",
       "music": "instrumental chill electronic / ambient house with soft pads, a gentle pulsing synth bass, light plucked mallets and airy piano"
+    },
+    {
+      "slug": "overloaded",
+      "title": "Overloaded",
+      "repo": "levisager11-oss/Overloaded",
+      "dir": "Overloaded",
+      "ref": "claude/recording-mode",
+      "build": [
+        "npm ci --no-audit --no-fund",
+        "npx vite build"
+      ],
+      "record": {
+        "serve": "dist",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 5,
+        "fastForward": [
+          0
+        ],
+        "loadTimeout": 420,
+        "query": {
+          "q": "medium"
+        }
+      },
+      "description": "Ride a bike courier through a bright toy city with a wobbly tower of parcels on your back. Every pickup makes it taller and shakier: lean gently into corners, duck under bridges and deliver before it tips. Six districts with medals, an endless shift, a daily route and races with up to 8 friends.",
+      "mood": "playful, wobbly, tense in a funny way, a bright toy city",
+      "music": "bouncy funk-pop with slap bass, brass stabs and a playful whistle, cheeky and nervous"
+    },
+    {
+      "slug": "upshot",
+      "title": "Upshot",
+      "repo": "levisager11-oss/Upshot",
+      "dir": "Upshot",
+      "ref": "claude/recording-mode",
+      "build": [
+        "npm ci --no-audit --no-fund",
+        "npx vite build"
+      ],
+      "record": {
+        "serve": "dist",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 5,
+        "fastForward": [
+          0
+        ],
+        "loadTimeout": 300
+      },
+      "description": "Fire a home-made rocket from a catapult and fly it as far as you can. Grab fuel, coins and boost rings, skip off the sea, upgrade your rocket and reach the spaceport.",
+      "mood": "joyful, soaring, a little silly, the thrill of flying far",
+      "music": "uplifting synth-pop with bright arpeggios, punchy kick and a soaring lead, building lift"
+    },
+    {
+      "slug": "bankroll",
+      "title": "Bankroll",
+      "repo": "levisager11-oss/Bankroll",
+      "dir": "Bankroll",
+      "ref": "claude/recording-mode",
+      "build": [
+        "npm ci --no-audit --no-fund",
+        "npx vite build"
+      ],
+      "record": {
+        "serve": "dist",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 4,
+        "fastForward": [
+          0,
+          3
+        ],
+        "loadTimeout": 300
+      },
+      "formats": [
+        "fast-forward",
+        "best-moments",
+        "three-reasons",
+        "hook-voiceover"
+      ],
+      "description": "Buy streets, build shops and towers, and outplay your rivals in a 3D board game on a wooden table. Play against computers or with up to 8 friends online.",
+      "mood": "cosy game night, scheming, playful rivalry around a board",
+      "music": "warm jazzy funk with upright bass, brushed drums and a cheeky piano, game-night mood"
     }
   ]
 }
