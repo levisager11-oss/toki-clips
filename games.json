@@ -484,7 +484,7 @@
       "title": "Overloaded",
       "repo": "levisager11-oss/Overloaded",
       "dir": "Overloaded",
-      "ref": "claude/recording-mode",
+      "ref": "main",
       "build": [
         "npm ci --no-audit --no-fund",
         "npx vite build"
@@ -516,7 +516,7 @@
       "title": "Upshot",
       "repo": "levisager11-oss/Upshot",
       "dir": "Upshot",
-      "ref": "claude/recording-mode",
+      "ref": "main",
       "build": [
         "npm ci --no-audit --no-fund",
         "npx vite build"
@@ -545,7 +545,7 @@
       "title": "Bankroll",
       "repo": "levisager11-oss/Bankroll",
       "dir": "Bankroll",
-      "ref": "claude/recording-mode",
+      "ref": "claude/sweet-heisenberg-nrqo94",
       "build": [
         "npm ci --no-audit --no-fund",
         "npx vite build"
