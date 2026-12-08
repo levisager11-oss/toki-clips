@@ -55,6 +55,7 @@ characters after `/_blob/` in `source.url`), `read_asset` it and save the CSV te
 |---|---|
 | `datasets/yt_shorts` | `yt_shorts.csv` |
 | `datasets/followers` | `followers.csv` |
+| `datasets/daily` | `daily.csv` |
 | `datasets/x_posts` | `x_posts.csv` |
 | `datasets/referrers` | `referrers.csv` |
 
@@ -79,7 +80,15 @@ node src/analyze.mjs          # data/report.md + data/report.json
 Read `data/report.md` completely. Also read `OPTIMIZER_LOG.md` (your earlier decisions: do not
 undo yesterday's change on today's noise) and `playbook.json` → `findings`.
 
-How to read it: a Short counts from 40 hours after publishing, compared at about 48 hours. `score`
+How to read it: a Short counts from 48 hours after publishing; its views are YouTube's "48 hour
+views" (the same age for every Short; older rows without them fall back to the snapshot nearest
+48 hours). `ret 3s / mid / end` is the audience retention curve: the share of views still watching
+at 3 seconds, half-way and the end (over 100 % = rewatches). It shows where a video loses people:
+a low `ret_3s` means the hook or the first shot, a big drop from `ret_3s` to `ret_mid` means the
+middle drags. Use it to choose the next experiment and to understand a verdict (each experiment
+lists its arms' retention), not as the score. "Traffic to playtoki.app" shows how many visitors
+YouTube and X sent each day and YouTube visitors per 1,000 views: report it every day; it is the
+number the owner cares about most once reach grows. `score`
 mixes percentile ranks, so 0.5 is average for this channel. `shrunk` pulls groups with few Shorts
 toward 0.5; trust `shrunk`, not `score`, for groups. One Short is an anecdote; 3 comparable ones
 are a hint; a clear pattern over 5+ is a finding. Views depend a lot on YouTube's test waves:
