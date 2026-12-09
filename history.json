@@ -1082,6 +1082,81 @@
       "drive": "https://drive.google.com/file/d/1D2xTwL5zBHltOwz_Qs5t3eBCazFeC3bI/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-09",
+      "slot": 2,
+      "game": "upshot",
+      "games": [
+        "upshot"
+      ],
+      "title": "Upshot",
+      "link": "https://playtoki.app/game/upshot",
+      "format": "best-moments",
+      "round": null,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "upshot",
+          "scene": 0,
+          "seed": 94053,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "upshot",
+          "scene": 1,
+          "seed": 94054,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "upshot",
+          "scene": 2,
+          "seed": 94055,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 94053,
+      "playbook_version": 1,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "A ROCKET OFF A CATAPULT",
+      "question": "How far would your rocket fly?",
+      "pinned_comment": "How far would your rocket get: the farms, the sea or all the way to the desert?",
+      "youtube_title": "I made a game where you fling a rocket off a catapult #Shorts",
+      "description": "A home-made rocket flies off a farmyard catapult, climbs over the fields grabbing coins and fuel, crosses the sea and boosts through rings over the desert.\n\nUpshot: fire a home-made rocket from a catapult and fly it as far as you can, upgrade it and reach the spaceport. Free, no download.\n▶ Play: https://playtoki.app/game/upshot\n\n#upshot #rocketgame #flyinggame #browsergames #indiegame #Shorts",
+      "instagram_caption": "I made a game where you fling a rocket off a catapult 🚀\n\nGrab coins and fuel, cross the sea and boost through the rings over the desert. How far would yours fly?\n\n🎮 Play free on playtoki.app (link in bio)\n\n#upshot #rocketgame #browsergames #indiegame",
+      "voiceover": "[excited] I made a game where you fling a home-made rocket off a catapult! It climbs up over the farms, grabbing coins and fuel on the way. [impressed] Then it skims out over the open sea, past all the little sailboats... [excited] and boosts right through the golden rings over the desert! [curious] How far would your rocket fly? [excited] Upshot is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Uplifting synth-pop instrumental for a rocket flight: bright arpeggios, punchy kick, soaring synth lead, 128 bpm, a building lift at three seconds, joyful and a little silly, clean ending, no vocals",
+      "music": "music-89774982660017d26556.mp3",
+      "length": 20.85,
+      "cost": {
+        "credits": 425,
+        "usd": 0.069,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/1uUJiASrZOjlpbxxBQgYR_vKCWmBvqDUs/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
