@@ -1002,6 +1002,86 @@
       "drive": "https://drive.google.com/file/d/1aKGRCDuPBh2zFDYsspmT7QwaGxBw8no4/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-09",
+      "slot": 1,
+      "game": "bankroll",
+      "games": [
+        "bankroll"
+      ],
+      "title": "Bankroll",
+      "link": "https://playtoki.app/game/bankroll",
+      "format": "three-reasons",
+      "round": null,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "bankroll",
+          "scene": 0,
+          "seed": 36552,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "bankroll",
+          "scene": 1,
+          "seed": 36553,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "bankroll",
+          "scene": 2,
+          "seed": 36554,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 36552,
+      "playbook_version": 1,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "A"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "12:30",
+      "hook": "I MADE A 3D BOARD GAME",
+      "question": "Buy every street, or save cash?",
+      "pinned_comment": "Be honest: do you buy every street you land on, or keep your cash for later?",
+      "youtube_title": "I made a 3D board game. Buy everything or save? #Shorts",
+      "description": "Little vehicles race around a city board on a wooden table: the dice tumble, streets get bought, and one card tows a rival straight to the Impound Lot.\n\nBankroll is a 3D board game: buy streets, build shops and towers, and outplay your rivals against computers or with up to 8 friends online. Free, no download.\n▶ Play: https://playtoki.app/game/bankroll\n\n#boardgame #bankroll #browsergames #indiegame #gamedev #Shorts",
+      "instagram_caption": "I made a 3D board game 🎲\n\nThe dice really tumble, every street is up for grabs, and one card can tow your rival away. Play against computers or with up to 8 friends online.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#boardgame #browsergames #indiegame #gamedev",
+      "voiceover": "[excited] I made a 3D board game! You roll, and the dice really tumble. Land on a street, and it's yours. [laughs] And one card got my rival towed! [curious] Buy every street, or save cash? [excited] Bankroll is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Warm jazzy funk instrumental for a cosy game night: upright bass, brushed drums, cheeky piano, light finger snaps, 108 bpm, playful and scheming, a lift after two seconds, clean ending, no vocals",
+      "music": "music-81ad91f7a96c9992df4a.mp3",
+      "length": 16.13,
+      "cost": {
+        "credits": 305,
+        "usd": 0.0495,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/1D2xTwL5zBHltOwz_Qs5t3eBCazFeC3bI/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
