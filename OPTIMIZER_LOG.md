@@ -2,6 +2,12 @@
 
 Newest first. One entry per optimizer run (OPTIMIZER.md step 4).
 
+## 2026-12-10 (playbook v3)
+Data: 16 Shorts scored, 2 still young (Coastr 12-08, Upshot 12-09; Bankroll 12-09 publishes today 12:30), newest snapshot 2026-12-10 (dashboard refreshed 10:55 UTC), YouTube subscribers 20 (+1 in 7 days), avg views of scored Shorts week of 7 Dec 512 (n 3, at 42 h; before: 837, n 13, at 42-186 h). views_48h ignored again (impossible for 4 Shorts: Tackt 3 vs 567, Wattage 67 vs 719, Apex 7 vs 1,221, montage 0 vs 753). YouTube sent 17 visitors in 7 days (2 per 1,000 views), X 0. Supabase plays not saved (optional).
+Changes: blocktown 1.78→1.56 (half-way to the suggested 1.34: its 2nd Short, 8 Dec, scored 0.378 with 283 views at 42 h; shrunk 0.625→0.563, n 2); small moves to the suggestion: hub 1.35→1.36, debtdrifter 1.2→1.22, contrail 1.19→1.21, popline 1.02→1.05, localhost 1.0→1.03; wattage (0.492) and tackt (0.385) have 1 scored Short each and stay at newGameWeight. Formats: best-moments 1.08→1.11 (shrunk 0.523, n 5), three-reasons 1.08→1.04 (0.508, n 6). videosPerDay stays 2 (slot 2 has 5 scored days, not 6). Findings rewritten; added title hints (no question 0.535 n 7 vs question 0.473 n 9; emoji 0.555 n 5 vs 0.475 n 11) as candidates for the next title experiment.
+Experiments: hook-claim-vs-result collecting (A 0 + 1 waiting, B 0 + 1 waiting); length-short-vs-mid collecting (A 0 + 1 waiting, B 0 + 1 waiting); slot1-evening-vs-midday collecting (A 0, B 0); Bankroll 12-09 (hook A, length A, slot-1 time B) is not on the dashboard yet (publishes 12-10 12:30).
+Code: none.
+
 ## 2026-12-09 (playbook v2)
 Data: 15 Shorts scored, 2 still young, newest snapshot 2026-12-09 (dashboard refreshed 10:47 UTC), YouTube subscribers 20 (+1 in 7 days), avg views of Shorts published 2-8 Dec 790 (n 11; before: 861, n 4). The dashboard's views_48h column is impossible today (Apex 18 vs 1,214 in the 12-08 snapshot at ~42 h; montage 105 vs 753), so views are snapshot totals at mixed ages (42-186 h). YouTube sent 14 visitors in 7 days (1.5 per 1,000 views), X 0.
 Changes: game weights toward the suggestion (all moves ≤ 0.18): blocktown 1.6→1.78 (shrunk 0.625), hub 1.3→1.35, apex 1.2→1.24, marble-yard 1.2→1.23, debtdrifter 1.15→1.2, contrail 1.1→1.19, popline 0.95→1.02, localhost 0.95→1.0, lot-47 0.7→0.71, dos 0.65→0.62 (shrunk 0.398); wattage and tackt (1 scored Short each, at 42 h) stay at newGameWeight. Formats: best-moments 1.15→1.08 (shrunk 0.517, n 5), three-reasons 1.1→1.08 (0.516, n 5), hook-voiceover 0.7→0.71. Findings rewritten.

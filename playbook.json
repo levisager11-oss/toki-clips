@@ -1,26 +1,56 @@
 {
-  "version": 2,
-  "updated": "2026-12-09",
+  "version": 3,
+  "updated": "2026-12-10",
   "goal": "reach+subs",
   "score": {
-    "weights": { "views": 0.35, "stayed": 0.25, "viewthrough": 0.15, "subs": 0.15, "engagement": 0.10 }
+    "weights": {
+      "views": 0.35,
+      "stayed": 0.25,
+      "viewthrough": 0.15,
+      "subs": 0.15,
+      "engagement": 0.1
+    }
   },
   "videosPerDay": 2,
   "schedule": {
-    "slots": { "1": "17:30", "2": "20:00", "3": "12:30" }
+    "slots": {
+      "1": "17:30",
+      "2": "20:00",
+      "3": "12:30"
+    }
   },
-  "length": { "seconds": [16, 21] },
+  "length": {
+    "seconds": [
+      16,
+      21
+    ]
+  },
   "games": {
     "weights": {
-      "blocktown": 1.78, "hub": 1.35, "apex": 1.24, "marble-yard": 1.23, "debtdrifter": 1.2, "contrail": 1.19,
-      "fabric": 1.0, "popline": 1.02, "localhost": 1.0, "pushback": 0.75, "lot-47": 0.71, "dos": 0.62
+      "blocktown": 1.56,
+      "hub": 1.36,
+      "apex": 1.24,
+      "marble-yard": 1.23,
+      "debtdrifter": 1.22,
+      "contrail": 1.21,
+      "fabric": 1.0,
+      "popline": 1.05,
+      "localhost": 1.03,
+      "pushback": 0.75,
+      "lot-47": 0.71,
+      "dos": 0.62
     },
     "newGameWeight": 1.3,
     "cooldownDays": 4,
     "maxGapDays": 14
   },
   "formats": {
-    "weights": { "best-moments": 1.08, "three-reasons": 1.08, "fast-forward": 0.8, "hook-voiceover": 0.71 },
+    "weights": {
+      "best-moments": 1.11,
+      "three-reasons": 1.04,
+      "fast-forward": 0.8,
+      "hook-voiceover": 0.71
+    },
     "montageSunday": true
   },
   "script": {
@@ -30,15 +60,23 @@
     ]
   },
   "voice": null,
-  "music": { "rules": [] },
+  "music": {
+    "rules": []
+  },
   "experiments": [
     {
       "id": "hook-claim-vs-result",
       "knob": "hook",
       "question": "Does a hook in the first person ('I BUILT A WHOLE AIRPORT') keep more viewers than one that only states what is on screen ('THE TRACK GOES STRAIGHT UP')?",
       "arms": {
-        "A": { "label": "first person", "instruction": "Hook (on-screen text) starts with I / I'M / MY and says what I made, as a claim the first shot proves, e.g. 'I BUILT A WHOLE AIRPORT'." },
-        "B": { "label": "result only", "instruction": "Hook (on-screen text) says only the striking result that is on screen, without I / MY, e.g. 'THE TRACK GOES STRAIGHT UP', 'THE CITY BUILDS ITSELF'. The spoken first line stays in the first person." }
+        "A": {
+          "label": "first person",
+          "instruction": "Hook (on-screen text) starts with I / I'M / MY and says what I made, as a claim the first shot proves, e.g. 'I BUILT A WHOLE AIRPORT'."
+        },
+        "B": {
+          "label": "result only",
+          "instruction": "Hook (on-screen text) says only the striking result that is on screen, without I / MY, e.g. 'THE TRACK GOES STRAIGHT UP', 'THE CITY BUILDS ITSELF'. The spoken first line stays in the first person."
+        }
       },
       "minPerArm": 5,
       "status": "running",
@@ -49,10 +87,32 @@
       "knob": "length",
       "question": "Do shorter videos (15-17 s) get watched further and pushed more than 19-22 s ones?",
       "arms": {
-        "A": { "label": "15-17 s", "instruction": "Keep the whole video 15-17 s: fewer, shorter beats (about 30-40 words in all).", "params": { "seconds": [15, 17] } },
-        "B": { "label": "19-22 s", "instruction": "Make the whole video 19-22 s (about 45-55 words in all).", "params": { "seconds": [19, 22] } }
+        "A": {
+          "label": "15-17 s",
+          "instruction": "Keep the whole video 15-17 s: fewer, shorter beats (about 30-40 words in all).",
+          "params": {
+            "seconds": [
+              15,
+              17
+            ]
+          }
+        },
+        "B": {
+          "label": "19-22 s",
+          "instruction": "Make the whole video 19-22 s (about 45-55 words in all).",
+          "params": {
+            "seconds": [
+              19,
+              22
+            ]
+          }
+        }
       },
-      "formats": ["best-moments", "three-reasons", "hook-voiceover"],
+      "formats": [
+        "best-moments",
+        "three-reasons",
+        "hook-voiceover"
+      ],
       "minPerArm": 5,
       "status": "running",
       "started": "2026-12-09"
@@ -62,22 +122,36 @@
       "knob": "publish_time",
       "question": "Does the day's first Short do better at 17:30 or at 12:30 (the next day, when 12:30 has already passed)?",
       "arms": {
-        "A": { "label": "17:30", "params": { "time": "17:30" } },
-        "B": { "label": "12:30", "params": { "time": "12:30" } }
+        "A": {
+          "label": "17:30",
+          "params": {
+            "time": "17:30"
+          }
+        },
+        "B": {
+          "label": "12:30",
+          "params": {
+            "time": "12:30"
+          }
+        }
       },
-      "slots": [1],
+      "slots": [
+        1
+      ],
       "minPerArm": 5,
       "status": "running",
       "started": "2026-12-09"
     }
   ],
   "findings": [
-    "Data 2026-12-09: the dashboard's views_48h column is impossible (Apex 18 at 48 h, but 1,214 views in the 2026-12-08 snapshot at ~42 h; montage 105 vs 753), so analyze.mjs ignores it; views are snapshot totals at mixed ages (42-186 h), which favours older Shorts.",
-    "Games: Blocktown (score 0.88, 1,298 views, 2026-11-30), Hub (0.70, 1,253), Apex (0.64, 1,214, stayed 46 %), Marble Yard (0.63) lead; Dos (0.19, 270 views), Lot 47 (0.28, 149) and Pushback (0.31, 201) trail. 1 scored Short per game, so weights move in small steps.",
-    "Formats: best-moments (shrunk 0.517, avg 936 views, n 5) = three-reasons (0.516, 838, n 5) > fast-forward (0.452, n 2) > hook-voiceover (0.425, n 1).",
-    "Retention: 11 of 15 scored Shorts keep 104-136 % at 3 s but only 31-82 % at half-way: the middle loses people more than the hook. Pushback (170 %), Wattage (113 %) and Lot 47 (112 %) hold at half-way, but Pushback and Lot 47 had stayed-to-watch of only 14-17 %.",
-    "Slots: Short 1 averages 929 views, Short 2 644 (n 5 each, 3-7 Dec); scores close (0.478 vs 0.459). Not yet a finding.",
-    "Hooks: first-person hooks 0.529 (n 7, 901 views) vs statement 0.435 (n 6, 720 views); the hook experiment decides.",
-    "Subscribers: 19 → 20 (2026-12-02 – 2026-12-09); 14 visitors from YouTube in 7 days (2026-12-02 – 12-08), 1.5 per 1,000 views; 0 from X."
+    "Data 2026-12-10: the dashboard's views_48h column is still impossible for 4 Shorts (Tackt 3 vs 567 views, Wattage 67 vs 719, Apex 7 vs 1,221, montage 0 vs 753), so analyze.mjs ignores it again; views are the snapshot nearest 48 h (42 h for 6-8 Dec, 66-186 h for older Shorts), which favours older Shorts.",
+    "Games: Hub (shrunk 0.567, 1,253 views), Blocktown (0.563, n 2: 1,298 views on 30 Nov, 283 at 42 h on 8 Dec), Apex (0.547, stayed 46 %), Marble Yard (0.545) lead; Dos (0.397, 270 views), Lot 47 (0.426, 149), Pushback (0.437, 201) trail. Only Blocktown has 2 scored Shorts.",
+    "Formats: best-moments (shrunk 0.523, avg 936 views, n 5) > three-reasons (0.508, 745, n 6) > fast-forward (0.452, n 2) > montage (0.439, n 1) > hook-voiceover (0.426, n 1).",
+    "Retention: 15 of 16 scored Shorts keep 104-163 % at 3 s, but 11 fall to 31-72 % at half-way: the middle loses people more than the hook. Pushback (170 %), Lot 47 (112 %), Wattage (106 %), Blocktown 8 Dec (95 %) and Blocktown 30 Nov (82 %) hold at half-way.",
+    "Slots: Short 1 averages 821 views, Short 2 644 (n 6 / 5); scores equal (0.468 vs 0.469). Not yet a finding.",
+    "Hooks: first-person 0.520 (n 8, 824 views) vs statement 0.443 (n 6, 720 views); the hook experiment decides.",
+    "Titles (hints, not findings): no question in the title 0.535 (n 7) vs question 0.473 (n 9); emoji 0.555 (n 5) vs none 0.475 (n 11).",
+    "Week of 7 Dec: 3 scored Shorts average 512 views (at 42 h) vs 837 for 30 Nov - 6 Dec (at 42-186 h); ages differ, so not comparable yet.",
+    "Subscribers: 19 -> 20 (2026-12-03 - 2026-12-10, +1 on 6 Dec); YouTube sent 17 visitors in 7 days (2026-12-03 - 12-09), 2 per 1,000 views; X 0."
   ]
 }

@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-09",
+ "videos": [
+ {
+ "slot": 1,
+ "game": "bankroll",
+ "file": "2026-12-09_bankroll_three-reasons.mp4",
+ "video_id": "IJFLgKvlCp4",
+ "title": "I made a 3D board game. Buy everything or save? #Shorts",
+ "publish_at": "2026-12-10 12:30",
+ "status": "scheduled",
+ "test": [
+ {
+ "id": "hook-claim-vs-result",
+ "knob": "hook",
+ "arm": "A"
+ },
+ {
+ "id": "length-short-vs-mid",
+ "knob": "length",
+ "arm": "A"
+ },
+ {
+ "id": "slot1-evening-vs-midday",
+ "knob": "publish_time",
+ "arm": "B"
+ }
+ ],
+ "pinned_comment": "Be honest: do you buy every street you land on, or keep your cash for later?",
+ "problem": "publish_time 12:30 war heute schon vorbei -> morgen 12:30 geplant"
+ },
+ {
+ "slot": 2,
+ "game": "upshot",
+ "file": "2026-12-09_upshot_best-moments.mp4",
+ "video_id": "iIMT3pe9fFc",
+ "title": "I made a game where you fling a rocket off a catapult #Shorts",
+ "publish_at": "2026-12-09 20:00",
+ "status": "scheduled",
+ "test": [
+ {
+ "id": "hook-claim-vs-result",
+ "knob": "hook",
+ "arm": "B"
+ },
+ {
+ "id": "length-short-vs-mid",
+ "knob": "length",
+ "arm": "B"
+ }
+ ],
+ "pinned_comment": "How far would your rocket get: the farms, the sea or all the way to the desert?"
+ }
+ ]
+}
