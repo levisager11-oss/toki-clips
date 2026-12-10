@@ -1239,6 +1239,62 @@
       "problems": [
         "Opening: the hook box covers the lower part of the parcel tower in the first 2.6 s (the top of the tower stays visible)."
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "slot": 2,
+      "game": "marble-yard",
+      "games": [
+        "marble-yard"
+      ],
+      "title": "Marble Yard",
+      "link": "https://playtoki.app/game/marble-yard",
+      "format": "fast-forward",
+      "round": null,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "marble-yard",
+          "scene": 0,
+          "seed": 95615,
+          "primary": true,
+          "timescale": 4
+        }
+      ],
+      "seed": 95615,
+      "playbook_version": 3,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "EIGHT MARBLES, ONE WINNER",
+      "question": "Loop or funnel: which comes first?",
+      "pinned_comment": "Building your first marble run: do you start with a loop, a funnel or a big jump?",
+      "youtube_title": "I made a marble race game. Loop or funnel first? #Shorts",
+      "description": "Eight marbles race down a giant run of loops, funnels and chutes, fast-forwarded, then a new track and a new race.\n\nMarble Yard is a marble-run builder: everyone gets the same box of track pieces and two minutes to build, then the marbles race. Free, no download.\n▶ Play: https://playtoki.app/game/marble-yard\n\n#marblerun #marblerace #browsergames #indiegame #Shorts",
+      "instagram_caption": "Eight marbles, one winner 🏁\n\nA whole race down a giant marble run, fast-forwarded. Then a new track, and they go again.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#marblerun #marblerace #browsergames #indiegame",
+      "voiceover": "[excited] I made a game where eight marbles race down one giant run! Through the tubes, round the funnel, down the chute... [laughs] then a brand new track, and off they go again! [curious] Loop or funnel: which comes first? [excited] Marble Yard is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Bright upbeat toy-box pop instrumental for a fast-forwarded marble race: marimba, glockenspiel, plucked bass, light claps, 128 bpm, building and accelerating, clean ending, no vocals",
+      "music": "music-df44377771e4c4691179.mp3",
+      "length": 17.17,
+      "cost": {
+        "credits": 334,
+        "usd": 0.0542,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/1K1B3gSJNuyACh-nhGHSJcnZEc0TYBlg4/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
