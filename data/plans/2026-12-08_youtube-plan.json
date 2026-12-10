@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-08",
+ "videos": [
+ {
+ "slot": 1,
+ "game": "blocktown",
+ "file": "2026-12-08_blocktown_three-reasons.mp4",
+ "video_id": "8W3ksfnrfHs",
+ "title": "I made a city that grows by itself. Skyscrapers or suburbs? #Shorts",
+ "publish_at": "2026-12-08 17:30",
+ "status": "scheduled",
+ "test": null,
+ "pinned_comment": "Skyscrapers everywhere, or a quiet town of little houses? What would your city look like?",
+ "problem": "keine publish_time in der .json, Standardzeit Slot 1 (17:30)"
+ },
+ {
+ "slot": 2,
+ "game": "coastr",
+ "file": "2026-12-08_coastr_best-moments.mp4",
+ "video_id": "2caXnrXoT-0",
+ "title": "I made a roller coaster game. What would you build first? #Shorts",
+ "publish_at": "2026-12-08 20:00",
+ "status": "scheduled",
+ "test": [
+ {
+ "id": "hook-claim-vs-result",
+ "knob": "hook",
+ "arm": "A"
+ },
+ {
+ "id": "length-short-vs-mid",
+ "knob": "length",
+ "arm": "A"
+ }
+ ],
+ "pinned_comment": "What would you build first: a giant loop coaster, a log flume or a Ferris wheel?"
+ }
+ ]
+}
