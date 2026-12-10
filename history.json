@@ -1157,6 +1157,88 @@
       "drive": "https://drive.google.com/file/d/1uUJiASrZOjlpbxxBQgYR_vKCWmBvqDUs/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-10",
+      "slot": 1,
+      "game": "overloaded",
+      "games": [
+        "overloaded"
+      ],
+      "title": "Overloaded",
+      "link": "https://playtoki.app/game/overloaded",
+      "format": "three-reasons",
+      "round": null,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "overloaded",
+          "scene": 0,
+          "seed": 50790,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "overloaded",
+          "scene": 1,
+          "seed": 50791,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "overloaded",
+          "scene": 2,
+          "seed": 50792,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 50790,
+      "playbook_version": 3,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "A"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "12:30",
+      "hook": "I MADE A WOBBLY BIKE GAME",
+      "question": "How tall could you stack it?",
+      "pinned_comment": "How many parcels could you stack before it tips: 5, 10 or 20?",
+      "youtube_title": "I made a game where parcels stack sky high #Shorts",
+      "description": "A bike courier rides through a bright toy city while the tower of parcels on their back grows with every pickup, leaning through corners and along the harbour.\n\nOverloaded is a wobbly bike courier game in your browser: deliver before the stack tips. Free, no download.\n▶ Play: https://playtoki.app/game/overloaded\n\n#overloaded #bikegame #browsergames #indiegame #gamedev #Shorts",
+      "instagram_caption": "I made a game where your parcels stack sky high 📦\n\nEvery pickup makes the tower taller and shakier. Lean gently into the corners and deliver before it tips.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#overloaded #bikegame #browsergames #indiegame",
+      "voiceover": "[excited] I made a game where your parcels stack sky high! Every pickup makes the tower taller. [nervously] Lean gently into the corners... and ride it all along the harbour. [curious] How tall could you stack it? [excited] Overloaded is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Bouncy funk-pop instrumental with slap bass, brass stabs and a playful whistle, cheeky and a little nervous, 112 bpm, a lift at three seconds, clean ending, no vocals",
+      "music": "music-d467bceb0bd693f8d59d.mp3",
+      "length": 15.58,
+      "cost": {
+        "credits": 309,
+        "usd": 0.0501,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 2
+      },
+      "drive": "https://drive.google.com/file/d/1DdX_BvmlF8jSZXN6mgIVhH_qAShLEa-9/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": [
+        "Opening: the hook box covers the lower part of the parcel tower in the first 2.6 s (the top of the tower stays visible)."
+      ]
     }
   ],
   "skipped": [
@@ -1194,6 +1276,11 @@
       "date": "2026-12-08",
       "game": "sketchy",
       "why": "private repository could not be attached in this run (no add_repo)"
+    },
+    {
+      "date": "2026-12-10",
+      "game": "sketchy",
+      "why": "private repository not attached (no add_repo tool in this session)"
     }
   ]
 }
