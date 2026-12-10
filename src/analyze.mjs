@@ -16,7 +16,8 @@
 // views, stayed to watch, the share of the video watched, subscribers per 1,000 views and
 // engagement (likes + comments + shares per view): playbook.json → score.weights. Views are YouTube
 // Studio's "48 hour views" where the table has them (the same age for every Short); otherwise the
-// snapshot closest to 48 hours after publishing (at least 40 hours). ret_* are the audience
+// snapshot closest to 48 hours after publishing (at least 40 hours); a day whose 48-hour column is
+// impossible for any Short (see impossible48) uses the snapshots for every Short. ret_* are the audience
 // retention curve (% of views still watching at 1 s, 3 s, half-way and the end; over 100 % means
 // rewatches): diagnostics for the hook (ret_3s) and the middle (ret_mid), not part of the score.
 import fs from 'node:fs';
@@ -69,6 +70,15 @@ function plans() {
     for (const v of p.videos ?? []) if (v.video_id) out[v.video_id] = v;
   }
   return out;
+}
+
+/** True when a "48 hour views" count cannot be right: above today's views, or below the views of a
+ *  snapshot taken before the Short was 48 hours old (views never go down). 5 % + 5 views slack. */
+export function impossible48(v48, viewsNow, snaps = []) {
+  if (v48 == null) return false;
+  const more = (v) => v != null && v > v48 * 1.05 + 5;
+  if (viewsNow != null && v48 > viewsNow * 1.05 + 5) return true;
+  return snaps.some((s) => s.age <= 48 && more(s.views));
 }
 
 export function hookStyle(h) {
@@ -127,8 +137,9 @@ export function analyze({ now = Date.now() } = {}) {
   if (!snaps.length) throw new Error('no snapshots in data/snapshots: the optimizer run saves one a day');
   const latest = snaps.at(-1);
 
-  // One record per Short, from the newest snapshot, matched to its history entry.
-  const shorts = latest.rows.filter((r) => r.video_id).map((r) => {
+  // One record per Short, from the newest snapshot, matched to its history entry. Built twice when
+  // the first pass finds an impossible 48-hour count: the second pass ignores that column.
+  const build = (ignore48) => latest.rows.filter((r) => r.video_id).map((r) => {
     const near = (v) => Math.abs(Date.parse(v.date) - Date.parse(r.published)) <= 86400000;
     const h = history.videos.find((v) => near(v) && (r.game ? v.game === r.game : v.format === 'montage'))
       ?? history.videos.find((v) => clean(v.youtube_title) === clean(r.title));
@@ -145,7 +156,12 @@ export function analyze({ now = Date.now() } = {}) {
     }
     const ageNow = (latest.at - publishedAt) / HOUR;
     const v48 = num(r.views_48h);
-    const mature48 = v48 != null && ageNow >= 48;
+    // A 48-hour count is impossible when it is higher than the views now, or lower than a snapshot
+    // taken before the Short was 48 hours old (views never go down). One such row means the
+    // dashboard read the column wrongly that day: then the whole column is ignored (below).
+    const early = snaps.map((s) => ({ age: (s.at - publishedAt) / HOUR, views: num(s.rows.find((x) => x.video_id === r.video_id)?.views) }));
+    const v48bad = impossible48(v48, num(r.views), early);
+    const mature48 = v48 != null && ageNow >= 48 && !ignore48;
     const src = pickSnap ?? r;
     const views = mature48 ? v48 : num(src.views), length = num(src.length_s) ?? h?.length ?? null, avg = num(src.avg_view_s);
     const likes = num(src.likes) ?? 0, comments = num(src.comments) ?? 0, shares = num(src.shares) ?? 0, subs = num(src.subs_gained);
@@ -159,9 +175,12 @@ export function analyze({ now = Date.now() } = {}) {
       ret_1s: num(r.ret_1s), ret_3s: num(r.ret_3s), ret_mid: num(r.ret_mid), ret_end: num(r.ret_end),
       views, stayed: num(src.stayed_pct), viewthrough: avg != null && length ? Math.min(avg / length, 1.5) : null,
       subs_per_1k: views && subs != null ? (subs / views) * 1000 : null, engagement: views ? (likes + comments + shares) / views : null,
-      subs, likes, comments, shares, now_views: num(r.views),
+      subs, likes, comments, shares, now_views: num(r.views), v48bad,
     };
   });
+  let shorts = build(false);
+  const bad48 = shorts.filter((s) => s.v48bad).map((s) => s.title);
+  if (bad48.length) shorts = build(true);
 
   // Score the mature Shorts of the last 60 days against each other.
   const pool = shorts.filter((s) => s.mature && (now - Date.parse(s.published)) / 86400000 <= 60);
@@ -245,7 +264,7 @@ export function analyze({ now = Date.now() } = {}) {
     byGame, byFormat, bySlot: group('slot'), byPublishHour: group((s) => hourBucket(s.publish_time)), byHookStyle: group('hook_style'),
     byLength: group('length_bucket'), byTitleQuestion: group((s) => (s.title_question ? 'question in title' : 'no question')),
     byTitleEmoji: group((s) => (s.title_emoji ? 'emoji' : 'no emoji')), byVoice: group('voice'), byWeek,
-    experiments, suggested, budget, subscribers, traffic,
+    experiments, suggested, budget, subscribers, traffic, ignored48: bad48,
     unmatched: shorts.filter((s) => s.made_by === 'unknown').map((s) => s.title),
   };
   return report;
@@ -256,6 +275,7 @@ function markdown(r) {
     ['| | ' + cols.join(' | ') + ' |', '|' + '---|'.repeat(cols.length + 1), ...Object.entries(obj).map(([k, v]) => `| ${k} | ${cols.map((c) => v[c] ?? '').join(' | ')} |`)].join('\n');
   const L = [];
   L.push(`# Shorts report ${r.latestSnapshot}`, '', `${r.matured} Shorts scored (≥40 h old), ${r.provisional.length} still too young. Score = percentile mix ${JSON.stringify(r.weights)}. "shrunk" pulls small groups toward 0.5.`, '');
+  if (r.ignored48?.length) L.push(`**48-hour views ignored today:** the newest snapshot's views_48h is impossible for ${r.ignored48.length} Short(s) (higher than the views now, or lower than an earlier snapshot taken before 48 hours): ${r.ignored48.join('; ')}. Views below are the snapshot closest to 48 hours instead.`, '');
   L.push('## Shorts', '', 'views = 48-hour views where YouTube shows them. ret = % of views still watching at 3 s / half-way / the end (rewatches can push it over 100 %).', '');
   L.push('| published | slot | game | format | hook style | time | len | age h | views | stayed | watched | ret 3s / mid / end | subs | score |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
   for (const s of r.shorts) L.push(`| ${s.published} | ${s.slot ?? ''} | ${s.game ?? ''} | ${s.format ?? ''} | ${s.hook_style} | ${s.publish_time ?? ''} | ${s.length ?? ''} | ${s.age_hours}${s.mature ? '' : ' (young)'} | ${s.views ?? ''} | ${s.stayed ?? ''} | ${s.viewthrough != null ? Math.round(s.viewthrough * 100) + ' %' : ''} | ${s.ret_3s != null ? `${s.ret_3s} / ${s.ret_mid ?? '?'} / ${s.ret_end ?? '?'}` : ''} | ${s.subs ?? ''} | ${s.score ?? ''} |`);
