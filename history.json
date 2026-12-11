@@ -1295,6 +1295,86 @@
       "drive": "https://drive.google.com/file/d/1K1B3gSJNuyACh-nhGHSJcnZEc0TYBlg4/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-11",
+      "slot": 1,
+      "game": "debtdrifter",
+      "games": [
+        "debtdrifter"
+      ],
+      "title": "Debtdrifter",
+      "link": "https://playtoki.app/game/debtdrifter",
+      "format": "best-moments",
+      "round": null,
+      "scene": 3,
+      "shots": [
+        {
+          "game": "debtdrifter",
+          "scene": 3,
+          "seed": 73171,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "debtdrifter",
+          "scene": 0,
+          "seed": 73172,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "debtdrifter",
+          "scene": 1,
+          "seed": 73173,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 73171,
+      "playbook_version": 4,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "B"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "17:30",
+      "hook": "THE DRONES KEEP COMING",
+      "question": "How long could you hold them off?",
+      "pinned_comment": "The swarm keeps coming and the debt is still not paid. How long would you last: one minute, five, or ten?",
+      "youtube_title": "I made a space game where the drones never stop #Shorts",
+      "description": "A rusty tug tows scrap home to chip away at its debt, the station grows, and then the drones come: twenty-four shot down.\n\nDebtdrifter is a space salvage game: collect scrap, pay off your debts, fight drones and upgrade your ship and base. Free, no download.\n▶ Play: https://playtoki.app/game/debtdrifter\n\n#spacegame #indiegame #browsergames #gamedev #Shorts",
+      "instagram_caption": "The drones keep coming 🚀\n\nTow scrap home, pay off the debt (a little), grow the station... and then hold off the swarm.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#spacegame #indiegame #browsergames #gamedev",
+      "voiceover": "[excited] I made a space game where the drones never stop! It starts with one rusty tug, towing scrap home. [mischievously] Sell it, and the debt shrinks. A little. Upgrade enough, and your station looks like this. [excited] Then the drones come. Twenty-four down! [curious] How long could you hold them off? [excited] Debtdrifter is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Dark synthwave instrumental for lonely space salvage: pulsing analog bass, tense mechanical arpeggios, punchy drum machine, 118 bpm, an early lift at two seconds, a dry playful edge, clean ending, no vocals",
+      "music": "music-404ce5ea73d6f974cc84.mp3",
+      "length": 20.53,
+      "cost": {
+        "credits": 413,
+        "usd": 0.067,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1ai1zxxZ5OSoGv017RGcUSglw5Yn4unJz/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
