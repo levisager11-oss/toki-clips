@@ -1375,6 +1375,81 @@
       "drive": "https://drive.google.com/file/d/1ai1zxxZ5OSoGv017RGcUSglw5Yn4unJz/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-11",
+      "slot": 2,
+      "game": "hub",
+      "games": [
+        "hub"
+      ],
+      "title": "Hub",
+      "link": "https://playtoki.app/game/hub",
+      "format": "three-reasons",
+      "round": null,
+      "scene": 3,
+      "shots": [
+        {
+          "game": "hub",
+          "scene": 3,
+          "seed": 61518,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "hub",
+          "scene": 0,
+          "seed": 61519,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "hub",
+          "scene": 1,
+          "seed": 61520,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 61518,
+      "playbook_version": 4,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "I MADE MY OWN AIRPORT",
+      "question": "Big jets or little planes?",
+      "pinned_comment": "Big jets or little planes: which would you fill your airport with first? ✈️",
+      "youtube_title": "I made my own airport. Big jets or little planes? ✈️ #Shorts",
+      "description": "An airport goes down tile by tile, then the planes come in to land and tiny passengers fill the terminal.\n\nHub is an airport builder for the browser: runways, terminals, airlines and tiny people. Free, no download.\n▶ Play: https://playtoki.app/game/hub\n\n#airport #tycoon #simulation #browsergames #indiegame #Shorts",
+      "instagram_caption": "I made my own airport ✈️\n\nI lay it out tile by tile, then the planes land and tiny people fill the terminal.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#airport #tycoon #simulation #browsergames #indiegame",
+      "voiceover": "[excited] I made a game where you run an airport! I lay it out tile by tile. [impressed] Then the planes come in to land. And tiny people fill the terminal. [curious] Big jets or little planes? [excited] Hub is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Calm, busy, slightly cinematic chill electronic instrumental, ambient house with soft pads, gentle pulsing synth bass, light plucked mallets and airy piano, 112 bpm, a lift at three seconds, clean ending, no vocals",
+      "music": "music-94f83b8c9fb64050d157.mp3",
+      "length": 15,
+      "cost": {
+        "credits": 290,
+        "usd": 0.0471,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1gSRDbhY8FbQ2wLmtPuuPBA2VfnA-Rdep/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
@@ -1421,7 +1496,7 @@
     {
       "date": "2026-12-11",
       "game": "sketchy",
-      "why": "private repository, no add_repo tool in this session"
+      "why": "private repository could not be attached (no add_repo tool in this session)"
     }
   ]
 }
