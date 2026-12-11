@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-10",
+  "videos": [
+    {
+      "slot": 1,
+      "game": "overloaded",
+      "file": "2026-12-10_overloaded_three-reasons.mp4",
+      "video_id": "tEyivGeDHus",
+      "title": "I made a game where parcels stack sky high #Shorts",
+      "publish_at": "2026-12-11 12:30",
+      "status": "scheduled",
+      "test": [
+        { "id": "hook-claim-vs-result", "knob": "hook", "arm": "A" },
+        { "id": "length-short-vs-mid", "knob": "length", "arm": "A" },
+        { "id": "slot1-evening-vs-midday", "knob": "publish_time", "arm": "B" }
+      ],
+      "pinned_comment": "How many parcels could you stack before it tips: 5, 10 or 20?",
+      "problem": "publish_time 12:30 heute schon vorbei, daher wie vorgesehen morgen 12:30 geplant"
+    },
+    {
+      "slot": 2,
+      "game": "marble-yard",
+      "file": "2026-12-10_marble-yard_fast-forward.mp4",
+      "video_id": "oSLvgtG1AB8",
+      "title": "I made a marble race game. Loop or funnel first? #Shorts",
+      "publish_at": "2026-12-10 20:00",
+      "status": "scheduled",
+      "test": [
+        { "id": "hook-claim-vs-result", "knob": "hook", "arm": "B" }
+      ],
+      "pinned_comment": "Building your first marble run: do you start with a loop, a funnel or a big jump?"
+    }
+  ]
+}

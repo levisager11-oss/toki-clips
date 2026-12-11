@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "updated": "2026-12-10",
+  "version": 4,
+  "updated": "2026-12-11",
   "goal": "reach+subs",
   "score": {
     "weights": {
@@ -27,18 +27,18 @@
   },
   "games": {
     "weights": {
-      "blocktown": 1.56,
-      "hub": 1.36,
+      "blocktown": 1.47,
+      "hub": 1.37,
       "apex": 1.24,
-      "marble-yard": 1.23,
-      "debtdrifter": 1.22,
+      "marble-yard": 1.24,
+      "debtdrifter": 1.23,
       "contrail": 1.21,
-      "fabric": 1.0,
-      "popline": 1.05,
-      "localhost": 1.03,
-      "pushback": 0.75,
-      "lot-47": 0.71,
-      "dos": 0.62
+      "fabric": 1.02,
+      "popline": 1.06,
+      "localhost": 1.05,
+      "pushback": 0.79,
+      "lot-47": 0.75,
+      "dos": 0.65
     },
     "newGameWeight": 1.3,
     "cooldownDays": 4,
@@ -46,10 +46,10 @@
   },
   "formats": {
     "weights": {
-      "best-moments": 1.11,
-      "three-reasons": 1.04,
-      "fast-forward": 0.8,
-      "hook-voiceover": 0.71
+      "best-moments": 1.05,
+      "three-reasons": 1.09,
+      "fast-forward": 0.85,
+      "hook-voiceover": 0.75
     },
     "montageSunday": true
   },
@@ -144,14 +144,16 @@
     }
   ],
   "findings": [
-    "Data 2026-12-10: the dashboard's views_48h column is still impossible for 4 Shorts (Tackt 3 vs 567 views, Wattage 67 vs 719, Apex 7 vs 1,221, montage 0 vs 753), so analyze.mjs ignores it again; views are the snapshot nearest 48 h (42 h for 6-8 Dec, 66-186 h for older Shorts), which favours older Shorts.",
-    "Games: Hub (shrunk 0.567, 1,253 views), Blocktown (0.563, n 2: 1,298 views on 30 Nov, 283 at 42 h on 8 Dec), Apex (0.547, stayed 46 %), Marble Yard (0.545) lead; Dos (0.397, 270 views), Lot 47 (0.426, 149), Pushback (0.437, 201) trail. Only Blocktown has 2 scored Shorts.",
-    "Formats: best-moments (shrunk 0.523, avg 936 views, n 5) > three-reasons (0.508, 745, n 6) > fast-forward (0.452, n 2) > montage (0.439, n 1) > hook-voiceover (0.426, n 1).",
-    "Retention: 15 of 16 scored Shorts keep 104-163 % at 3 s, but 11 fall to 31-72 % at half-way: the middle loses people more than the hook. Pushback (170 %), Lot 47 (112 %), Wattage (106 %), Blocktown 8 Dec (95 %) and Blocktown 30 Nov (82 %) hold at half-way.",
-    "Slots: Short 1 averages 821 views, Short 2 644 (n 6 / 5); scores equal (0.468 vs 0.469). Not yet a finding.",
-    "Hooks: first-person 0.520 (n 8, 824 views) vs statement 0.443 (n 6, 720 views); the hook experiment decides.",
-    "Titles (hints, not findings): no question in the title 0.535 (n 7) vs question 0.473 (n 9); emoji 0.555 (n 5) vs none 0.475 (n 11).",
-    "Week of 7 Dec: 3 scored Shorts average 512 views (at 42 h) vs 837 for 30 Nov - 6 Dec (at 42-186 h); ages differ, so not comparable yet.",
-    "Subscribers: 19 -> 20 (2026-12-03 - 2026-12-10, +1 on 6 Dec); YouTube sent 17 visitors in 7 days (2026-12-03 - 12-09), 2 per 1,000 views; X 0."
+    "Data 2026-12-11: the dashboard's views_48h column is impossible for 6 Shorts (higher than today's views or below an earlier snapshot), so analyze.mjs ignores it a third day; views are the snapshot nearest 48 h (42-64 h for 6-8 Dec, 66-186 h for older Shorts), which favours older Shorts.",
+    "Games: Blocktown (shrunk 0.57, n 2: 1,298 views 30 Nov, 283 at 42 h 8 Dec), Hub (0.568, 1,253 views), Apex (0.547, stayed 46.2 %), Marble Yard (0.547) lead; Coastr (0.415, 87 views, stayed 13.1 %), Dos (0.407, 270) trail. Only Blocktown has 2 scored Shorts.",
+    "Formats: three-reasons (shrunk 0.519, 745 views, n 6) ≈ best-moments (0.496, 795, n 6) > fast-forward (0.464, n 2) > montage (0.446, n 1) > hook-voiceover (0.438, n 1).",
+    "Retention: 16 of 17 scored Shorts keep 104-158 % at 3 s, most fall to 31-72 % at half-way: the middle loses people more than the hook. Pushback (170 %), Lot 47 (112 %), Wattage (99 %), Blocktown 8 Dec (93 %) and 30 Nov (82 %) hold at half-way.",
+    "Slots (n 6 each): Short 1 averages 821 views, stayed 27.8 %, score 0.485; Short 2 552 views, 25.1 %, 0.447 (92 % of Short 1, not clearly weaker).",
+    "20:00 hint (not a finding): the three Shorts published at 20:00 since 8 Dec have the lowest stayed-to-watch of all (Coastr 13.1 % at 64 h, Upshot 13.6 % at 40 h, Marble Yard 13.5 % at 16 h; 57-127 views). Candidate for a slot-2 publish_time experiment once slot1-evening-vs-midday ends.",
+    "Hooks: first-person 0.502 (n 9, 742 views) vs statement 0.47 (n 6, 720 views); the hook experiment decides.",
+    "Titles (hints, not findings): no question in the title 0.537 (n 7) vs question 0.472 (n 10); emoji 0.549 (n 5) vs none 0.475 (n 12).",
+    "Length: 17-20 s shrunk 0.524 (n 10, stayed 31.6 %) > 20+ s 0.494 (n 3) > under 17 s 0.457 (n 4, stayed 20.6 %); the length experiment decides.",
+    "Week of 7 Dec: 4 scored Shorts average 406 views (at 42-64 h) vs 837 for 30 Nov - 6 Dec (at 42-186 h); ages differ, so not comparable yet.",
+    "Subscribers 19 -> 21 (2026-12-04 - 2026-12-11, +1 on 6 Dec, +1 on 11 Dec). YouTube sent 17 visitors to playtoki.app in 4-10 Dec (2.6 per 1,000 views), X 0."
   ]
 }
