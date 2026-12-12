@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-11",
+  "videos": [
+    {
+      "slot": 1,
+      "game": "debtdrifter",
+      "file": "2026-12-11_debtdrifter_best-moments.mp4",
+      "video_id": "mMlrJzl0_AI",
+      "title": "I made a space game where the drones never stop #Shorts",
+      "publish_at": "2026-12-11 17:30",
+      "status": "scheduled",
+      "test": [
+        { "id": "hook-claim-vs-result", "knob": "hook", "arm": "B" },
+        { "id": "length-short-vs-mid", "knob": "length", "arm": "B" },
+        { "id": "slot1-evening-vs-midday", "knob": "publish_time", "arm": "A" }
+      ],
+      "pinned_comment": "The swarm keeps coming and the debt is still not paid. How long would you last: one minute, five, or ten?"
+    },
+    {
+      "slot": 2,
+      "game": "hub",
+      "file": "2026-12-11_hub_three-reasons.mp4",
+      "video_id": "KAdXXPBM050",
+      "title": "I made my own airport. Big jets or little planes? ✈️ #Shorts",
+      "publish_at": "2026-12-11 20:00",
+      "status": "scheduled",
+      "test": [
+        { "id": "hook-claim-vs-result", "knob": "hook", "arm": "A" },
+        { "id": "length-short-vs-mid", "knob": "length", "arm": "A" }
+      ],
+      "pinned_comment": "Big jets or little planes: which would you fill your airport with first? ✈️"
+    }
+  ]
+}
