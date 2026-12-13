@@ -1740,7 +1740,7 @@
     {
       "date": "2026-12-13",
       "game": "sketchy",
-      "why": "private repository could not be attached in this session (add_repo unavailable)"
+      "why": "private repository not attached (add_repo unavailable in this session)"
     }
   ]
 }
