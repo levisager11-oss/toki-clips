@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-12",
+  "videos": [
+    {
+      "slot": 1,
+      "game": "localhost",
+      "file": "2026-12-12_localhost_best-moments.mp4",
+      "video_id": "9V-yIC2b0U8",
+      "title": "I built a $20B datacenter, then sold it #Shorts",
+      "publish_at": "2026-12-13 12:30",
+      "status": "scheduled",
+      "test": [
+        { "id": "hook-claim-vs-result", "knob": "hook", "arm": "A" },
+        { "id": "length-short-vs-mid", "knob": "length", "arm": "B" },
+        { "id": "slot1-evening-vs-midday", "knob": "publish_time", "arm": "B" }
+      ],
+      "pinned_comment": "Would you sell the company for the upgrades, or keep growing the datacenter forever?",
+      "problem": "publish_time 12:30 was already past today, so scheduled for tomorrow 12:30 as intended"
+    },
+    {
+      "slot": 2,
+      "game": "contrail",
+      "file": "2026-12-12_contrail_fast-forward.mp4",
+      "video_id": "GfHHQeO3vI8",
+      "title": "I made an airline game from 1955 to today. Which era? ✈️ #Shorts",
+      "publish_at": "2026-12-12 20:00",
+      "status": "scheduled",
+      "test": [
+        { "id": "hook-claim-vs-result", "knob": "hook", "arm": "B" }
+      ],
+      "pinned_comment": "Which era would you run your airline in: the poster fifties, the neon eighties or the clean flat years?"
+    }
+  ]
+}

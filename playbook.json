@@ -1,6 +1,6 @@
 {
-  "version": 5,
-  "updated": "2026-12-12",
+  "version": 6,
+  "updated": "2026-12-13",
   "goal": "reach+subs",
   "score": {
     "weights": {
@@ -27,18 +27,18 @@
   },
   "games": {
     "weights": {
-      "blocktown": 1.4,
+      "blocktown": 1.42,
       "hub": 1.38,
       "apex": 1.25,
-      "marble-yard": 1.24,
-      "debtdrifter": 1.25,
+      "marble-yard": 1.15,
+      "debtdrifter": 1.2,
       "contrail": 1.23,
-      "fabric": 1.04,
-      "popline": 1.07,
-      "localhost": 1.1,
-      "pushback": 0.82,
-      "lot-47": 0.76,
-      "dos": 0.68
+      "fabric": 1.08,
+      "popline": 1.08,
+      "localhost": 1.12,
+      "pushback": 0.88,
+      "lot-47": 0.79,
+      "dos": 0.72
     },
     "newGameWeight": 1.3,
     "cooldownDays": 4,
@@ -46,10 +46,10 @@
   },
   "formats": {
     "weights": {
-      "best-moments": 0.99,
-      "three-reasons": 1.1,
-      "fast-forward": 0.89,
-      "hook-voiceover": 0.76
+      "best-moments": 0.97,
+      "three-reasons": 1.05,
+      "fast-forward": 0.88,
+      "hook-voiceover": 0.79
     },
     "montageSunday": true
   },
@@ -144,16 +144,16 @@
     }
   ],
   "findings": [
-    "Data 2026-12-12: the dashboard views_48h column is impossible for 7 Shorts (higher than the views now or below an earlier snapshot), so analyze.mjs ignores it a fourth day; views are the snapshot nearest 48 h (42-64 h for 7-10 Dec, 66-186 h for older Shorts), which favours older Shorts.",
-    "Games (shrunk): Blocktown 0.573 (n 2), Hub 0.569, Apex 0.549, Debtdrifter 0.548, Marble Yard 0.547 lead; Coastr 0.42 (87 views, stayed 13.1 %) and Dos 0.415 trail. First scores: Bankroll 0.444 (309 views, stayed 31.3 %), Upshot 0.319 (60 views, stayed 14.9 %).",
-    "Formats (shrunk): three-reasons 0.521 (n 7, 683 views, stayed 31.0 %) > best-moments 0.484 (n 7, 690 views, 27.6 %) > fast-forward 0.474 (n 2) > montage 0.454 (n 1) > hook-voiceover 0.44 (n 1).",
-    "Retention: the scored Shorts keep 104-230 % at 3 s and most fall to 31-72 % at half-way: the middle loses people more than the hook. Pushback (170 %), Lot 47 (112 %), Wattage (99 %), Blocktown 8 Dec (92 %) hold at half-way.",
-    "Slots (n 7 each): Short 1 averages 748 views, stayed 28.3 %, score 0.492; Short 2 481 views, 23.6 %, 0.441 (90 % of Short 1, views 64 %).",
-    "20:00 hint (not a finding): scored 20:00 Shorts (Coastr 0.26, Upshot 0.319) average 74 views, stayed 14.0 %, shrunk 0.395, the lowest publish hour; young 20:00 Shorts: Marble Yard 10 Dec stayed 14.7 % at 40 h, Hub 11 Dec 19.9 % at 16 h. Candidate for a slot-2 publish_time experiment once slot1-evening-vs-midday ends (one experiment per knob).",
-    "Hooks (shrunk): first-person 0.508 (n 10, 699 views) vs statement 0.463 (n 7, 626 views); the hook experiment decides.",
-    "Titles (hints, not findings): no question in the title 0.526 (n 8) vs question 0.48 (n 11); emoji 0.561 (n 5) vs none 0.473 (n 14).",
-    "Length (shrunk): 17-20 s 0.528 (n 11, stayed 31.6 %) > over 20 s 0.473 (n 4) > under 17 s 0.466 (n 4, stayed 20.6 %); the length experiment decides.",
-    "Week of 7 Dec: 6 scored Shorts average 332 views (at 42-64 h), score 0.404, vs 837 views, 0.544 for 30 Nov - 6 Dec (n 13, at 42-186 h); ages differ, but reach per Short is lower.",
-    "Subscribers 19 -> 21 (5-12 Dec: +1 on 6 Dec, +1 on 11 Dec). YouTube sent 14 visitors to playtoki.app in 5-11 Dec (2.4 per 1,000 views), X 0."
+    "Data 2026-12-13: the dashboard views_48h column is impossible for 9 Shorts (higher than the views now or below an earlier snapshot), so analyze.mjs ignores it a fifth day; views are the snapshot nearest 48 h (40-64 h for 8-12 Dec, 66-186 h for older Shorts), which favours older Shorts.",
+    "Games (shrunk): Blocktown 0.576 (n 2), Hub 0.569, Apex 0.549, Contrail 0.544, Debtdrifter 0.539 (n 2) lead; Coastr 0.422, Dos 0.43, Overloaded 0.434 (first score 0.301: 120 views, stayed 15.2 %) and Upshot 0.44 trail. Marble Yard fell to 0.51 (n 2) after 10 Dec scored 0.395 (127 views, stayed 15.3 %).",
+    "Formats (shrunk): three-reasons 0.51 (n 8, 613 views, stayed 29.0 %) > best-moments 0.494 (n 8, 610 views, 28.9 %) > fast-forward 0.473 (n 3, 396 views, 17.9 %) > montage 0.464 (n 1) > hook-voiceover 0.448 (n 1).",
+    "Retention: most scored Shorts keep 104-230 % at 3 s and fall to 31-72 % at half-way: the middle loses people more than the hook. Debtdrifter 11 Dec (181 / 135 / 104, stayed 38.3 %) and Pushback (230 / 170 / 132) hold best.",
+    "Slots: Short 1 (n 9) averages 601 views, stayed 27.9 %, score 0.49; Short 2 (n 8) 437 views, 22.6 %, 0.448 (91 % of Short 1, views 73 %).",
+    "20:00 hint (n 3, not yet a finding): scored 20:00 Shorts average 91 views, stayed 14.4 %, shrunk 0.396, the lowest publish hour (17:30: n 2, 168 views, 32.2 %; 12:30: n 2, 215 views, 23.3 %). Young 20:00 Shorts: Hub 11 Dec 209 views, stayed 22.9 % at 40 h; Contrail 12 Dec 112 views, 19.2 % at 16 h. Next publish_time experiment (slot 2) once slot1-evening-vs-midday ends.",
+    "Hooks (shrunk): first-person 0.503 (n 11, 646 views) vs statement 0.471 (n 9, 507 views); in the experiment so far result-only B 0.41 vs first-person A 0.347 (n 3 each). The experiment decides.",
+    "Titles (hints): emoji 0.568 (n 5, 825 views) vs none 0.475 (n 17); no question 0.513 (n 10) vs question 0.489 (n 12). Candidate for a title experiment when a slot frees up.",
+    "Length (shrunk): 17-20 s 0.531 (n 12, stayed 30.2 %) > over 20 s 0.483 (n 5) > under 17 s 0.454 (n 5, stayed 19.5 %); in the experiment 19-22 s B 0.417 (n 2) vs 15-17 s A 0.347 (n 3). The experiment decides.",
+    "Week of 7 Dec: 9 scored Shorts average 255 views (at 40-64 h), score 0.417, vs 837 views, 0.557 for 30 Nov - 6 Dec (n 13, at 42-186 h); ages differ, but reach per Short is clearly lower.",
+    "Subscribers 20 -> 21 in 7 days (6-13 Dec, +1 on 11 Dec). YouTube sent 13 visitors to playtoki.app in 6-12 Dec (2.8 per 1,000 views), X 0."
   ]
 }
