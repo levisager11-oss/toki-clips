@@ -273,7 +273,7 @@ export function buildTimeline(o) {
       // The label stays for as long as that clip is on screen, over however many beats.
       let until = ti;
       while (label && until + 1 < takes.length && takes[until + 1].clip === t.clip) until++;
-      segs.push({ src: t.clip.src, from, dur: d, start: +a.toFixed(3), trans, ...(t.speed !== 1 ? { speed: t.speed } : {}), punch, zoom: F.zooms[i % F.zooms.length], fit: t.clip.fit ?? 'cover', focusX: t.clip.focusX ?? 0.5, ...(label ? { label, labelEnd: +takes[until].end.toFixed(3) } : {}) });
+      segs.push({ src: t.clip.src, from, dur: d, start: +a.toFixed(3), trans, ...(t.speed !== 1 ? { speed: t.speed } : {}), punch, zoom: F.zooms[i % F.zooms.length], fit: t.clip.fit ?? 'cover', focusX: t.clip.focusX ?? 0.5, ...(t.clip.captionBox ? { box: true } : {}), ...(label ? { label, labelEnd: +takes[until].end.toFixed(3) } : {}) });
     }
   });
   // Frame-exact: every shot starts where the one before ends.
@@ -287,6 +287,8 @@ export function buildTimeline(o) {
   // (its bubble says it) and during the call to action (the panel says it).
   const asked = ask && askAt >= 0 ? B[askAt] : null;
   const caps = captionChunks(asked ? W.filter((w) => w.start < asked.start - 0.02 || w.start > asked.end + 0.02) : W, hook ? hook.end - 0.05 : 0, endStart);
+  // A montage mixes games: a caption gets the dark box when it is shown over a game that has text of its own.
+  if (!o.game) for (const c of caps) if (segs.some((x) => x.box && x.start < c.end && x.start + x.dur > c.start)) c.box = true;
 
   // Ducking: the music goes down wherever the voice speaks.
   const duck = [];

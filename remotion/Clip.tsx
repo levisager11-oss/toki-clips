@@ -19,7 +19,7 @@ export type Seg = {
   fit?: 'cover' | 'blur'; focusX?: number; label?: string; labelEnd?: number; speed?: number;
 };
 export type Word = { text: string; start: number; end: number };
-export type Cap = { start: number; end: number; words: Word[] };
+export type Cap = { start: number; end: number; words: Word[]; box?: boolean };
 export type Card = { kind: 'reason'; n: number; text: string; start: number; end: number };
 export type Props = {
   fps: number; duration: number;
@@ -106,7 +106,7 @@ const Captions: React.FC<{ caps: Cap[]; t: number; fps: number; box?: boolean }>
   const size = Math.max(48, Math.min(74, Math.floor(800 / (0.68 * letters))));
   return (
     <div style={{ position: 'absolute', left: 90, right: 170, top: 1250, height: 170, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <div style={{ opacity: k, transform: `translateY(${(1 - k) * 14}px)`, whiteSpace: 'nowrap', lineHeight: 1, ...(box ? { background: 'rgba(16,19,23,0.92)', borderRadius: 26, padding: '20px 30px', boxShadow: '0 16px 50px rgba(0,0,0,0.55)' } : {}), fontFamily: 'Grotesk', fontWeight: 900, fontSize: size, textTransform: 'uppercase', letterSpacing: -0.5 }}>
+      <div style={{ opacity: k, transform: `translateY(${(1 - k) * 14}px)`, whiteSpace: 'nowrap', lineHeight: 1, ...(box || cap.box ? { background: 'rgba(16,19,23,0.92)', borderRadius: 26, padding: '20px 30px', boxShadow: '0 16px 50px rgba(0,0,0,0.55)' } : {}), fontFamily: 'Grotesk', fontWeight: 900, fontSize: size, textTransform: 'uppercase', letterSpacing: -0.5 }}>
         {cap.words.map((w, i) => (
           <span key={i} style={{ color: t >= w.start && t < w.end + 0.05 ? YELLOW : 'white', ...stroke(9), display: 'inline-block', margin: '0 0.14em', textShadow: '0 4px 18px rgba(0,0,0,0.5)' }}>
             {w.text}

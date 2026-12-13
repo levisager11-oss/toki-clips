@@ -1532,6 +1532,158 @@
       "problems": [
         "Beat 3: the 'deleted database' alert appears about a second after the words; the Hacker News alert is on screen while 'a deleted' is spoken."
       ]
+    },
+    {
+      "date": "2026-12-12",
+      "slot": 2,
+      "game": "contrail",
+      "games": [
+        "contrail"
+      ],
+      "title": "Contrail",
+      "link": "https://playtoki.app/game/contrail",
+      "format": "fast-forward",
+      "round": null,
+      "scene": 4,
+      "shots": [
+        {
+          "game": "contrail",
+          "scene": 4,
+          "seed": 28013,
+          "primary": true,
+          "timescale": 4
+        }
+      ],
+      "seed": 28013,
+      "playbook_version": 5,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "ONE ROUTE BECOMES A WORLD",
+      "question": "Which era would you fly in?",
+      "pinned_comment": "Which era would you run your airline in: the poster fifties, the neon eighties or the clean flat years?",
+      "youtube_title": "I made an airline game from 1955 to today. Which era? ✈️ #Shorts",
+      "description": "One airline, fast-forwarded: from a few propeller routes over Europe in 1955 to a world network, while the whole map changes from travel poster to jet age, neon and a clean flat look.\n\nContrail is an airline builder: draw routes between 150 real cities, buy planes, set fares and beat rival airlines. Free, no download.\n▶ Play: https://playtoki.app/game/contrail\n\n#airline #tycoon #strategy #browsergames #indiegame #Shorts",
+      "instagram_caption": "One route becomes a world ✈️\n\nI made an airline game that starts in 1955. Every era repaints the whole map: travel poster, jet age, neon, flat.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#airline #tycoon #strategy #browsergames #indiegame",
+      "voiceover": "[excited] I made an airline game that starts with one propeller plane in 1955. Then the jets cross the ocean... [gasps] and every era repaints the whole map! [curious] Which era would you fly in? [excited] Contrail is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Jazzy retro-futurist lounge that grows into synthwave, then shimmering ambient electronica: upright bass, vibraphone, warm analog synth pads, soft brushed drums, 112 bpm, building and accelerating, a lift as the era changes, clean ending, no vocals",
+      "music": "music-923d5fac9bf5694acdfc.mp3",
+      "length": 15,
+      "cost": {
+        "credits": 293,
+        "usd": 0.0475,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 2
+      },
+      "drive": "https://drive.google.com/file/d/1WO65jFyuEc7PqygKpKN31qMaxMaLwEaj/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": [
+        "15.0 s long, just under the playbook target of 16-21 s: the whole fast-forward run is squeezed to the voiceover, and longer lines would have run past the era they describe",
+        "the caption word PROPELLER appears just as the map switches to the Jet Age (around 2.5 s)",
+        "Sketchy was picked first but skipped: private repository, and add_repo was not available in this session"
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "slot": 1,
+      "game": null,
+      "games": [
+        "dos",
+        "fabric",
+        "lot-47",
+        "popline",
+        "pushback"
+      ],
+      "title": "Toki montage",
+      "link": "https://playtoki.app",
+      "format": "montage",
+      "round": null,
+      "scene": 3,
+      "shots": [
+        {
+          "game": "dos",
+          "scene": 3,
+          "seed": 17933,
+          "primary": true
+        },
+        {
+          "game": "fabric",
+          "scene": 4,
+          "seed": 17934,
+          "primary": true
+        },
+        {
+          "game": "lot-47",
+          "scene": 4,
+          "seed": 17935,
+          "primary": true
+        },
+        {
+          "game": "popline",
+          "scene": 3,
+          "seed": 17936,
+          "primary": true
+        },
+        {
+          "game": "pushback",
+          "scene": 3,
+          "seed": 17937,
+          "primary": true
+        }
+      ],
+      "seed": 17933,
+      "playbook_version": 6,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "17:30",
+      "hook": "INK FLOODS THE NOTEBOOK",
+      "question": "Which one would you play first?",
+      "pinned_comment": "Which one first: the chaos card game, the endless factory, the bluffing auction, the ink tower defense or the airport crew?",
+      "youtube_title": "I made 5 games. Which one would you play first? #Shorts",
+      "description": "Five browser games I made, a few seconds each: a card game that fights back, an endless factory, a bluffing auction, a doodle tower defense and an airport ground crew.\n\nDos, Fabric, Lot 47, Popline and Pushback are all free on Toki, no download.\n▶ Play: https://playtoki.app\n\n#browsergames #indiegame #gamedev #towerdefense #cardgame #Shorts",
+      "instagram_caption": "Five games, one maker 🎮\n\nA card game that fights back, an endless factory, a bluffing auction, a doodle tower defense and an airport crew. Which one first?\n\n🎮 Play free on playtoki.app (link in bio)\n\n#browsergames #indiegame #gamedev #towerdefense #cardgame",
+      "voiceover": "[excited] I made all of these games! Dos: cards that fight back. Fabric: a factory with no end. [laughs] Lot 47: someone overpaid for a dodo! Popline: pencils versus ink. Pushback: I run a busy airport. [curious] Which one would you play first? [excited] They're all free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Upbeat varied indie-electronic pop instrumental: plucked synth arpeggios, marimba, pizzicato strings, snappy claps and a bouncy bass, 122 bpm, a lift at two seconds, clean ending, no vocals",
+      "music": "music-c073c16882019ea554f8.mp3",
+      "length": 22.33,
+      "cost": {
+        "credits": 407,
+        "usd": 0.066,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 2
+      },
+      "drive": "https://drive.google.com/file/d/1lRM4VHDKF2e6yFGXr5qqWdDFUcf5SSMM/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": [
+        "22.3 s, a little over the playbook target of 16-21 s (five games plus question and call to action).",
+        "Dos shot: the short caption box covers only the middle of the game's own \"VOLT'S TURN\" text, so its ends peek out beside it.",
+        "Sketchy skipped: its private repository could not be attached in this session."
+      ]
     }
   ],
   "skipped": [
@@ -1584,6 +1736,11 @@
       "date": "2026-12-12",
       "game": "sketchy",
       "why": "private repository; add_repo not available in this session"
+    },
+    {
+      "date": "2026-12-13",
+      "game": "sketchy",
+      "why": "private repository could not be attached in this session (add_repo unavailable)"
     }
   ]
 }

@@ -82,7 +82,7 @@ export async function produce(runDir, { free = false } = {}) {
   const clips = plan.clips.filter((c) => c.ok).map((c) => {
     const info = readJson(path.join(runDir, c.src.replace(/\.mp4$/, '.json')));
     const g = (plan.games ?? []).find((x) => x.slug === c.game) ?? {};
-    return { src: c.src, scene: c.scene, seconds: info.seconds, moments: info.moments, motion: info.motion, game: c.game, title: g.title ?? c.game, fit: c.fit ?? g.fit ?? 'cover', focusX: c.focusX ?? 0.5 };
+    return { src: c.src, scene: c.scene, seconds: info.seconds, moments: info.moments, motion: info.motion, game: c.game, title: g.title ?? c.game, fit: c.fit ?? g.fit ?? 'cover', focusX: c.focusX ?? 0.5, captionBox: !!g.video?.captionBox };
   });
   if (!clips.length) throw new Error('no usable footage');
   // The script may put the clips in a better order (best first).
