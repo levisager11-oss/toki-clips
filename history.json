@@ -1684,6 +1684,81 @@
         "Dos shot: the short caption box covers only the middle of the game's own \"VOLT'S TURN\" text, so its ends peek out beside it.",
         "Sketchy skipped: its private repository could not be attached in this session."
       ]
+    },
+    {
+      "date": "2026-12-13",
+      "slot": 2,
+      "game": "apex",
+      "games": [
+        "apex"
+      ],
+      "title": "Apex",
+      "link": "https://playtoki.app/game/apex",
+      "format": "three-reasons",
+      "round": null,
+      "scene": 4,
+      "shots": [
+        {
+          "game": "apex",
+          "scene": 4,
+          "seed": 14676,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "apex",
+          "scene": 0,
+          "seed": 14677,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "apex",
+          "scene": 1,
+          "seed": 14678,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 14676,
+      "playbook_version": 6,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "I MADE A 3D RACING GAME",
+      "question": "Snow, sea or neon city?",
+      "pinned_comment": "Which circuit would you race first: the seaside loop, the snowy mountains or the neon city at night?",
+      "youtube_title": "I made a 3D racing game. Snow, sea or neon city? #Shorts",
+      "description": "Ten open-wheel cars launch when the five red lights go out, race wheel to wheel through a neon city at night, and fight for places onboard in the snow.\n\nApex is a 3D formula racer with six circuits, DRS and rain. Free, no download.\n▶ Play: https://playtoki.app/game/apex\n\n#racinggame #formularacing #browsergames #indiegame #gamedev #Shorts",
+      "instagram_caption": "I made a 3D racing game 🏁\n\nFive red lights, ten cars, a neon city at night and an onboard lap in the snow.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#racinggame #formularacing #browsergames #indiegame #gamedev",
+      "voiceover": "[excited] I made a racing game with ten cars! Five red lights... and go! Night races through a neon city. [impressed] And onboard, in the snow. [curious] Snow, sea or neon city? [excited] Apex is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Driving electronic rock instrumental for a motorsport race: pulsing synth bass, big drums, distorted guitar stabs, 150 bpm, race-day energy, a lift after one second, clean ending, no vocals",
+      "music": "music-e81a7f4b4892f796d58c.mp3",
+      "length": 15.28,
+      "cost": {
+        "credits": 287,
+        "usd": 0.0466,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1Ofbuelil52x2V8KeD-lZYBxL102yw3WG/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
