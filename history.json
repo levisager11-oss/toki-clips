@@ -1820,6 +1820,81 @@
       "drive": "https://drive.google.com/file/d/1yfvw8UPUqka4vyBwI8bF-g7d1rxjMzYv/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-14",
+      "slot": 2,
+      "game": "fabric",
+      "games": [
+        "fabric"
+      ],
+      "title": "Fabric",
+      "link": "https://playtoki.app/game/fabric",
+      "format": "three-reasons",
+      "round": null,
+      "scene": 1,
+      "shots": [
+        {
+          "game": "fabric",
+          "scene": 1,
+          "seed": 20459,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "fabric",
+          "scene": 2,
+          "seed": 20460,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "fabric",
+          "scene": 3,
+          "seed": 20461,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 20459,
+      "playbook_version": 7,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "ROCKETS FROM AN ASTEROID",
+      "question": "Stay and grow, or start fresh?",
+      "pinned_comment": "Would you keep growing your first factory forever, or move to a fresh asteroid for the bonuses?",
+      "youtube_title": "I made a factory game that ends in rockets #Shorts",
+      "description": "Belts carry ore through smelters and assemblers, three launch pads send probes up one after another, and then I move to a fresh asteroid and keep my bonuses.\n\nFabric is an endless pixel-art factory on a dark asteroid field. Free, no download.\n▶ Play: https://playtoki.app/game/fabric\n\n#factorygame #pixelart #automation #browsergames #indiegame #Shorts",
+      "instagram_caption": "I made a factory game that ends in rockets 🚀\n\nMine, smelt, assemble and launch, then start over on a fresh asteroid with permanent bonuses.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#factorygame #pixelart #automation #browsergames #indiegame",
+      "voiceover": "[excited] I made a factory game that ends in rockets! Mine, smelt, assemble... the belts never stop. [impressed] Then the probes launch, pad after pad. When it's done, I move to a fresh asteroid and keep my bonuses. [curious] Stay and grow, or start fresh? [excited] Fabric is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Mellow chiptune synth ambient for a retro sci-fi factory: soft arpeggios, steady pulse, warm low bass, gentle lift at three seconds, 110 bpm, hypnotic and satisfying, clean ending, no vocals",
+      "music": "music-d36298278f52736af49e.mp3",
+      "length": 19.57,
+      "cost": {
+        "credits": 376,
+        "usd": 0.061,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1Gtm6M58BNMcR9XgHSQOjvlOU0LRcHHwI/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
@@ -1881,7 +1956,7 @@
     {
       "date": "2026-12-14",
       "game": "sketchy",
-      "why": "repository private and not attachable this session (no add_repo)"
+      "why": "private repository could not be attached (no add_repo tool in this session)"
     }
   ]
 }
