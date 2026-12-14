@@ -1759,6 +1759,67 @@
       "drive": "https://drive.google.com/file/d/1Ofbuelil52x2V8KeD-lZYBxL102yw3WG/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-14",
+      "slot": 1,
+      "game": "dos",
+      "games": [
+        "dos"
+      ],
+      "title": "Dos",
+      "link": "https://playtoki.app/game/dos",
+      "format": "fast-forward",
+      "round": null,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "dos",
+          "scene": 0,
+          "seed": 40314,
+          "primary": true,
+          "timescale": 4
+        }
+      ],
+      "seed": 40314,
+      "playbook_version": 7,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "12:30",
+      "hook": "MY CARD GAME FIGHTS BACK",
+      "question": "Shield, trade or turbo?",
+      "pinned_comment": "You get one full energy bar: do you raise a shield, trade a card or take a turbo turn?",
+      "youtube_title": "I made a card game that fights back. Shield, trade or turbo? #Shorts",
+      "description": "A whole round of Dos, fast-forwarded: four players throw cards, shields go up, turbo turns stack, and Echo goes out first.\n\nDos is a fast card game that fights back: match suits and numbers, throw chaos cards and charge energy for a shield, a card trade or a turbo turn. Play online with up to 6 friends or solo against bots. Free, no download.\n▶ Play: https://playtoki.app/game/dos\n\n#cardgame #indiegame #browsergames #gamedev #Shorts",
+      "instagram_caption": "My card game fights back 🃏\n\nA whole round, fast-forwarded: shields, flipped directions, turbo turns, and Echo goes out first. Play solo against bots or with up to 6 friends.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#cardgame #indiegame #browsergames #gamedev",
+      "voiceover": "[excited] I made a card game that fights back! [mischievously] Shields go up, directions flip, turbo turns... [gasps] and Echo's down to one card... Echo wins! [curious] Shield, trade or turbo: what would you charge? [excited] Dos is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Fast cheeky chiptune-flavoured electro pop for a competitive card table: snappy claps, playful bouncy bass, bright square-wave leads, 132 bpm, building tension that accelerates toward a drop at the midpoint, clean ending, no vocals",
+      "music": "music-0279da574a3f97815500.mp3",
+      "length": 16.77,
+      "cost": {
+        "credits": 322,
+        "usd": 0.0522,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1yfvw8UPUqka4vyBwI8bF-g7d1rxjMzYv/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
@@ -1816,6 +1877,11 @@
       "date": "2026-12-13",
       "game": "sketchy",
       "why": "private repository not attached (add_repo unavailable in this session)"
+    },
+    {
+      "date": "2026-12-14",
+      "game": "sketchy",
+      "why": "repository private and not attachable this session (no add_repo)"
     }
   ]
 }
