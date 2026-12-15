@@ -1895,6 +1895,86 @@
       "drive": "https://drive.google.com/file/d/1Gtm6M58BNMcR9XgHSQOjvlOU0LRcHHwI/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-15",
+      "slot": 1,
+      "game": "popline",
+      "games": [
+        "popline"
+      ],
+      "title": "Popline",
+      "link": "https://playtoki.app/game/popline",
+      "format": "best-moments",
+      "round": null,
+      "scene": 4,
+      "shots": [
+        {
+          "game": "popline",
+          "scene": 4,
+          "seed": 62695,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "popline",
+          "scene": 0,
+          "seed": 62696,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "popline",
+          "scene": 1,
+          "seed": 62697,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 62695,
+      "playbook_version": 8,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "B"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "17:30",
+      "hook": "THE BOSS HITS THE WALL",
+      "question": "Would you survive wave 21?",
+      "pinned_comment": "Be honest: would you make it past wave 21, or does the ink win?",
+      "youtube_title": "I made a tower defense game in a notebook #Shorts",
+      "description": "A giant coffee ring boss crawls down a blueprint page into a wall of pencils and staplers, pops, and wave 21 is already on its way.\n\nPopline is a hand-drawn tower defense: defend your notebook from ink with 12 towers, 2 heroes, 8 pages and big ink bosses. Free, no download.\n▶ Play: https://playtoki.app/game/popline\n\n#towerdefense #indiegame #browsergames #gamedev #Shorts",
+      "instagram_caption": "The boss hits the wall ☕\n\nI made a tower defense game in a notebook. A giant coffee ring crawls into my pencils and staplers, and the next wave is already coming.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#towerdefense #indiegame #browsergames #gamedev",
+      "voiceover": "[excited] I made a tower defense game in a notebook! This boss is a giant coffee ring, crawling down my page. [mischievously] Straight into my wall of towers... [excited] and pop! It's gone. [gasps] But wait... the next wave is already coming. [curious] Would you survive wave 21? [excited] Popline is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Bouncy quirky pizzicato strings, marimba and handclaps, cheerful upbeat tempo around 128 bpm, building tension for a boss moment then a bright release, light and playful with room for a voice, clean ending, no vocals",
+      "music": "music-88fc86ceae4a93b9f7c1.mp3",
+      "length": 19.81,
+      "cost": {
+        "credits": 390,
+        "usd": 0.0633,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/13nJwhhiKjJIpnzqZN6zh_Qm85Hl_IZ8Q/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
@@ -1957,6 +2037,11 @@
       "date": "2026-12-14",
       "game": "sketchy",
       "why": "private repository could not be attached (no add_repo tool in this session)"
+    },
+    {
+      "date": "2026-12-15",
+      "game": "sketchy",
+      "why": "private repository not attachable in this session (no add_repo)"
     }
   ]
 }
