@@ -1975,6 +1975,62 @@
       "drive": "https://drive.google.com/file/d/13nJwhhiKjJIpnzqZN6zh_Qm85Hl_IZ8Q/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-15",
+      "slot": 2,
+      "game": "blocktown",
+      "games": [
+        "blocktown"
+      ],
+      "title": "Blocktown",
+      "link": "https://playtoki.app/game/blocktown",
+      "format": "fast-forward",
+      "round": null,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "blocktown",
+          "scene": 0,
+          "seed": 13082,
+          "primary": true,
+          "timescale": 4
+        }
+      ],
+      "seed": 13082,
+      "playbook_version": 8,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "I MADE A TOWN INTO A CITY",
+      "question": "How big would you build yours?",
+      "pinned_comment": "How big would you build yours: a cozy village or a skyline full of towers?",
+      "youtube_title": "I made a town grow into a city 🏙️ #Shorts",
+      "description": "A small town by the highway grows street by street into a city of towers, through autumn and snow, fast-forwarded.\n\nBlocktown is a 3D city builder in your browser: draw roads, paint zones and watch houses, shops and towers grow. Free, no download.\n▶ Play: https://playtoki.app/game/blocktown\n\n#citybuilder #blocktown #browsergames #indiegame #timelapse #Shorts",
+      "instagram_caption": "I made a town grow into a city 🏙️\n\nStreet by street, houses and towers rise, through autumn and snow. Fast-forwarded so you can watch it all.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#citybuilder #blocktown #browsergames #indiegame",
+      "voiceover": "[excited] I made a game where a small town becomes a city! Streets go down, then houses, shops and towers pop up. [impressed] Autumn comes, then snow... and it just keeps growing. [curious] How big would you build yours? [excited] Blocktown is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Bright modern lo-fi house instrumental with warm plucks, soft claps and a round bass, hopeful and growing, 118 bpm, building and accelerating with a lift at four seconds, clean ending, no vocals",
+      "music": "music-c2c76b2169d1a0b034a4.mp3",
+      "length": 16.61,
+      "cost": {
+        "credits": 325,
+        "usd": 0.0527,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/1h71Mn5RnK3wEOdY6CHYKvKiGODJur7no/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
@@ -2041,7 +2097,7 @@
     {
       "date": "2026-12-15",
       "game": "sketchy",
-      "why": "private repository not attachable in this session (no add_repo)"
+      "why": "private repository not attached (add_repo unavailable in this session)"
     }
   ]
 }
