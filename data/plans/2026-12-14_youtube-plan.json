@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-14",
+  "videos": [
+    {
+      "slot": 1,
+      "game": "dos",
+      "file": "2026-12-14_dos_fast-forward.mp4",
+      "video_id": "43Jd8aKePc0",
+      "title": "I made a card game that fights back. Shield, trade or turbo? #Shorts",
+      "publish_at": "2026-12-15 12:30",
+      "status": "scheduled",
+      "test": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "B"
+        }
+      ],
+      "pinned_comment": "You get one full energy bar: do you raise a shield, trade a card or take a turbo turn?",
+      "problem": "publish_time 12:30 heute schon vorbei -> morgen 12:30 geplant (Absicht)"
+    },
+    {
+      "slot": 2,
+      "game": "fabric",
+      "file": "2026-12-14_fabric_three-reasons.mp4",
+      "video_id": "6iDSBHtAQ8E",
+      "title": "I made a factory game that ends in rockets #Shorts",
+      "publish_at": "2026-12-14 20:00",
+      "status": "scheduled",
+      "test": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "B"
+        }
+      ],
+      "pinned_comment": "Would you keep growing your first factory forever, or move to a fresh asteroid for the bonuses?"
+    }
+  ]
+}
