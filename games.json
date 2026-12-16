@@ -575,6 +575,74 @@
       "description": "Buy streets, build shops and towers, and outplay your rivals in a 3D board game on a wooden table. Play against computers or with up to 8 friends online.",
       "mood": "cosy game night, scheming, playful rivalry around a board",
       "music": "warm jazzy funk with upright bass, brushed drums and a cheeky piano, game-night mood"
+    },
+    {
+      "slug": "lowtide",
+      "title": "Lowtide",
+      "repo": "levisager11-oss/Lowtide",
+      "dir": "Lowtide",
+      "ref": "claude/recording-mode",
+      "build": [
+        "npm ci --no-audit --no-fund",
+        "npx vite build"
+      ],
+      "record": {
+        "serve": "dist",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 5,
+        "fastForward": [
+          0
+        ],
+        "montage": [
+          1,
+          3,
+          4
+        ],
+        "loadTimeout": 300
+      },
+      "description": "Build sandcastles with real-feeling sand at low tide, then watch the sea come in. Scoop, pour, pat and press towers, dig moats, plant your flag and ring the bell: the tide rises higher every time. Find buried treasure, earn new tools and beaches, try the challenges and the tide of the day, or build in peace and share your castle in the gallery.",
+      "mood": "sunny, satisfying, then dramatic: hours of careful building against one big wave",
+      "music": "breezy beach pop with ukulele, marimba and hand percussion, swelling into big drums when the waves come"
+    },
+    {
+      "slug": "thaw",
+      "title": "Thaw",
+      "repo": "levisager11-oss/Thaw",
+      "dir": "Thaw",
+      "ref": "claude/recording-mode",
+      "build": [
+        "npm ci --no-audit --no-fund",
+        "npx vite build"
+      ],
+      "record": {
+        "serve": "dist",
+        "fps": 30,
+        "viewport": {
+          "width": 540,
+          "height": 960
+        },
+        "dpr": 2,
+        "capture": "canvas",
+        "scenes": 5,
+        "fastForward": [
+          0
+        ],
+        "montage": [
+          1,
+          2,
+          3
+        ],
+        "loadTimeout": 300
+      },
+      "description": "Skate across a huge frozen lake. Sweep the snow away, look into the ice, cut out blocks and whatever is frozen in them, and haul it all to the buyer on your sled. Better tools reach deeper ice, crews and machines keep working while you skate, and deep in the middle a ship is waiting to be freed. Alone or with up to four players on one lake.",
+      "mood": "cold, wide and magical: gliding over a frozen lake under the northern lights, with a mystery in the ice",
+      "music": "dreamy electronic with glassy bells, warm pads and a steady gliding beat, opening up wide and bright"
     }
   ]
 }
