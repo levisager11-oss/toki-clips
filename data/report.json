@@ -1,8 +1,8 @@
 {
-  "generated": "2026-12-15T11:18:12.947Z",
-  "latestSnapshot": "2026-12-15",
-  "snapshots": 8,
-  "playbookVersion": 7,
+  "generated": "2026-12-16T11:18:07.783Z",
+  "latestSnapshot": "2026-12-16",
+  "snapshots": 9,
+  "playbookVersion": 8,
   "weights": {
     "views": 0.35,
     "stayed": 0.25,
@@ -10,22 +10,181 @@
     "subs": 0.15,
     "engagement": 0.1
   },
-  "matured": 26,
+  "matured": 27,
   "provisional": [
     {
-      "title": "I made a factory game that ends in rockets",
+      "title": "I made a town grow into a city 🏙️",
       "age_hours": 16,
-      "views": 26,
-      "stayed": 17.1
+      "views": 396,
+      "stayed": 44.3
     },
     {
-      "title": "I made a 3D racing game. Snow, sea or neon city?",
+      "title": "I made a tower defense game in a notebook",
+      "age_hours": 18,
+      "views": 396,
+      "stayed": 49.6
+    },
+    {
+      "title": "I made a card game that fights back. Shield, trade or turbo?",
+      "age_hours": 23,
+      "views": 217,
+      "stayed": 13.8
+    },
+    {
+      "title": "I made a factory game that ends in rockets",
       "age_hours": 40,
-      "views": 577,
-      "stayed": 44.1
+      "views": 34,
+      "stayed": 24.4
     }
   ],
   "shorts": [
+    {
+      "video_id": "90WP6UI1bvY",
+      "published": "2026-12-15",
+      "title": "I made a tower defense game in a notebook",
+      "game": "popline",
+      "format": "best-moments",
+      "slot": 1,
+      "hook": "THE BOSS HITS THE WALL",
+      "hook_style": "statement",
+      "question": "Would you survive wave 21?",
+      "publish_time": "17:30",
+      "made_by": "pipeline",
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "B"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "A"
+        }
+      ],
+      "voice": "Charlie",
+      "playbook_version": 8,
+      "length": 20,
+      "length_bucket": "17-20s",
+      "title_emoji": false,
+      "title_question": false,
+      "mature": false,
+      "age_hours": 18,
+      "views_48h": null,
+      "ret_1s": null,
+      "ret_3s": null,
+      "ret_mid": null,
+      "ret_end": null,
+      "views": 396,
+      "stayed": 49.6,
+      "viewthrough": 0.65,
+      "subs_per_1k": 0,
+      "engagement": 0.005050505050505051,
+      "subs": 0,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0,
+      "now_views": 396,
+      "v48bad": false
+    },
+    {
+      "video_id": "43Jd8aKePc0",
+      "published": "2026-12-15",
+      "title": "I made a card game that fights back. Shield, trade or turbo?",
+      "game": "dos",
+      "format": "fast-forward",
+      "slot": 1,
+      "hook": "MY CARD GAME FIGHTS BACK",
+      "hook_style": "first-person",
+      "question": "Shield, trade or turbo?",
+      "publish_time": "12:30",
+      "made_by": "pipeline",
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "B"
+        }
+      ],
+      "voice": "Charlie",
+      "playbook_version": 7,
+      "length": 17,
+      "length_bucket": "17-20s",
+      "title_emoji": false,
+      "title_question": true,
+      "mature": false,
+      "age_hours": 23,
+      "views_48h": null,
+      "ret_1s": null,
+      "ret_3s": null,
+      "ret_mid": null,
+      "ret_end": null,
+      "views": 217,
+      "stayed": 13.8,
+      "viewthrough": 0.7058823529411765,
+      "subs_per_1k": 0,
+      "engagement": 0.013824884792626729,
+      "subs": 0,
+      "likes": 2,
+      "comments": 1,
+      "shares": 0,
+      "now_views": 217,
+      "v48bad": false
+    },
+    {
+      "video_id": "XuoYi-L8pKE",
+      "published": "2026-12-15",
+      "title": "I made a town grow into a city 🏙️",
+      "game": "blocktown",
+      "format": "fast-forward",
+      "slot": 2,
+      "hook": "I MADE A TOWN INTO A CITY",
+      "hook_style": "first-person",
+      "question": "How big would you build yours?",
+      "publish_time": "20:00",
+      "made_by": "pipeline",
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        }
+      ],
+      "voice": "Charlie",
+      "playbook_version": 8,
+      "length": 17,
+      "length_bucket": "17-20s",
+      "title_emoji": true,
+      "title_question": false,
+      "mature": false,
+      "age_hours": 16,
+      "views_48h": null,
+      "ret_1s": null,
+      "ret_3s": null,
+      "ret_mid": null,
+      "ret_end": null,
+      "views": 396,
+      "stayed": 44.3,
+      "viewthrough": 0.5882352941176471,
+      "subs_per_1k": 0,
+      "engagement": 0.007575757575757576,
+      "subs": 0,
+      "likes": 2,
+      "comments": 1,
+      "shares": 0,
+      "now_views": 396,
+      "v48bad": false
+    },
     {
       "video_id": "6iDSBHtAQ8E",
       "published": "2026-12-14",
@@ -57,22 +216,22 @@
       "title_emoji": false,
       "title_question": false,
       "mature": false,
-      "age_hours": 16,
+      "age_hours": 40,
       "views_48h": null,
       "ret_1s": null,
       "ret_3s": null,
       "ret_mid": null,
       "ret_end": null,
-      "views": 26,
-      "stayed": 17.1,
-      "viewthrough": 1.05,
+      "views": 34,
+      "stayed": 24.4,
+      "viewthrough": 0.85,
       "subs_per_1k": 0,
-      "engagement": 0.038461538461538464,
+      "engagement": 0.058823529411764705,
       "subs": 0,
-      "likes": 0,
+      "likes": 1,
       "comments": 1,
       "shares": 0,
-      "now_views": 26,
+      "now_views": 34,
       "v48bad": false
     },
     {
@@ -106,24 +265,24 @@
       "title_emoji": false,
       "title_question": true,
       "mature": true,
-      "age_hours": 42,
-      "views_48h": null,
-      "ret_1s": null,
-      "ret_3s": null,
-      "ret_mid": null,
-      "ret_end": null,
-      "views": 48,
+      "age_hours": 48,
+      "views_48h": 50,
+      "ret_1s": 130,
+      "ret_3s": 120,
+      "ret_mid": 68,
+      "ret_end": 39,
+      "views": 50,
       "stayed": 18.9,
       "viewthrough": 0.6521739130434783,
       "subs_per_1k": 0,
-      "engagement": 0.041666666666666664,
+      "engagement": 0.04,
       "subs": 0,
       "likes": 1,
       "comments": 1,
       "shares": 0,
       "now_views": 48,
       "v48bad": false,
-      "score": 0.304
+      "score": 0.314
     },
     {
       "video_id": "9V-yIC2b0U8",
@@ -161,22 +320,22 @@
       "title_emoji": false,
       "title_question": false,
       "mature": true,
-      "age_hours": 47,
-      "views_48h": null,
-      "ret_1s": 112,
+      "age_hours": 48,
+      "views_48h": 150,
+      "ret_1s": 111,
       "ret_3s": 110,
-      "ret_mid": 52,
-      "ret_end": 7,
-      "views": 149,
+      "ret_mid": 51,
+      "ret_end": 8,
+      "views": 150,
       "stayed": 35.7,
       "viewthrough": 0.5238095238095238,
       "subs_per_1k": 0,
-      "engagement": 0.006711409395973154,
+      "engagement": 0.006666666666666667,
       "subs": 0,
       "likes": 0,
       "comments": 1,
       "shares": 0,
-      "now_views": 149,
+      "now_views": 150,
       "v48bad": false,
       "score": 0.401
     },
@@ -210,24 +369,25 @@
       "length_bucket": "<17s",
       "title_emoji": false,
       "title_question": true,
-      "mature": false,
-      "age_hours": 40,
-      "views_48h": null,
+      "mature": true,
+      "age_hours": 48,
+      "views_48h": 578,
       "ret_1s": 105,
       "ret_3s": 104,
-      "ret_mid": 45,
+      "ret_mid": 47,
       "ret_end": 12,
-      "views": 577,
-      "stayed": 44.1,
+      "views": 578,
+      "stayed": 44.2,
       "viewthrough": 0.5,
       "subs_per_1k": 0,
-      "engagement": 0.008665511265164644,
+      "engagement": 0.00865051903114187,
       "subs": 0,
       "likes": 4,
       "comments": 1,
       "shares": 0,
-      "now_views": 577,
-      "v48bad": false
+      "now_views": 579,
+      "v48bad": false,
+      "score": 0.55
     },
     {
       "video_id": "GfHHQeO3vI8",
@@ -257,10 +417,10 @@
       "mature": true,
       "age_hours": 48,
       "views_48h": 123,
-      "ret_1s": 122,
+      "ret_1s": 125,
       "ret_3s": 118,
-      "ret_mid": 76,
-      "ret_end": 30,
+      "ret_mid": 75,
+      "ret_end": 31,
       "views": 123,
       "stayed": 20.6,
       "viewthrough": 0.6875,
@@ -270,9 +430,9 @@
       "likes": 1,
       "comments": 1,
       "shares": 0,
-      "now_views": 118,
+      "now_views": 117,
       "v48bad": false,
-      "score": 0.386
+      "score": 0.384
     },
     {
       "video_id": "mMlrJzl0_AI",
@@ -312,10 +472,10 @@
       "mature": true,
       "age_hours": 48,
       "views_48h": 49,
-      "ret_1s": 184,
-      "ret_3s": 174,
-      "ret_mid": 125,
-      "ret_end": 99,
+      "ret_1s": 183,
+      "ret_3s": 173,
+      "ret_mid": 126,
+      "ret_end": 100,
       "views": 49,
       "stayed": 38.3,
       "viewthrough": 1.2380952380952381,
@@ -327,7 +487,7 @@
       "shares": 0,
       "now_views": 53,
       "v48bad": false,
-      "score": 0.534
+      "score": 0.516
     },
     {
       "video_id": "tEyivGeDHus",
@@ -382,7 +542,7 @@
       "shares": 0,
       "now_views": 120,
       "v48bad": false,
-      "score": 0.3
+      "score": 0.301
     },
     {
       "video_id": "KAdXXPBM050",
@@ -417,7 +577,7 @@
       "mature": true,
       "age_hours": 48,
       "views_48h": 211,
-      "ret_1s": 113,
+      "ret_1s": 114,
       "ret_3s": 112,
       "ret_mid": 67,
       "ret_end": 22,
@@ -430,9 +590,9 @@
       "likes": 1,
       "comments": 2,
       "shares": 0,
-      "now_views": 212,
+      "now_views": 213,
       "v48bad": false,
-      "score": 0.434
+      "score": 0.43
     },
     {
       "video_id": "IJFLgKvlCp4",
@@ -485,9 +645,9 @@
       "likes": 1,
       "comments": 1,
       "shares": 0,
-      "now_views": 312,
+      "now_views": 313,
       "v48bad": false,
-      "score": 0.51
+      "score": 0.499
     },
     {
       "video_id": "oSLvgtG1AB8",
@@ -519,8 +679,8 @@
       "views_48h": 127,
       "ret_1s": 127,
       "ret_3s": 118,
-      "ret_mid": 49,
-      "ret_end": 26,
+      "ret_mid": 50,
+      "ret_end": 27,
       "views": 127,
       "stayed": 15.3,
       "viewthrough": 0.6111111111111112,
@@ -606,10 +766,10 @@
       "mature": true,
       "age_hours": 48,
       "views_48h": 284,
-      "ret_1s": 149,
-      "ret_3s": 147,
-      "ret_mid": 91,
-      "ret_end": 54,
+      "ret_1s": 150,
+      "ret_3s": 148,
+      "ret_mid": 92,
+      "ret_end": 55,
       "views": 284,
       "stayed": 26.1,
       "viewthrough": 0.95,
@@ -621,7 +781,7 @@
       "shares": 0,
       "now_views": 287,
       "v48bad": false,
-      "score": 0.51
+      "score": 0.499
     },
     {
       "video_id": "2caXnrXoT-0",
@@ -656,10 +816,10 @@
       "mature": true,
       "age_hours": 48,
       "views_48h": 84,
-      "ret_1s": 131,
-      "ret_3s": 108,
-      "ret_mid": 62,
-      "ret_end": 39,
+      "ret_1s": 130,
+      "ret_3s": 107,
+      "ret_mid": 61,
+      "ret_end": 38,
       "views": 84,
       "stayed": 13.1,
       "viewthrough": 0.6875,
@@ -671,7 +831,7 @@
       "shares": 0,
       "now_views": 87,
       "v48bad": false,
-      "score": 0.282
+      "score": 0.284
     },
     {
       "video_id": "JkCxoiHN7YQ",
@@ -695,10 +855,10 @@
       "mature": true,
       "age_hours": 48,
       "views_48h": 567,
-      "ret_1s": 122,
+      "ret_1s": 123,
       "ret_3s": 118,
-      "ret_mid": 71,
-      "ret_end": 24,
+      "ret_mid": 72,
+      "ret_end": 25,
       "views": 567,
       "stayed": 24.8,
       "viewthrough": 0.7222222222222222,
@@ -710,7 +870,7 @@
       "shares": 0,
       "now_views": 568,
       "v48bad": false,
-      "score": 0.524
+      "score": 0.516
     },
     {
       "video_id": "5TtKwUhum5U",
@@ -734,7 +894,7 @@
       "mature": true,
       "age_hours": 48,
       "views_48h": 716,
-      "ret_1s": 160,
+      "ret_1s": 159,
       "ret_3s": 158,
       "ret_mid": 101,
       "ret_end": 8,
@@ -749,7 +909,7 @@
       "shares": 0,
       "now_views": 718,
       "v48bad": false,
-      "score": 0.59
+      "score": 0.589
     },
     {
       "video_id": "SfAIizpQ7HA",
@@ -788,7 +948,7 @@
       "shares": 0,
       "now_views": 753,
       "v48bad": false,
-      "score": 0.433
+      "score": 0.438
     },
     {
       "video_id": "W0WoCZ9ZKjI",
@@ -827,7 +987,7 @@
       "shares": 0,
       "now_views": 1222,
       "v48bad": false,
-      "score": 0.657
+      "score": 0.663
     },
     {
       "video_id": "PL-J9zNXYBE",
@@ -851,10 +1011,10 @@
       "mature": true,
       "age_hours": 48,
       "views_48h": 1213,
-      "ret_1s": 108,
+      "ret_1s": 109,
       "ret_3s": 107,
       "ret_mid": 56,
-      "ret_end": 0,
+      "ret_end": 1,
       "views": 1213,
       "stayed": 30.2,
       "viewthrough": 0.55,
@@ -866,7 +1026,7 @@
       "shares": 0,
       "now_views": 1215,
       "v48bad": false,
-      "score": 0.569
+      "score": 0.573
     },
     {
       "video_id": "eJOHKjj8b-E",
@@ -890,8 +1050,8 @@
       "mature": true,
       "age_hours": 48,
       "views_48h": 201,
-      "ret_1s": 230,
-      "ret_3s": 230,
+      "ret_1s": 232,
+      "ret_3s": 229,
       "ret_mid": 170,
       "ret_end": 132,
       "views": 201,
@@ -905,7 +1065,7 @@
       "shares": 0,
       "now_views": 201,
       "v48bad": false,
-      "score": 0.434
+      "score": 0.43
     },
     {
       "video_id": "BaPAdEgBYrc",
@@ -932,7 +1092,7 @@
       "ret_1s": 122,
       "ret_3s": 118,
       "ret_mid": 60,
-      "ret_end": 24,
+      "ret_end": 26,
       "views": 860,
       "stayed": 21.9,
       "viewthrough": 0.625,
@@ -944,7 +1104,7 @@
       "shares": 0,
       "now_views": 863,
       "v48bad": false,
-      "score": 0.57
+      "score": 0.573
     },
     {
       "video_id": "Xm0ctEtaFDo",
@@ -968,8 +1128,8 @@
       "mature": true,
       "age_hours": 48,
       "views_48h": 149,
-      "ret_1s": 162,
-      "ret_3s": 153,
+      "ret_1s": 163,
+      "ret_3s": 154,
       "ret_mid": 112,
       "ret_end": 62,
       "views": 149,
@@ -983,7 +1143,7 @@
       "shares": 0,
       "now_views": 152,
       "v48bad": false,
-      "score": 0.365
+      "score": 0.357
     },
     {
       "video_id": "Xu02L4GRE7A",
@@ -1007,10 +1167,10 @@
       "mature": true,
       "age_hours": 48,
       "views_48h": 1236,
-      "ret_1s": 112,
+      "ret_1s": 111,
       "ret_3s": 108,
-      "ret_mid": 52,
-      "ret_end": 15,
+      "ret_mid": 51,
+      "ret_end": 16,
       "views": 1236,
       "stayed": 39.9,
       "viewthrough": 0.5555555555555556,
@@ -1020,9 +1180,9 @@
       "likes": 7,
       "comments": 0,
       "shares": 0,
-      "now_views": 1270,
+      "now_views": 1272,
       "v48bad": false,
-      "score": 0.72
+      "score": 0.717
     },
     {
       "video_id": "Qh0yMfj12fU",
@@ -1048,7 +1208,7 @@
       "views_48h": 971,
       "ret_1s": 110,
       "ret_3s": 108,
-      "ret_mid": 60,
+      "ret_mid": 59,
       "ret_end": 15,
       "views": 971,
       "stayed": 32.1,
@@ -1061,7 +1221,7 @@
       "shares": 0,
       "now_views": 975,
       "v48bad": false,
-      "score": 0.64
+      "score": 0.641
     },
     {
       "video_id": "DTWfLIWCqx4",
@@ -1139,7 +1299,7 @@
       "shares": 0,
       "now_views": 1260,
       "v48bad": false,
-      "score": 0.66
+      "score": 0.657
     },
     {
       "video_id": "GS4LlPdm5S4",
@@ -1202,10 +1362,10 @@
       "mature": true,
       "age_hours": 48,
       "views_48h": 267,
-      "ret_1s": 116,
-      "ret_3s": 116,
+      "ret_1s": 117,
+      "ret_3s": 117,
       "ret_mid": 31,
-      "ret_end": 20,
+      "ret_end": 21,
       "views": 267,
       "stayed": 20.1,
       "viewthrough": 0.5,
@@ -1217,7 +1377,7 @@
       "shares": 0,
       "now_views": 270,
       "v48bad": false,
-      "score": 0.326
+      "score": 0.319
     },
     {
       "video_id": "bh69LHhNxSY",
@@ -1241,9 +1401,9 @@
       "mature": true,
       "age_hours": 48,
       "views_48h": 1296,
-      "ret_1s": 140,
-      "ret_3s": 136,
-      "ret_mid": 80,
+      "ret_1s": 139,
+      "ret_3s": 135,
+      "ret_mid": 81,
       "ret_end": 41,
       "views": 1296,
       "stayed": 36.2,
@@ -1254,55 +1414,55 @@
       "likes": 9,
       "comments": 2,
       "shares": 2,
-      "now_views": 1299,
+      "now_views": 1300,
       "v48bad": false,
-      "score": 0.864
+      "score": 0.86
     }
   ],
   "byGame": {
     "blocktown": {
       "n": 2,
-      "score": 0.687,
-      "shrunk": 0.594,
+      "score": 0.679,
+      "shrunk": 0.59,
       "views": 790,
       "stayed": 31.15,
       "viewthrough": 0.896,
       "ret_3s": 141.5,
-      "ret_mid": 85.5
+      "ret_mid": 86.5
     },
     "apex": {
-      "n": 1,
-      "score": 0.657,
-      "shrunk": 0.552,
-      "views": 1217,
-      "stayed": 46.2,
-      "viewthrough": 0.579,
-      "ret_3s": 113,
-      "ret_mid": 51
+      "n": 2,
+      "score": 0.607,
+      "shrunk": 0.553,
+      "views": 898,
+      "stayed": 45.2,
+      "viewthrough": 0.539,
+      "ret_3s": 108.5,
+      "ret_mid": 49
     },
     "debtdrifter": {
       "n": 2,
-      "score": 0.599,
-      "shrunk": 0.549,
+      "score": 0.59,
+      "shrunk": 0.545,
       "views": 435,
       "stayed": 39.4,
       "viewthrough": 0.909,
-      "ret_3s": 140.5,
-      "ret_mid": 90
+      "ret_3s": 140,
+      "ret_mid": 90.5
     },
     "hub": {
       "n": 2,
-      "score": 0.577,
-      "shrunk": 0.538,
+      "score": 0.574,
+      "shrunk": 0.537,
       "views": 724,
       "stayed": 31.6,
       "viewthrough": 0.59,
       "ret_3s": 110,
-      "ret_mid": 59.5
+      "ret_mid": 59
     },
     "wattage": {
       "n": 1,
-      "score": 0.59,
+      "score": 0.589,
       "shrunk": 0.53,
       "views": 716,
       "stayed": 28.2,
@@ -1312,8 +1472,8 @@
     },
     "popline": {
       "n": 1,
-      "score": 0.569,
-      "shrunk": 0.523,
+      "score": 0.573,
+      "shrunk": 0.524,
       "views": 1213,
       "stayed": 30.2,
       "viewthrough": 0.55,
@@ -1322,8 +1482,8 @@
     },
     "fabric": {
       "n": 1,
-      "score": 0.57,
-      "shrunk": 0.523,
+      "score": 0.573,
+      "shrunk": 0.524,
       "views": 860,
       "stayed": 21.9,
       "viewthrough": 0.625,
@@ -1332,38 +1492,38 @@
     },
     "marble-yard": {
       "n": 2,
-      "score": 0.529,
+      "score": 0.528,
       "shrunk": 0.514,
       "views": 687,
       "stayed": 23.05,
       "viewthrough": 0.649,
       "ret_3s": 116.5,
-      "ret_mid": 60.5
-    },
-    "tackt": {
-      "n": 1,
-      "score": 0.524,
-      "shrunk": 0.508,
-      "views": 567,
-      "stayed": 24.8,
-      "viewthrough": 0.722,
-      "ret_3s": 118,
-      "ret_mid": 71
+      "ret_mid": 61
     },
     "contrail": {
       "n": 2,
-      "score": 0.513,
+      "score": 0.512,
       "shrunk": 0.506,
       "views": 547,
       "stayed": 26.35,
       "viewthrough": 0.653,
       "ret_3s": 113,
-      "ret_mid": 68
+      "ret_mid": 67
+    },
+    "tackt": {
+      "n": 1,
+      "score": 0.516,
+      "shrunk": 0.505,
+      "views": 567,
+      "stayed": 24.8,
+      "viewthrough": 0.722,
+      "ret_3s": 118,
+      "ret_mid": 72
     },
     "bankroll": {
       "n": 1,
-      "score": 0.51,
-      "shrunk": 0.503,
+      "score": 0.499,
+      "shrunk": 0.5,
       "views": 307,
       "stayed": 31.3,
       "viewthrough": 0.647,
@@ -1374,30 +1534,30 @@
       "n": 2,
       "score": 0.497,
       "shrunk": 0.499,
-      "views": 382,
+      "views": 383,
       "stayed": 33.8,
       "viewthrough": 0.491,
       "ret_3s": 107,
-      "ret_mid": 43
+      "ret_mid": 42.5
     },
     "pushback": {
       "n": 1,
-      "score": 0.434,
-      "shrunk": 0.478,
+      "score": 0.43,
+      "shrunk": 0.477,
       "views": 201,
       "stayed": 16.5,
       "viewthrough": 1.5,
-      "ret_3s": 230,
+      "ret_3s": 229,
       "ret_mid": 170
     },
     "lot-47": {
       "n": 1,
-      "score": 0.365,
-      "shrunk": 0.455,
+      "score": 0.357,
+      "shrunk": 0.452,
       "views": 149,
       "stayed": 14.4,
       "viewthrough": 1.043,
-      "ret_3s": 153,
+      "ret_3s": 154,
       "ret_mid": 112
     },
     "upshot": {
@@ -1412,28 +1572,28 @@
     },
     "dos": {
       "n": 1,
-      "score": 0.326,
-      "shrunk": 0.442,
+      "score": 0.319,
+      "shrunk": 0.44,
       "views": 267,
       "stayed": 20.1,
       "viewthrough": 0.5,
-      "ret_3s": 116,
+      "ret_3s": 117,
       "ret_mid": 31
     },
     "(montage)": {
       "n": 2,
-      "score": 0.368,
-      "shrunk": 0.434,
-      "views": 401,
+      "score": 0.376,
+      "shrunk": 0.438,
+      "views": 402,
       "stayed": 21.25,
       "viewthrough": 0.601,
-      "ret_3s": 113,
-      "ret_mid": 50
+      "ret_3s": 116.5,
+      "ret_mid": 59
     },
     "overloaded": {
       "n": 1,
-      "score": 0.3,
-      "shrunk": 0.433,
+      "score": 0.301,
+      "shrunk": 0.434,
       "views": 119,
       "stayed": 15.2,
       "viewthrough": 0.625,
@@ -1442,94 +1602,94 @@
     },
     "coastr": {
       "n": 1,
-      "score": 0.282,
-      "shrunk": 0.427,
+      "score": 0.284,
+      "shrunk": 0.428,
       "views": 84,
       "stayed": 13.1,
       "viewthrough": 0.688,
-      "ret_3s": 108,
-      "ret_mid": 62
+      "ret_3s": 107,
+      "ret_mid": 61
     }
   },
   "byFormat": {
     "three-reasons": {
-      "n": 9,
+      "n": 10,
       "score": 0.527,
       "shrunk": 0.522,
-      "views": 567,
-      "stayed": 28.378,
-      "viewthrough": 0.642,
-      "ret_3s": 114.444,
-      "ret_mid": 63.333
+      "views": 569,
+      "stayed": 29.96,
+      "viewthrough": 0.628,
+      "ret_3s": 113.5,
+      "ret_mid": 61.8
     },
     "best-moments": {
       "n": 9,
-      "score": 0.5,
-      "shrunk": 0.5,
+      "score": 0.498,
+      "shrunk": 0.498,
       "views": 558,
       "stayed": 29.689,
       "viewthrough": 0.763,
-      "ret_3s": 126.778,
-      "ret_mid": 72.667
+      "ret_3s": 126.667,
+      "ret_mid": 72.444
     },
     "fast-forward": {
       "n": 4,
-      "score": 0.447,
-      "shrunk": 0.465,
+      "score": 0.446,
+      "shrunk": 0.464,
       "views": 328,
       "stayed": 18.575,
       "viewthrough": 0.856,
-      "ret_3s": 146,
+      "ret_3s": 145.75,
       "ret_mid": 88.75
     },
     "hook-voiceover": {
       "n": 1,
-      "score": 0.365,
-      "shrunk": 0.455,
+      "score": 0.357,
+      "shrunk": 0.452,
       "views": 149,
       "stayed": 14.4,
       "viewthrough": 1.043,
-      "ret_3s": 153,
+      "ret_3s": 154,
       "ret_mid": 112
     },
     "montage": {
       "n": 2,
-      "score": 0.368,
-      "shrunk": 0.434,
-      "views": 401,
+      "score": 0.376,
+      "shrunk": 0.438,
+      "views": 402,
       "stayed": 21.25,
       "viewthrough": 0.601,
-      "ret_3s": 113,
-      "ret_mid": 50
+      "ret_3s": 116.5,
+      "ret_mid": 59
     }
   },
   "bySlot": {
     "1": {
       "n": 11,
-      "score": 0.489,
-      "shrunk": 0.49,
+      "score": 0.486,
+      "shrunk": 0.488,
       "views": 508,
       "stayed": 27.809,
       "viewthrough": 0.694,
-      "ret_3s": 122.2,
-      "ret_mid": 69.3
+      "ret_3s": 122,
+      "ret_mid": 69.273
     },
     "2": {
-      "n": 10,
-      "score": 0.452,
-      "shrunk": 0.46,
-      "views": 386,
-      "stayed": 22.46,
-      "viewthrough": 0.845,
-      "ret_3s": 135.7,
-      "ret_mid": 85.6
+      "n": 11,
+      "score": 0.46,
+      "shrunk": 0.466,
+      "views": 403,
+      "stayed": 24.436,
+      "viewthrough": 0.814,
+      "ret_3s": 132.727,
+      "ret_mid": 81.909
     }
   },
   "byPublishHour": {
     "unknown": {
       "n": 15,
-      "score": 0.574,
-      "shrunk": 0.565,
+      "score": 0.573,
+      "shrunk": 0.564,
       "views": 808,
       "stayed": 29.153,
       "viewthrough": 0.724,
@@ -1538,185 +1698,185 @@
     },
     "17:00": {
       "n": 3,
-      "score": 0.449,
-      "shrunk": 0.47,
-      "views": 127,
+      "score": 0.443,
+      "shrunk": 0.466,
+      "views": 128,
       "stayed": 27.767,
       "viewthrough": 0.947,
-      "ret_3s": 160.5,
-      "ret_mid": 108
+      "ret_3s": 147,
+      "ret_mid": 95.333
     },
     "12:00": {
       "n": 3,
-      "score": 0.404,
-      "shrunk": 0.442,
+      "score": 0.4,
+      "shrunk": 0.44,
       "views": 192,
       "stayed": 27.4,
       "viewthrough": 0.599,
       "ret_3s": 112.333,
-      "ret_mid": 62.667
+      "ret_mid": 62.333
     },
     "20:00": {
-      "n": 5,
-      "score": 0.366,
-      "shrunk": 0.405,
-      "views": 121,
-      "stayed": 17.44,
-      "viewthrough": 0.732,
-      "ret_3s": 119,
-      "ret_mid": 72.4
+      "n": 6,
+      "score": 0.396,
+      "shrunk": 0.422,
+      "views": 197,
+      "stayed": 21.9,
+      "viewthrough": 0.693,
+      "ret_3s": 116.333,
+      "ret_mid": 68
     }
   },
   "byHookStyle": {
     "none": {
       "n": 1,
-      "score": 0.864,
-      "shrunk": 0.621,
+      "score": 0.86,
+      "shrunk": 0.62,
       "views": 1296,
       "stayed": 36.2,
       "viewthrough": 0.842,
-      "ret_3s": 136,
-      "ret_mid": 80
+      "ret_3s": 135,
+      "ret_mid": 81
     },
     "first-person": {
-      "n": 13,
+      "n": 14,
       "score": 0.513,
-      "shrunk": 0.511,
+      "shrunk": 0.512,
       "views": 574,
-      "stayed": 28.046,
-      "viewthrough": 0.679,
-      "ret_3s": 117.769,
-      "ret_mid": 66.846
+      "stayed": 29.2,
+      "viewthrough": 0.666,
+      "ret_3s": 116.786,
+      "ret_mid": 65.286
     },
     "question": {
       "n": 1,
-      "score": 0.434,
-      "shrunk": 0.478,
+      "score": 0.43,
+      "shrunk": 0.477,
       "views": 201,
       "stayed": 16.5,
       "viewthrough": 1.5,
-      "ret_3s": 230,
+      "ret_3s": 229,
       "ret_mid": 170
     },
     "statement": {
       "n": 11,
-      "score": 0.458,
-      "shrunk": 0.464,
+      "score": 0.457,
+      "shrunk": 0.463,
       "views": 430,
       "stayed": 24.791,
       "viewthrough": 0.727,
-      "ret_3s": 126,
-      "ret_mid": 70.2
+      "ret_3s": 125.545,
+      "ret_mid": 70.091
     }
   },
   "byLength": {
     "17-20s": {
       "n": 12,
-      "score": 0.564,
-      "shrunk": 0.555,
+      "score": 0.561,
+      "shrunk": 0.552,
       "views": 734,
       "stayed": 30.2,
       "viewthrough": 0.678,
-      "ret_3s": 120.917,
-      "ret_mid": 63.167
+      "ret_3s": 121,
+      "ret_mid": 63.417
     },
     ">20s": {
       "n": 7,
-      "score": 0.453,
-      "shrunk": 0.463,
-      "views": 291,
+      "score": 0.451,
+      "shrunk": 0.462,
+      "views": 292,
       "stayed": 26.6,
       "viewthrough": 0.798,
-      "ret_3s": 131.333,
-      "ret_mid": 81.833
+      "ret_3s": 129.714,
+      "ret_mid": 79.714
     },
     "<17s": {
-      "n": 7,
-      "score": 0.438,
-      "shrunk": 0.452,
-      "views": 406,
-      "stayed": 20.2,
-      "viewthrough": 0.777,
-      "ret_3s": 131.143,
-      "ret_mid": 81.714
+      "n": 8,
+      "score": 0.451,
+      "shrunk": 0.461,
+      "views": 428,
+      "stayed": 23.2,
+      "viewthrough": 0.742,
+      "ret_3s": 127.5,
+      "ret_mid": 77.125
     }
   },
   "byTitleQuestion": {
     "no question": {
       "n": 11,
-      "score": 0.522,
-      "shrunk": 0.518,
+      "score": 0.52,
+      "shrunk": 0.517,
       "views": 596,
       "stayed": 28.982,
       "viewthrough": 0.731,
-      "ret_3s": 126.545,
-      "ret_mid": 69.364
+      "ret_3s": 126.455,
+      "ret_mid": 69.455
     },
     "question in title": {
-      "n": 15,
-      "score": 0.484,
-      "shrunk": 0.486,
-      "views": 475,
-      "stayed": 24.747,
-      "viewthrough": 0.741,
-      "ret_3s": 126.071,
-      "ret_mid": 75.571
+      "n": 16,
+      "score": 0.486,
+      "shrunk": 0.488,
+      "views": 482,
+      "stayed": 25.962,
+      "viewthrough": 0.726,
+      "ret_3s": 124.313,
+      "ret_mid": 73.25
     }
   },
   "byTitleEmoji": {
     "emoji": {
       "n": 7,
-      "score": 0.559,
-      "shrunk": 0.546,
+      "score": 0.556,
+      "shrunk": 0.544,
       "views": 638,
       "stayed": 28.6,
       "viewthrough": 0.674,
       "ret_3s": 121.714,
-      "ret_mid": 63
+      "ret_mid": 62.857
     },
     "no emoji": {
-      "n": 19,
-      "score": 0.478,
-      "shrunk": 0.48,
-      "views": 485,
-      "stayed": 25.779,
-      "viewthrough": 0.76,
-      "ret_3s": 128.056,
-      "ret_mid": 76.667
+      "n": 20,
+      "score": 0.48,
+      "shrunk": 0.482,
+      "views": 490,
+      "stayed": 26.7,
+      "viewthrough": 0.747,
+      "ret_3s": 126.4,
+      "ret_mid": 74.8
     }
   },
   "byVoice": {
     "Charlie": {
-      "n": 25,
-      "score": 0.485,
+      "n": 26,
+      "score": 0.486,
       "shrunk": 0.487,
-      "views": 496,
-      "stayed": 26.152,
-      "viewthrough": 0.733,
-      "ret_3s": 125.875,
-      "ret_mid": 72.542
+      "views": 499,
+      "stayed": 26.846,
+      "viewthrough": 0.724,
+      "ret_3s": 124.808,
+      "ret_mid": 71.346
     }
   },
   "byWeek": {
     "2026-11-30": {
       "n": 13,
-      "score": 0.577,
+      "score": 0.576,
       "shrunk": 0.566,
       "views": 834,
       "stayed": 29.562,
       "viewthrough": 0.699,
       "ret_3s": 125.231,
-      "ret_mid": 67.923
+      "ret_mid": 67.846
     },
     "2026-12-07": {
-      "n": 13,
-      "score": 0.423,
-      "shrunk": 0.434,
-      "views": 219,
-      "stayed": 23.515,
-      "viewthrough": 0.774,
-      "ret_3s": 127.417,
-      "ret_mid": 78.167
+      "n": 14,
+      "score": 0.429,
+      "shrunk": 0.438,
+      "views": 245,
+      "stayed": 24.993,
+      "viewthrough": 0.755,
+      "ret_3s": 125.143,
+      "ret_mid": 75.286
     }
   },
   "experiments": [
@@ -1726,20 +1886,20 @@
       "status": "running",
       "started": "2026-12-09",
       "n": {
-        "A": 5,
+        "A": 6,
         "B": 5
       },
       "pending": {
-        "A": 1,
-        "B": 1
+        "A": 2,
+        "B": 2
       },
       "mean": {
-        "A": 0.385,
-        "B": 0.391
+        "A": 0.411,
+        "B": 0.389
       },
       "pBest": {
-        "A": 0.47,
-        "B": 0.53
+        "A": 0.66,
+        "B": 0.34
       },
       "retention": {
         "A": {
@@ -1747,8 +1907,8 @@
           "ret_mid": 60
         },
         "B": {
-          "ret_3s": 137,
-          "ret_mid": 90
+          "ret_3s": 134,
+          "ret_mid": 85
         }
       },
       "verdict": "collecting"
@@ -1759,20 +1919,20 @@
       "status": "running",
       "started": "2026-12-09",
       "n": {
-        "A": 4,
+        "A": 5,
         "B": 3
       },
       "pending": {
-        "A": 1,
-        "B": 1
+        "A": 0,
+        "B": 2
       },
       "mean": {
-        "A": 0.382,
-        "B": 0.422
+        "A": 0.413,
+        "B": 0.416
       },
       "pBest": {
-        "A": 0.27,
-        "B": 0.73
+        "A": 0.48,
+        "B": 0.52
       },
       "retention": {
         "A": {
@@ -1796,12 +1956,12 @@
         "B": 3
       },
       "pending": {
-        "A": 0,
-        "B": 0
+        "A": 1,
+        "B": 1
       },
       "mean": {
-        "A": 0.419,
-        "B": 0.404
+        "A": 0.415,
+        "B": 0.4
       },
       "pBest": {
         "A": 0.57,
@@ -1809,12 +1969,12 @@
       },
       "retention": {
         "A": {
-          "ret_3s": 174,
-          "ret_mid": 125
+          "ret_3s": 147,
+          "ret_mid": 97
         },
         "B": {
           "ret_3s": 112,
-          "ret_mid": 63
+          "ret_mid": 62
         }
       },
       "verdict": "collecting"
@@ -1822,45 +1982,45 @@
   ],
   "suggested": {
     "gameWeights": {
-      "blocktown": 1.54,
-      "apex": 1.27,
-      "debtdrifter": 1.25,
+      "blocktown": 1.52,
+      "apex": 1.28,
+      "debtdrifter": 1.23,
       "hub": 1.19,
       "wattage": 1.15,
-      "popline": 1.11,
-      "fabric": 1.11,
+      "popline": 1.12,
+      "fabric": 1.12,
       "marble-yard": 1.07,
-      "tackt": 1.04,
       "contrail": 1.03,
-      "bankroll": 1.01,
+      "tackt": 1.02,
+      "bankroll": 1,
       "localhost": 1,
       "pushback": 0.9,
-      "lot-47": 0.81,
+      "lot-47": 0.8,
       "upshot": 0.77,
       "dos": 0.76,
-      "overloaded": 0.73,
-      "coastr": 0.71
+      "overloaded": 0.74,
+      "coastr": 0.72
     },
     "formatWeights": {
       "three-reasons": 1.11,
-      "best-moments": 1,
+      "best-moments": 0.99,
       "fast-forward": 0.85,
-      "hook-voiceover": 0.81
+      "hook-voiceover": 0.8
     }
   },
   "budget": {
-    "creditsPerVideo": 346,
+    "creditsPerVideo": 348,
     "perMonth": {
       "1": {
-        "credits": 10726,
+        "credits": 10788,
         "ok": true
       },
       "2": {
-        "credits": 21452,
+        "credits": 21576,
         "ok": true
       },
       "3": {
-        "credits": 32178,
+        "credits": 32364,
         "ok": true
       }
     },
@@ -1926,17 +2086,14 @@
     {
       "date": "2026-12-15",
       "followers": 21
+    },
+    {
+      "date": "2026-12-16",
+      "followers": 21
     }
   ],
   "traffic": {
     "days": [
-      {
-        "date": "2026-12-02",
-        "visitors": 15,
-        "from_youtube": 0,
-        "from_x": 0,
-        "partial": false
-      },
       {
         "date": "2026-12-03",
         "visitors": 30,
@@ -2023,16 +2180,23 @@
       },
       {
         "date": "2026-12-15",
-        "visitors": 8,
+        "visitors": 22,
+        "from_youtube": 0,
+        "from_x": 0,
+        "partial": false
+      },
+      {
+        "date": "2026-12-16",
+        "visitors": 9,
         "from_youtube": 0,
         "from_x": 0,
         "partial": true
       }
     ],
-    "window": "2026-12-08 – 2026-12-14",
+    "window": "2026-12-09 – 2026-12-15",
     "youtubeVisitors7d": 4,
     "xVisitors7d": 0,
-    "youtubeVisitorsPer1000Views": 1.8
+    "youtubeVisitorsPer1000Views": 1.4
   },
   "ignored48": [],
   "unmatched": [

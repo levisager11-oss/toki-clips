@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-15",
+  "videos": [
+    {
+      "slot": 1,
+      "game": "popline",
+      "file": "2026-12-15_popline_best-moments.mp4",
+      "video_id": "90WP6UI1bvY",
+      "title": "I made a tower defense game in a notebook #Shorts",
+      "publish_at": "2026-12-15 17:30",
+      "status": "scheduled",
+      "test": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "B"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "A"
+        }
+      ],
+      "pinned_comment": "Be honest: would you make it past wave 21, or does the ink win?"
+    },
+    {
+      "slot": 2,
+      "game": "blocktown",
+      "file": "2026-12-15_blocktown_fast-forward.mp4",
+      "video_id": "XuoYi-L8pKE",
+      "title": "I made a town grow into a city 🏙️ #Shorts",
+      "publish_at": "2026-12-15 20:00",
+      "status": "scheduled",
+      "test": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        }
+      ],
+      "pinned_comment": "How big would you build yours: a cozy village or a skyline full of towers?"
+    }
+  ]
+}
