@@ -2111,6 +2111,74 @@
       "drive": "https://drive.google.com/file/d/1OkEHbhcsG9v3sUS8kXzMTX4K84RIRsRe/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-16",
+      "slot": 2,
+      "game": "thaw",
+      "games": [
+        "thaw"
+      ],
+      "title": "Thaw",
+      "link": "https://playtoki.app/game/thaw",
+      "format": "best-moments",
+      "round": null,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "thaw",
+          "scene": 0,
+          "seed": 86265,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "thaw",
+          "scene": 1,
+          "seed": 86266,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 86265,
+      "playbook_version": 9,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "THE ICE MIRRORS THE SKY",
+      "question": "What would you dig out of the ice?",
+      "pinned_comment": "Somewhere deep in the middle of the lake a ship is frozen in the ice. What would you cut out first: whatever is in the next block, or the ship?",
+      "youtube_title": "I made a skating game under the northern lights #Shorts",
+      "description": "I sweep the snow off a frozen lake in a big spiral, then skate, spin and drift over the ice under the northern lights.\n\nThaw is a game about a huge frozen lake: sweep the snow, look into the ice, cut out what is frozen in it and haul it to the buyer on your sled. Free, no download.\n▶ Play: https://playtoki.app/game/thaw\n\n#iceskating #northernlights #cozygames #browsergames #indiegame #Shorts",
+      "instagram_caption": "The ice mirrors the sky ✨\n\nI made a game where you sweep a frozen lake clear and skate under the northern lights. Deep in the ice, things are waiting to be cut out.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#iceskating #northernlights #cozygames #browsergames #indiegame",
+      "voiceover": "[excited] I made a game where you skate on a frozen lake! First you sweep the snow off the ice, round and round, in one giant spiral... [mischievously] Then night falls. You spin, you drift... [impressed] and your trail glows, all under the northern lights! [curious] What would you dig out of the ice? [excited] Thaw is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Dreamy electronic instrumental for gliding over a frozen lake at night: glassy bells, warm pads, soft plucked synth arpeggio and a steady gliding beat, 100 bpm, opening up wide and bright after three seconds, clean ending, no vocals",
+      "music": "music-29c2ddd427333b768a19.mp3",
+      "length": 20.69,
+      "cost": {
+        "credits": 409,
+        "usd": 0.0664,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/1f1PLmT-QzelaJqPtH1_kBmIN_WYHZDqw/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
@@ -2182,7 +2250,7 @@
     {
       "date": "2026-12-16",
       "game": "sketchy",
-      "why": "private repository not attached to this session (no add_repo tool)"
+      "why": "private repository could not be attached (no add_repo tool in this session)"
     }
   ]
 }
