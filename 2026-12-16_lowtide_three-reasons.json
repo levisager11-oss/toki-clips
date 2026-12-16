@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-16",
+  "slot": 1,
+  "game": "lowtide",
+  "games": [
+    "lowtide"
+  ],
+  "title": "Lowtide",
+  "link": "https://playtoki.app/game/lowtide",
+  "format": "three-reasons",
+  "round": null,
+  "scene": 0,
+  "shots": [
+    {
+      "game": "lowtide",
+      "scene": 0,
+      "seed": 85076,
+      "primary": true,
+      "timescale": 1
+    },
+    {
+      "game": "lowtide",
+      "scene": 1,
+      "seed": 85077,
+      "primary": false,
+      "timescale": 1
+    },
+    {
+      "game": "lowtide",
+      "scene": 2,
+      "seed": 85078,
+      "primary": false,
+      "timescale": 1
+    }
+  ],
+  "seed": 85076,
+  "playbook_version": 9,
+  "experiments": [
+    {
+      "id": "hook-claim-vs-result",
+      "knob": "hook",
+      "arm": "A"
+    },
+    {
+      "id": "length-short-vs-mid",
+      "knob": "length",
+      "arm": "A"
+    },
+    {
+      "id": "slot1-evening-vs-midday",
+      "knob": "publish_time",
+      "arm": "B"
+    }
+  ],
+  "publish_time": "12:30",
+  "hook": "I MADE A SANDCASTLE GAME",
+  "question": "How long would your castle last?",
+  "pinned_comment": "How many waves would your castle survive: one, three or none at all?",
+  "youtube_title": "I made a game where the sea eats your sandcastle #Shorts",
+  "description": "I build a sand castle wall by wall, light it up at night, and then the tide comes in and takes it apart.\n\nLowtide is a sandcastle game with real-feeling sand: scoop, pour, pat and press towers, dig moats, then watch the sea come in. Free, no download.\n▶ Play: https://playtoki.app/game/lowtide\n\n#sandcastle #beach #cozygames #browsergames #indiegame #Shorts",
+  "instagram_caption": "I made a game where the sea eats your sandcastle 🌊\n\nBuild it wall by wall, light it up at night, then watch the tide come in. How long would yours last?\n\n🎮 Play free on playtoki.app (link in bio)\n\n#sandcastle #beach #cozygames #browsergames #indiegame",
+  "voiceover": "[excited] I made a game where the sea eats your sandcastle! First, you build it wall by wall. At night, the lanterns light up. [whispers] Then the tide comes in. [curious] How long would your castle last? [excited] Lowtide is free on playtoki.app!",
+  "voice": "Charlie",
+  "music_prompt": "Breezy beach pop instrumental: ukulele, marimba and hand percussion, 112 bpm, light and sunny, swelling into big drums at nine seconds when the waves come, clean ending, no vocals",
+  "music": "music-c0b1160f401a0cfd9251.mp3",
+  "length": 15.57,
+  "cost": {
+    "credits": 304,
+    "usd": 0.0493,
+    "paid": true
+  },
+  "qa": {
+    "ok": true,
+    "failed": [],
+    "retries": 1
+  },
+  "drive": "https://drive.google.com/file/d/1OkEHbhcsG9v3sUS8kXzMTX4K84RIRsRe/view?usp=drivesdk",
+  "uploaded": "drive",
+  "problems": []
+}
