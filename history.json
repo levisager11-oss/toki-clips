@@ -2179,6 +2179,86 @@
       "drive": "https://drive.google.com/file/d/1f1PLmT-QzelaJqPtH1_kBmIN_WYHZDqw/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-17",
+      "slot": 1,
+      "game": "pushback",
+      "games": [
+        "pushback"
+      ],
+      "title": "Pushback",
+      "link": "https://playtoki.app/game/pushback",
+      "format": "three-reasons",
+      "round": null,
+      "scene": 1,
+      "shots": [
+        {
+          "game": "pushback",
+          "scene": 1,
+          "seed": 7457,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "pushback",
+          "scene": 2,
+          "seed": 7458,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "pushback",
+          "scene": 0,
+          "seed": 7459,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 7457,
+      "playbook_version": 10,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "B"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "17:30",
+      "hook": "RUSH HOUR AT THE AIRPORT",
+      "question": "Could you run rush hour?",
+      "pinned_comment": "Be honest: could you keep every gate on time at rush hour, or would planes start getting diverted? ✈️",
+      "youtube_title": "I made an airport rush hour game. Could you run it? #Shorts",
+      "description": "Planes land, get a gate, the ground crews race the clock and the tug pushes them back on time.\n\nPushback is a game about running the ground crew of a busy airport: gates, fuel, baggage, catering, cleaning and the tug. Free, no download.\n▶ Play: https://playtoki.app/game/pushback\n\n#airport #aviation #timemanagement #browsergames #indiegame #Shorts",
+      "instagram_caption": "Rush hour at the airport ✈️\n\nI made a game where every plane needs a gate, fuel, bags and catering before the clock runs out. Then the tug pushes it back.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#airport #aviation #timemanagement #browsergames #indiegame",
+      "voiceover": "[excited] I made a game where you run the ground crew of a busy airport! Every plane that lands needs a free gate, and fast. Then I send out fuel, baggage and catering before the timer under its tail runs out. [impressed] And when it's ready, the tug pushes it back, right on time! [curious] Could you run rush hour? [excited] Pushback is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Upbeat instrumental indie-electronic for a busy airport: plucked synth arpeggios, soft marimba, light percussion, bouncy bass, a ticking clock feel, 122 bpm, a lift at three seconds, clean ending, no vocals",
+      "music": "music-5f2d5014ca5b9a7bac5c.mp3",
+      "length": 21.04,
+      "cost": {
+        "credits": 422,
+        "usd": 0.0685,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/1Lv9hxoLmdQZ2dc8b2zlbEVwJmE2qTzvO/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
@@ -2249,6 +2329,11 @@
     },
     {
       "date": "2026-12-16",
+      "game": "sketchy",
+      "why": "private repository could not be attached (no add_repo tool in this session)"
+    },
+    {
+      "date": "2026-12-17",
       "game": "sketchy",
       "why": "private repository could not be attached (no add_repo tool in this session)"
     }
