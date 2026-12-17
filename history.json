@@ -2259,6 +2259,81 @@
       "drive": "https://drive.google.com/file/d/1Lv9hxoLmdQZ2dc8b2zlbEVwJmE2qTzvO/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-17",
+      "slot": 2,
+      "game": "lot-47",
+      "games": [
+        "lot-47"
+      ],
+      "title": "Lot 47",
+      "link": "https://playtoki.app/game/lot-47",
+      "format": "best-moments",
+      "round": null,
+      "scene": 2,
+      "shots": [
+        {
+          "game": "lot-47",
+          "scene": 2,
+          "seed": 72928,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "lot-47",
+          "scene": 3,
+          "seed": 72929,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "lot-47",
+          "scene": 0,
+          "seed": 72930,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 72928,
+      "playbook_version": 10,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "I MADE AN AUCTION GAME",
+      "question": "Would you pay 420 for an egg?",
+      "pinned_comment": "Dinosaur egg, once in a famous film. What's your top bid: 100, 265 or all 420?",
+      "youtube_title": "I made an auction game. Would you pay 420 for an egg? #Shorts",
+      "description": "Lot 47 goes under the hammer: a dinosaur egg, and only I know it was in a famous film. Brine jumps to 265, I go higher, and it is sold to me for 420.\n\nLot 47 is an auction game of secrets and bluffs, online with 3 to 6 friends or alone against six computer bidders. Free, no download.\n▶ Play: https://playtoki.app/game/lot-47\n\n#auction #bluffing #partygame #browsergames #indiegame #Shorts",
+      "instagram_caption": "I made an auction game 🔨\n\nOnly I know this dinosaur egg was in a famous film. Brine jumps to 265, I go higher, and it's sold to me for 420.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#auction #bluffing #partygame #browsergames #indiegame",
+      "voiceover": "[excited] I made an auction game! [whispers] Only I know this egg was in a famous film. Brine jumps to two sixty-five... [mischievously] I go higher... sold, to me! [curious] Would you pay 420 for an egg? [excited] Lot 47 is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Playful sneaky swing instrumental for a tense, funny auction: pizzicato strings, upright bass, brushed drums, muted brass, 126 bpm, an early lift at two seconds, tension rising towards a hammer hit, clean ending, no vocals",
+      "music": "music-fbb841208c5f5083d799.mp3",
+      "length": 16.61,
+      "cost": {
+        "credits": 316,
+        "usd": 0.0513,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/142T9tUKIawI2sfMEbl5ZBzoXZFnCp_xf/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
@@ -2335,7 +2410,7 @@
     {
       "date": "2026-12-17",
       "game": "sketchy",
-      "why": "private repository could not be attached (no add_repo tool in this session)"
+      "why": "private repository, add_repo not available in this session"
     }
   ]
 }
