@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-16",
+  "videos": [
+    {
+      "slot": 1,
+      "game": "lowtide",
+      "file": "2026-12-16_lowtide_three-reasons.mp4",
+      "video_id": "oVTuVkj1cKI",
+      "title": "I made a game where the sea eats your sandcastle #Shorts",
+      "publish_at": "2026-12-17 12:30",
+      "status": "scheduled",
+      "test": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "A"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "B"
+        }
+      ],
+      "pinned_comment": "How many waves would your castle survive: one, three or none at all?"
+    },
+    {
+      "slot": 2,
+      "game": "thaw",
+      "file": "2026-12-16_thaw_best-moments.mp4",
+      "video_id": "TBdoivA_pes",
+      "title": "I made a skating game under the northern lights #Shorts",
+      "publish_at": "2026-12-16 20:00",
+      "status": "scheduled",
+      "test": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "B"
+        }
+      ],
+      "pinned_comment": "Somewhere deep in the middle of the lake a ship is frozen in the ice. What would you cut out first: whatever is in the next block, or the ship?"
+    }
+  ]
+}
