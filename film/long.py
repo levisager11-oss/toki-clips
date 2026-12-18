@@ -117,7 +117,7 @@ def sound(out):
         # The music steps back while somebody speaks and comes forward in the pauses.
         hop = 480; on = np.array([np.abs(v[:, i:i + hop]).max() > .01 for i in range(0, n, hop)], np.float32); on = np.convolve(on, np.ones(35) / 35, 'same') > .02
         g = np.empty(len(on)); x = 1.
-        for i, k in enumerate(on): x += ((.27 if k else .8) - x) * (.12 if k else .03); g[i] = x
+        for i, k in enumerate(on): x += ((.2 if k else .8) - x) * (.12 if k else .03); g[i] = x
         m *= np.interp(np.arange(n), np.arange(len(g)) * hop, g); tail = int(2.2 * SR); m[:, -tail:] *= np.linspace(1, 0, tail) ** 1.5
     fx = np.zeros((2, n + 3 * SR), np.float32); SFX = os.path.join(K.HERE, '..', 'assets', 'sfx')
     for q in TL.get('fx', []):
