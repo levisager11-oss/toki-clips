@@ -151,7 +151,7 @@ function finish(p) {
     experiments,
     ...(p.idea ? { idea: p.idea } : {}),
     publish: publishTime(p.pb, p.slot, experiments),
-    games: p.games.map((g) => ({ slug: g.slug, title: g.title, url: `https://playtoki.app/game/${g.slug}`, description: g.description, mood: g.mood, music: g.music, fit: g.record?.fit, video: g.video })),
+    games: p.games.map((g) => ({ slug: g.slug, title: g.title, url: `https://playtoki.app/game/${g.slug}`, description: g.description, mood: g.mood, music: g.music, fit: g.record?.fit, video: g.video, ...(g.by ? { by: g.by } : {}) })),
     shoot: p.shoot,
   };
   return plan;

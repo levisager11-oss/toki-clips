@@ -1,7 +1,7 @@
 # toki-clips
 
-Daily promo videos for Toki games. `README.md` explains the pipeline, `DAILY.md` is the guide for
-the scheduled daily run, `RECORDING.md` is the contract a game's recording mode follows.
+Daily promo videos for Toki games and one long video a week. `README.md` explains the pipeline, `DAILY.md` is the guide for
+the scheduled daily run, `LONG.md` for the weekly one, `RECORDING.md` is the contract a game's recording mode follows.
 
 ## Rules that are not obvious from the code
 
@@ -51,4 +51,10 @@ the scheduled daily run, `RECORDING.md` is the contract a game's recording mode 
   person, question, end card and calm look (the owner's decision, 2026-12-18). He wants a different,
   newly invented film every time: never turn the format into a template, never loosen
   `originality()` in `src/ideas.mjs` to get a film through.
+- **The weekly long video** (`LONG.md`, `src/long.mjs`, `film/long.py`; the owner's wish, 2026-12-18) is landscape and is
+  the only place with links people can click: links under Shorts are dead, a Short only leads to a normal video ("Related
+  video"). Every long video therefore links each game it shows. `long.json` is its memory (written by `long.mjs finish`
+  only), the branch `longbox` holds the newest one for the upload task. The same rules on truth and on not repeating oneself.
+- X: one post a week, made with the long video and posted by the upload task (the owner's decision, 2026-12-18).
+- A game with `by` in `games.json` is not the owner's: no "I made" in its videos.
 - No model names in commits, code or pull requests.

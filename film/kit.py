@@ -19,7 +19,7 @@ import sys, os, json, math, re, subprocess
 import numpy as np, cv2, skia
 
 cv2.setNumThreads(1)
-W, H, FPS = 1080, 1920, 60
+W, H, FPS = (int(v) for v in re.split('[x@]', os.environ.get('KIT_FRAME', '1080x1920@60')))     # long.py sets 1920x1080@30
 HERE = os.path.dirname(os.path.abspath(__file__))
 RUN = os.getcwd()
 BG, YEL, WHITE, INK = (16, 19, 23), (255, 210, 63), (255, 255, 255), (16, 19, 23)
@@ -108,7 +108,7 @@ def coarse(a, cell):
     return cv2.resize(s, (w, h), interpolation=cv2.INTER_NEAREST)
 
 
-def tiles(a, b, t, org=(540, 960), cell=60, edge=YEL, order=None):
+def tiles(a, b, t, org=(W // 2, H // 2), cell=60, edge=YEL, order=None):
     """b replaces a tile by tile, outward from org (or by order(i, j) -> 0..1), with a hot edge."""
     g = a.copy(); far = max(math.hypot(x - org[0], y - org[1]) for x in (0, W) for y in (0, H))
     for j in range(H // cell):
@@ -139,7 +139,7 @@ def slide(a, b, t, cuts=(0, H), lag=.35, axis='x', direction=1):
     return g
 
 
-def zoom(a, k, centre=(540, 960), angle=0.):
+def zoom(a, k, centre=(W // 2, H // 2), angle=0.):
     """Push into (k > 1) the picture around a point that stays where it is. k >= 1 keeps the frame full."""
     m = cv2.getRotationMatrix2D(centre, angle, k); return cv2.warpAffine(a, m, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
 
@@ -211,7 +211,7 @@ def text(s, t, x, y, size=100, color=WHITE, k='b', a=1., blur=0, log=True):
     if log: note(t, x, y - size * .78, width(t, size, k), size, a)
 
 
-def say(s, t, f, at=0, until=10 ** 6, y=338, size=None, color=WHITE, k='b', x=540, hot=None, step=3, dx=14, most=920):
+def say(s, t, f, at=0, until=10 ** 6, y=338, size=None, color=WHITE, k='b', x=W // 2, hot=None, step=3, dx=14, most=920):
     """One centred line, word by word: each resolves a small shift and blur in ~9 frames on its final place.
     hot = (word index, strength 0..1) tints a word yellow. The size is chosen to fit `most` px unless given."""
     if f < at or f >= until: return 0
@@ -274,7 +274,7 @@ def wall(s, f, cam, games, born=None, size=96, skip=None, swap=0):
             if n < 12: s.box(x + g, y + g, q - 2 * g, q - 2 * g, YEL, math.exp(-n / 3))
 
 
-def address(s, y, typed=99, go=0., w=740, x=540, h=120, size=72, press=1.):
+def address(s, y, typed=99, go=0., w=740, x=W // 2, h=120, size=72, press=1.):
     """The address bar: `typed` letters of playtoki.app, go 0..1 turns it yellow (enter). Every film ends on the address."""
     u = 'playtoki.app'; s.c.save(); s.c.translate(x, y + h / 2); s.c.scale(press, press); s.c.translate(-x, -y - h / 2)
     s.box(x - w / 2, y, w, h, mix((52, 59, 68), YEL, go), 1, h / 2); x0 = x - width(u, size) / 2; t = u[:int(typed)]
@@ -283,7 +283,7 @@ def address(s, y, typed=99, go=0., w=740, x=540, h=120, size=72, press=1.):
     if t == u: note(u, x0, y, width(u, size), h)
 
 
-def wordmark(s, y, size=210, x=540, color=WHITE, letters=4):
+def wordmark(s, y, size=210, x=W // 2, color=WHITE, letters=4):
     x0 = x - width('toki', size, 'px') / 2; text(s, 'toki'[:letters], x0, y, size, color, 'px', log=letters == 4)
 
 
@@ -305,8 +305,9 @@ def main(frame, beats):
     if a[0] == 'stills':
         ims = []
         for f in [int(x) for x in a[1].split(',')]:
-            _now[0] = f; im = np.ascontiguousarray(frame(f)).copy(); im = cv2.resize(im, (300, 533), interpolation=cv2.INTER_AREA)
+            _now[0] = f; im = np.ascontiguousarray(frame(f)).copy(); im = cv2.resize(im, (300, 533) if H > W else (640, 360), interpolation=cv2.INTER_AREA)
             cv2.putText(im, f'{f}  {f / FPS:.2f}s', (6, 20), cv2.FONT_HERSHEY_SIMPLEX, .55, (255, 60, 60), 2); ims.append(im)
-        while len(ims) % 6 and len(ims) > 6: ims.append(np.zeros_like(ims[0]))
-        n = min(6, len(ims)); cv2.imwrite(a[2], cv2.cvtColor(np.vstack([np.hstack(ims[i:i + n]) for i in range(0, len(ims), n)]), cv2.COLOR_RGB2BGR)); return
+        row = 6 if H > W else 3
+        while len(ims) % row and len(ims) > row: ims.append(np.zeros_like(ims[0]))
+        n = min(row, len(ims)); cv2.imwrite(a[2], cv2.cvtColor(np.vstack([np.hstack(ims[i:i + n]) for i in range(0, len(ims), n)]), cv2.COLOR_RGB2BGR)); return
     if a[0] == 'render': _render(frame, a[1], int(a[2]) if len(a) > 2 else 0, int(a[3]) if len(a) > 3 else end)

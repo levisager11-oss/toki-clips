@@ -87,7 +87,8 @@ at 3 seconds, half-way and the end (over 100 % = rewatches). It shows where a vi
 a low `ret_3s` means the hook or the first shot, a big drop from `ret_3s` to `ret_mid` means the
 middle drags. Use it to choose the next experiment and to understand a verdict (each experiment
 lists its arms' retention), not as the score. "Traffic to playtoki.app" shows how many visitors
-YouTube and X sent each day and YouTube visitors per 1,000 views: report it every day; it is the
+YouTube and X sent each day and YouTube visitors per 1,000 views (links under Shorts are dead: the way to the site is the Short's "related video", a long video whose
+description has links, see LONG.md and `long.json`): report it every day; it is the
 number the owner cares about most once reach grows. `score`
 mixes percentile ranks, so 0.5 is average for this channel. `shrunk` pulls groups with few Shorts
 toward 0.5; trust `shrunk`, not `score`, for groups. One Short is an anecdote; 3 comparable ones

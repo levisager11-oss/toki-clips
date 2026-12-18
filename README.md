@@ -25,6 +25,16 @@ rules     build the    record the    looks at the footage,        voice, edit,  
 | qa | `src/qa.mjs` | Format, length, bitrate, black or frozen picture, loudness, voice vs music, a transcript compared with the script, safe zones, every beat placed on footage, the question on screen, the QR code scanned off the last frame, and frame sheets for a person (or Claude) to look at. |
 | finish | `src/finish.mjs`, `src/upload.mjs` | Writes `<date>_<slug>_<format>.json` (with the post texts and the comment to pin), uploads it and the video to Drive, adds the video to `history.json`. |
 
+## The weekly long video
+
+`LONG.md`, `src/long.mjs`, `film/long.py`: one landscape video a week (2-5 min) that shows how something in the games works,
+with the maker's voice and drawings made for that one episode. Its description links every game it shows, and the Shorts
+point to it as their "related video", because links under a Short cannot be clicked.
+
+`long.mjs pick` (a question from `film/episodes.json`) → `shoot` (the same recording modes at 1920x1080) → `voice` (one take
+per chapter, cut into beats) → `make` → `qa` → `finish` (`long.json`, package on the branch `longbox`: video in parts,
+thumbnail, texts, the week's one X post with its clip).
+
 ## The edit (`src/edit.mjs`, `remotion/Clip.tsx`)
 
 The videos are told by the games' maker in the first person, as one small story: the payoff

@@ -133,6 +133,8 @@ of step 6.
   has...", "you can enjoy..."). English, spoken, short sentences, the way you would show a
   friend something you built. The plan's `brief` says what the format wants and `words` gives
   the word range for all beats together.
+- **A game with `by` in `plan.json` → `games`** was made by somebody else (Wattage): never "I made" or "my game". Say
+  "there is a game on Toki where..." or "a friend of Toki built...", in the text, the title and the description too.
 - **Only true claims.** Everything said must be visible in today's footage or in the game's
   description. "I made" is true; how long it took, how hard it was, how many people play it are
   things you do not know, so never say them. No "best game ever", no features the game does not
