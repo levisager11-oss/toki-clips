@@ -2414,6 +2414,81 @@
       "drive": "https://drive.google.com/file/d/1M1sgnlRkrWnmtpdUgC3gstRXzin1sJ-m/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-18",
+      "slot": 2,
+      "game": "tackt",
+      "games": [
+        "tackt"
+      ],
+      "title": "Tackt",
+      "link": "https://playtoki.app/game/tackt",
+      "format": "best-moments",
+      "round": null,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "tackt",
+          "scene": 0,
+          "seed": 69927,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "tackt",
+          "scene": 1,
+          "seed": 69928,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "tackt",
+          "scene": 2,
+          "seed": 69929,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 69927,
+      "playbook_version": 11,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "A WHOLE COUNTRY OF TRAINS",
+      "question": "Which country would you start in?",
+      "pinned_comment": "Which country would you lay your first track in: the Netherlands, Italy or England?",
+      "youtube_title": "I made a game where you draw railways on real maps #Shorts",
+      "description": "From three stations and one line to a busy network across England: I draw the lines, the trains run them.\n\nTackt is a railway game on twelve real countries: draw lines, keep the trains moving and get travellers there on time. Free, no download.\n▶ Play: https://playtoki.app/game/tackt\n\n#trains #railway #puzzlegame #browsergames #indiegame #Shorts",
+      "instagram_caption": "A whole country of trains 🚆\n\nI made a game where you draw railway lines across real maps. It starts with three stations and grows into a busy network.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#trains #railway #puzzlegame #browsergames #indiegame",
+      "voiceover": "[excited] I made a game where you draw railways across real countries! It starts with three stations and one line. The first train leaves on time. [curious] Then a new town opens, and I connect it. [impressed] Soon the whole map is busy with trains. [curious] Which country would you start in? [excited] Tackt is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Light instrumental minimal pop for a calm railway-building game: pizzicato strings, soft marimba and a gentle piano ostinato, steady like a train rhythm, 112 bpm, a small lift after five seconds, room for a voice, clean ending, no vocals",
+      "music": "music-d65e87911d70c15f66f5.mp3",
+      "length": 19.42,
+      "cost": {
+        "credits": 390,
+        "usd": 0.0633,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1Y-zxRmMFbcVPyTjjwtXgKhfXgjIA0IdF/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
@@ -2495,7 +2570,7 @@
     {
       "date": "2026-12-18",
       "game": "sketchy",
-      "why": "private repository not attached (add_repo unavailable in this session)"
+      "why": "private repository could not be attached (no add_repo in this session)"
     }
   ]
 }
