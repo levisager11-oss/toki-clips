@@ -2334,6 +2334,86 @@
       "drive": "https://drive.google.com/file/d/142T9tUKIawI2sfMEbl5ZBzoXZFnCp_xf/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-18",
+      "slot": 1,
+      "game": "wattage",
+      "games": [
+        "wattage"
+      ],
+      "title": "Wattage",
+      "link": "https://playtoki.app/game/wattage",
+      "format": "three-reasons",
+      "round": null,
+      "scene": 4,
+      "shots": [
+        {
+          "game": "wattage",
+          "scene": 4,
+          "seed": 71742,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "wattage",
+          "scene": 1,
+          "seed": 71743,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "wattage",
+          "scene": 0,
+          "seed": 71744,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 71742,
+      "playbook_version": 11,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "A"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "12:30",
+      "hook": "MY TURBINES RIDE THE STORM",
+      "question": "Wind or solar: which first?",
+      "pinned_comment": "Wind or solar: what would you build first to beat the coal plant? 🌬️☀️",
+      "youtube_title": "I made a game where you build a power empire #Shorts",
+      "description": "Wind turbines spinning through a storm, a backyard that grows into a power company, and a walk on the Moon.\n\nWattage is a first-person power-empire sim: start with empty pockets, build wind, sun and batteries, win customers and ride out storms until the coal plant goes cold. Free, no download.\n▶ Play: https://playtoki.app/game/wattage\n\n#wattage #windpower #simulationgame #browsergames #indiegame #Shorts",
+      "instagram_caption": "My turbines ride the storm ⚡\n\nStart in a backyard, build wind and solar, ride out storms, then walk on the Moon.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#wattage #windpower #simulationgame #browsergames #indiegame",
+      "voiceover": "[excited] I made a game where you build a power empire! Start in a backyard, then up goes a turbine. [impressed] Ride out the storms. [excited] Then walk on the Moon! [curious] Wind or solar: which first? [excited] Wattage is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Upbeat electronic indie pop instrumental for a scrappy power-empire game: bright synth plucks, driving beat, warm pads, 122 bpm, hopeful build with a lift at three seconds, clean ending, no vocals",
+      "music": "music-1676484f19ab48d15b7a.mp3",
+      "length": 15.09,
+      "cost": {
+        "credits": 298,
+        "usd": 0.0484,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1M1sgnlRkrWnmtpdUgC3gstRXzin1sJ-m/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
@@ -2411,6 +2491,11 @@
       "date": "2026-12-17",
       "game": "sketchy",
       "why": "private repository, add_repo not available in this session"
+    },
+    {
+      "date": "2026-12-18",
+      "game": "sketchy",
+      "why": "private repository not attached (add_repo unavailable in this session)"
     }
   ]
 }
