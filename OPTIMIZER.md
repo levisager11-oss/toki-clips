@@ -123,6 +123,9 @@ numbers behind it.
    `newGameWeight` (leave it out of `weights`). New games in `games.json` join automatically.
 3. **Format weights** (`formats.weights`): toward the suggestion, at most 0.3 a day. A format
    goes to 0 (off) only after 5+ scored Shorts with shrunk ≤ 0.40; at least 2 stay on.
+   `showpiece` (SHOWPIECE.md) is weighted like the others (it starts at 1 and comes at most every
+   other day). Compare it as a whole. Its films differ on purpose, so never write rules that make them
+   alike; what the numbers say about openings may go into SHOWPIECE.md as a hint, with the evidence.
 4. **Videos per day** (`videosPerDay`, 1-3): change at most once in 14 days. Up to 3 only if the
    budget line in the report says it fits, at least 14 games are enabled, and the second Short of
    the day has not been clearly weaker than the first (bySlot, 6+ days). Down if Short 2 scores

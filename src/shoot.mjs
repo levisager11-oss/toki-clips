@@ -34,7 +34,7 @@ export async function shoot(runDir) {
     let info;
     try {
       if (fs.existsSync(raw) && fs.existsSync(raw.replace(/\.mp4$/, '.json'))) info = readJson(raw.replace(/\.mp4$/, '.json'));
-      else info = await record({ game: job.game, scene: job.scene, seed: job.seed, seconds: job.seconds, timescale: job.timescale ?? 1, out: runDir });
+      else info = await record({ game: job.game, scene: job.scene, seed: job.seed, seconds: job.seconds, timescale: job.timescale ?? 1, fps: job.fps, out: runDir });
     } catch (e) {
       log(`recording failed: ${job.game} scene ${job.scene}: ${e.message}`);
       clips.push({ ...job, ok: false, error: String(e.message).slice(0, 500) });

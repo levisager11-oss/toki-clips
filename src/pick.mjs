@@ -12,6 +12,8 @@
 //    games.maxGapDays days comes first, so every game keeps its turn. A new game starts with
 //    games.newGameWeight.
 //  - Never the same game + scene + format within 60 days.
+//  - A showpiece (SHOWPIECE.md) comes at most every formats.showpiece.minDays days, brings a few other
+//    games as supporting cast and a starting card that rested the longest. --no-showpiece leaves it out.
 //  - Never the same format as the video before. Formats are chosen by playbook formats.weights
 //    (0 = switched off) and how often this game already had them.
 //  - The video gets its arms of the running experiments, its publish time and the playbook's
@@ -22,6 +24,8 @@ import path from 'node:path';
 import { args, games as allGames, log, readJson, writeJson, ROOT } from './util.mjs';
 import { FORMATS } from './formats.mjs';
 import { loadPlaybook, assignArms, publishTime } from './playbook.mjs';
+import { drawCard } from './ideas.mjs';
+import { canFilm } from './showpiece.mjs';
 
 const DAY = 86400000;
 export const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' });
@@ -29,7 +33,7 @@ const hashOf = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^
 export const byOrder = (a, b) => a.date.localeCompare(b.date) || (a.slot ?? 1) - (b.slot ?? 1);
 const daysBetween = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / DAY);
 
-export function pick({ date = today(), game: forceGame, format: forceFormat, skip = [], playbook = loadPlaybook(), history = readJson(path.join(ROOT, 'history.json'), { videos: [], skipped: [] }) } = {}) {
+export function pick({ date = today(), game: forceGame, format: forceFormat, skip = [], showpiece = true, playbook = loadPlaybook(), history = readJson(path.join(ROOT, 'history.json'), { videos: [], skipped: [] }) } = {}) {
   const pb = playbook;
   // Every video up to now, today's earlier ones included, in the order they were made.
   const videos = history.videos.filter((v) => v.date <= date).sort(byOrder);
@@ -83,7 +87,8 @@ export function pick({ date = today(), game: forceGame, format: forceFormat, ski
 
   // Format: not yesterday's, not montage, the one this game had least, with a scene still free.
   const fw = (f) => pb.formats.weights[f] ?? 1;
-  const formats = Object.keys(FORMATS).filter((f) => f !== 'montage' && fw(f) > 0 && (g.formats ?? Object.keys(FORMATS)).includes(f));
+  const tooSoon = (f) => FORMATS[f].minDays && videos.some((v) => v.format === f && daysBetween(date, v.date) < FORMATS[f].minDays);
+  const formats = Object.keys(FORMATS).filter((f) => f !== 'montage' && fw(f) > 0 && (f !== 'showpiece' || showpiece) && !tooSoon(f) && (g.formats ?? Object.keys(FORMATS)).includes(f));
   const used = (f) => singles.filter((v) => v.game === g.slug && v.format === f).length;
   const last = lastScene(g);
   const options = [];
@@ -103,11 +108,24 @@ export function pick({ date = today(), game: forceGame, format: forceFormat, ski
   const rest = [...Array(sceneCount(g)).keys()].filter((s) => s !== byAge[0]).sort((a, b) => last(a).localeCompare(last(b)) || a - b);
   const sceneList = [byAge[0], ...rest].slice(0, Math.min(F.scenes, sceneCount(g)));
   const shoot = sceneList.map((s, i) => ({ game: g.slug, scene: s, seed: seed + i, seconds: F.clipSeconds, timescale: F.timescale ?? 1, primary: i === 0 }));
-  return finish({ pb, history, date, slot, format: f, seed, games: [g], shoot, round: thisRound, timescale: F.timescale, why: `${g.title} (weight ${weight(g).toFixed(2)}, shown ${lastShown(g) ? 'last on ' + lastShown(g) : 'never'}${overdue.some((x) => x.slug === g.slug) ? ', overdue' : ''}), format ${f} (weight ${fw(f)}, video before: ${yesterday?.format ?? 'none'})` });
+  const cast = [];
+  if (F.cast) {
+    // Supporting games: the ones shown longest ago, one quick scene each. The film may use them or not.
+    const seen = (x) => videos.filter((v) => (v.games ?? [v.game]).includes(x.slug)).map((v) => v.date).at(-1) ?? '0000';
+    cast.push(...enabled.filter((x) => x.slug !== g.slug).sort((a, b) => seen(a).localeCompare(seen(b)) || (hashOf(a.slug + date) - hashOf(b.slug + date))).slice(0, F.cast));
+    for (const [i, x] of cast.entries()) {
+      const all = [...Array(sceneCount(x)).keys()], quick = x.record?.montage ?? all.filter((s) => !(x.record?.fastForward ?? []).includes(s)), old = lastScene(x);
+      const s = (quick.length ? quick : all).sort((a, b) => old(a).localeCompare(old(b)) || (hashOf(date + x.slug + a) - hashOf(date + x.slug + b)))[0];
+      shoot.push({ game: x.slug, scene: s, seed: seed + 10 + i, seconds: F.clipSeconds, timescale: 1, primary: false });
+    }
+  }
+  if (F.fps) for (const s of shoot) s.fps = F.fps;
+  const idea = f === 'showpiece' ? drawCard(history, seed) : undefined;
+  return finish({ pb, history, date, slot, format: f, seed, idea, games: [g, ...cast], shoot, round: thisRound, timescale: F.timescale, why: `${g.title} (weight ${weight(g).toFixed(2)}, shown ${lastShown(g) ? 'last on ' + lastShown(g) : 'never'}${overdue.some((x) => x.slug === g.slug) ? ', overdue' : ''}), format ${f} (weight ${fw(f)}, video before: ${yesterday?.format ?? 'none'})` });
 }
 
 function finish(p) {
-  const experiments = assignArms(p.pb, { date: p.date, slot: p.slot, format: p.format, history: p.history });
+  const experiments = assignArms(p.pb, { date: p.date, slot: p.slot, format: p.format, history: p.history }).filter((e) => !FORMATS[p.format].knobs || FORMATS[p.format].knobs.includes(e.knob));
   const lengthArm = experiments.find((e) => e.params?.seconds);
   const plan = {
     date: p.date, slot: p.slot, format: p.format, seed: p.seed, round: p.round, timescale: p.timescale, why: p.why,
@@ -120,6 +138,7 @@ function finish(p) {
       music: p.pb.music.rules,
     },
     experiments,
+    ...(p.idea ? { idea: p.idea } : {}),
     publish: publishTime(p.pb, p.slot, experiments),
     games: p.games.map((g) => ({ slug: g.slug, title: g.title, url: `https://playtoki.app/game/${g.slug}`, description: g.description, mood: g.mood, music: g.music, fit: g.record?.fit, video: g.video })),
     shoot: p.shoot,
@@ -134,7 +153,7 @@ if (process.argv[1] && path.basename(process.argv[1]) === 'pick.mjs') {
   const perDay = loadPlaybook().videosPerDay ?? readJson(path.join(ROOT, 'config.json')).videosPerDay ?? 1;
   const done = readJson(path.join(ROOT, 'history.json'), { videos: [] }).videos.filter((v) => v.date === date && /^drive/.test(v.uploaded ?? ''));
   if (done.length >= perDay && !a.again) { log(`today's ${perDay} video(s) are already done (${done.map((v) => `${v.title}, ${v.format}`).join('; ')}): nothing to do`); process.exit(3); }
-  const plan = pick({ date, game: a.game, format: a.format, skip: a.skip ? String(a.skip).split(',') : [] });
+  const plan = pick({ date, game: a.game, format: a.format, skip: a.skip ? String(a.skip).split(',') : [], showpiece: !a['no-showpiece'] && canFilm() });
   const dir = path.join(ROOT, 'runs', plan.slot > 1 ? `${plan.date}-${plan.slot}` : plan.date);
   fs.mkdirSync(dir, { recursive: true });
   writeJson(path.join(dir, 'plan.json'), plan);

@@ -46,4 +46,8 @@ the scheduled daily run, `RECORDING.md` is the contract a game's recording mode 
   makes the footage smooth.
 - Game repositories: never push to their `main`. Recording modes go in through pull requests;
   `games.json` → `ref` names the branch to build until they are merged.
+- **Showpieces** (`SHOWPIECE.md`, format `showpiece`) are the exception to the rules about voice, first
+  person, question, end card and calm look (the owner's decision, 2026-12-18). He wants a different,
+  newly invented film every time: never turn the format into a template, never loosen
+  `originality()` in `src/ideas.mjs` to get a film through.
 - No model names in commits, code or pull requests.

@@ -58,6 +58,10 @@ it (recording to H.264, loudness, checks).
 
 ## Formats
 
+`showpiece` is different: a fast, drawn ad, newly invented every time (at most every other day). The daily run gets a
+starting card and writes the film itself with the kit in `film/`; `src/ideas.mjs` refuses anything too close to an earlier
+one. See `SHOWPIECE.md`.
+
 `src/formats.mjs`: `best-moments` (one run, one payoff, little talk), `hook-voiceover` (longer
 takes, the maker talks), `fast-forward` (one run recorded at x4), `three-reasons` ("3 things I put
 in <game>", numbered cards), `montage` (Sundays: 4-5 games, about 4 s each, "which one would you
