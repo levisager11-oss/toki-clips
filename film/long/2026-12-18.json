@@ -1,0 +1,456 @@
+{
+ "angle": "Every one of the twenty games in two minutes, sorted by what they ask of you, so that anybody who saw one of them finds it again with its link",
+ "youtube_title": "I made 20 free browser games. Here's every one of them",
+ "description": "Twenty games I made, a few seconds each: city builders, a roller coaster park, formula racing, three games about planes, a tower defense in a notebook, a frozen lake under the northern lights. They all run in the browser, free, with no download and no account. Which one did you pick?",
+ "hashtags": [
+  "#indiegame",
+  "#browsergames",
+  "#gamedev"
+ ],
+ "tags": [
+  "browser games",
+  "free browser games",
+  "indie games",
+  "indie game dev",
+  "city builder",
+  "roller coaster game",
+  "tower defense",
+  "racing game",
+  "airport game",
+  "games to play with friends",
+  "toki",
+  "playtoki"
+ ],
+ "pinned_comment": "Which one did you pick? They're all here, free: https://playtoki.app",
+ "music_prompt": "Instrumental, no vocals, 110 BPM, warm playful indie-game groove",
+ "music_mood": "upbeat",
+ "thumbnail": {
+  "lines": [
+   "I MADE",
+   "20 GAMES"
+  ]
+ },
+ "x": {
+  "from": 0,
+  "to": 33,
+  "post": "I made twenty browser games and put them all into one two-minute video.\n\nThis is the part where I build things. Three of the others are about planes.\n\nWhich one would you open first? #ScreenshotSaturday",
+  "reply": "All twenty, free and without a download: https://playtoki.app",
+  "alt": "Gameplay from several of the twenty browser games"
+ },
+ "chapters": [
+  {
+   "name": "Twenty games",
+   "beats": [
+    {
+     "say": "[excited] I made twenty browser games.",
+     "clip": "coastr-s1",
+     "at": 1.4,
+     "draw": "opening",
+     "before": 0.25,
+     "hold": 0.35,
+     "label": false
+    },
+    {
+     "say": "No download, no account. You click one, and you're playing.",
+     "label": false,
+     "hold": 0.2,
+     "shots": [
+      {
+       "clip": "apex-s0",
+       "at": 6.6
+      },
+      {
+       "clip": "lowtide-s1",
+       "at": 3
+      },
+      {
+       "clip": "popline-s4",
+       "at": 2
+      },
+      {
+       "clip": "upshot-s0",
+       "at": 0.1
+      },
+      {
+       "clip": "thaw-s1",
+       "at": 5
+      }
+     ]
+    },
+    {
+     "say": "[mischievously] Here's all of them. Pick one before I'm done.",
+     "clip": "marble-yard-s0",
+     "at": 3.0,
+     "label": false,
+     "hold": 1.05
+    }
+   ]
+  },
+  {
+   "title": "Build something",
+   "beats": [
+    {
+     "say": "Blocktown. You draw the roads, and a whole city moves in.",
+     "draw": "name",
+     "data": {
+      "n": 1,
+      "name": "Blocktown",
+      "tile": 10
+     },
+     "clip": "blocktown-s0",
+     "at": 1,
+     "until": 13,
+     "hold": 0.35
+    },
+    {
+     "say": "Coastr. Your own theme park, with roller coasters you lay piece by piece.",
+     "draw": "name",
+     "data": {
+      "n": 2,
+      "name": "Coastr",
+      "tile": 2
+     },
+     "clip": "coastr-s1",
+     "at": 3.6,
+     "hold": 0.3
+    },
+    {
+     "say": "Marble Yard. You get two minutes to build a track... [mischievously] and then the marbles show you what you got wrong.",
+     "draw": "name",
+     "data": {
+      "n": 3,
+      "name": "Marble Yard",
+      "tile": 4.4
+     },
+     "shots": [
+      {
+       "clip": "marble-yard-s1",
+       "at": 0.6,
+       "until": 7,
+       "share": 3.2
+      },
+      {
+       "clip": "marble-yard-s1",
+       "at": 8,
+       "share": 1.2
+      },
+      {
+       "clip": "marble-yard-s0",
+       "at": 4.3,
+       "share": 1.6
+      }
+     ],
+     "hold": 0.3
+    },
+    {
+     "say": "Fabric. A factory on an asteroid. It never stops growing.",
+     "draw": "name",
+     "data": {
+      "n": 4,
+      "name": "Fabric",
+      "tile": 12
+     },
+     "clip": "fabric-s4",
+     "at": 0,
+     "until": 13.5,
+     "hold": 0.3
+    },
+    {
+     "say": "And localhost starts with a Raspberry Pi in a bedroom. [whispers] It doesn't stay there.",
+     "draw": "name",
+     "data": {
+      "n": 5,
+      "name": "localhost",
+      "tile": 5
+     },
+     "shots": [
+      {
+       "clip": "localhost-s0",
+       "at": 1,
+       "until": 9,
+       "share": 3.7
+      },
+      {
+       "clip": "localhost-s2",
+       "at": 2,
+       "share": 0.5
+      },
+      {
+       "clip": "localhost-s2",
+       "at": 6,
+       "share": 0.5
+      },
+      {
+       "clip": "localhost-s2",
+       "at": 10,
+       "share": 0.7
+      }
+     ],
+     "hold": 0.5
+    }
+   ]
+  },
+  {
+   "title": "Keep it running",
+   "beats": [
+    {
+     "say": "Hub. You build the airport.",
+     "draw": "name",
+     "data": {
+      "n": 6,
+      "name": "Hub",
+      "tile": 12
+     },
+     "clip": "hub-s1",
+     "at": 1,
+     "until": 13,
+     "hold": 0.3
+    },
+    {
+     "say": "Pushback. You run the ground crew at one.",
+     "draw": "name",
+     "data": {
+      "n": 7,
+      "name": "Pushback",
+      "tile": 5
+     },
+     "clip": "pushback-s1",
+     "at": 4,
+     "zoom": 1.5,
+     "focus": [
+      0.62,
+      0.42
+     ],
+     "hold": 0.25
+    },
+    {
+     "say": "Contrail. You own the airline. [laughs] Yes, that's three games about planes.",
+     "draw": "name",
+     "data": {
+      "n": 8,
+      "name": "Contrail",
+      "tile": 5
+     },
+     "clip": "contrail-s1",
+     "at": 3,
+     "hold": 0.35
+    },
+    {
+     "say": "Tackt. Railway lines across real countries, and everybody wants to be on time.",
+     "draw": "name",
+     "data": {
+      "n": 9,
+      "name": "Tackt",
+      "tile": 4
+     },
+     "clip": "tackt-s2",
+     "at": 2,
+     "zoom": 1.3,
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "hold": 0.35
+    }
+   ]
+  },
+  {
+   "title": "Hold on tight",
+   "beats": [
+    {
+     "say": "[excited] Apex. Formula racing, on a track that goes straight up the wall.",
+     "draw": "name",
+     "data": {
+      "n": 10,
+      "name": "Apex",
+      "tile": 7.6
+     },
+     "clip": "apex-s0",
+     "at": 3.9,
+     "hold": 0.3
+    },
+    {
+     "say": "Upshot. A home-made rocket, and a catapult.",
+     "draw": "name",
+     "data": {
+      "n": 11,
+      "name": "Upshot",
+      "tile": 3.4
+     },
+     "clip": "upshot-s0",
+     "at": 0,
+     "hold": 0.35
+    },
+    {
+     "say": "Overloaded. One bike, and way too many parcels.",
+     "draw": "name",
+     "data": {
+      "n": 12,
+      "name": "Overloaded",
+      "tile": 5
+     },
+     "clip": "overloaded-s1",
+     "at": 2.4,
+     "zoom": 1.45,
+     "focus": [
+      0.5,
+      0.66
+     ],
+     "hold": 0.3
+    },
+    {
+     "say": "Debtdrifter. A rusty tug, a pile of debt, and a swarm of drones.",
+     "draw": "name",
+     "data": {
+      "n": 13,
+      "name": "Debtdrifter",
+      "tile": 9
+     },
+     "clip": "debtdrifter-s1",
+     "at": 6.5,
+     "zoom": 1.35,
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "hold": 0.3
+    },
+    {
+     "say": "And Popline. Tower defense, drawn in a notebook.",
+     "draw": "name",
+     "data": {
+      "n": 14,
+      "name": "Popline",
+      "tile": 6
+     },
+     "clip": "popline-s4",
+     "at": 4,
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "title": "Bring your friends",
+   "beats": [
+    {
+     "say": "Dos. A card game that fights back.",
+     "draw": "name",
+     "data": {
+      "n": 15,
+      "name": "Dos",
+      "tile": 5
+     },
+     "clip": "dos-s4",
+     "at": 3,
+     "hold": 0.3
+    },
+    {
+     "say": "Bankroll. Buy the street your friend is about to land on.",
+     "draw": "name",
+     "data": {
+      "n": 16,
+      "name": "Bankroll",
+      "tile": 6
+     },
+     "clip": "bankroll-s0",
+     "at": 3,
+     "hold": 0.3
+    },
+    {
+     "say": "Lot Forty-Seven. An auction where everyone at the table knows a different secret.",
+     "draw": "name",
+     "data": {
+      "n": 17,
+      "name": "Lot 47",
+      "tile": 8
+     },
+     "clip": "lot-47-s0",
+     "at": 8.3,
+     "hold": 0.3
+    },
+    {
+     "say": "And Sketchy. One draws, the others guess. [laughs] Mostly wrong.",
+     "draw": "name",
+     "data": {
+      "n": 18,
+      "name": "Sketchy",
+      "tile": 15
+     },
+     "clip": "sketchy-s0",
+     "at": 2,
+     "until": 16,
+     "hold": 0.4
+    }
+   ]
+  },
+  {
+   "title": "Breathe out",
+   "beats": [
+    {
+     "say": "[calm] Lowtide. You build a sandcastle. The sea has other plans.",
+     "draw": "name",
+     "data": {
+      "n": 19,
+      "name": "Lowtide",
+      "tile": 4
+     },
+     "shots": [
+      {
+       "clip": "lowtide-s0",
+       "at": 2.5,
+       "until": 13.8,
+       "share": 3
+      },
+      {
+       "clip": "lowtide-s1",
+       "at": 4,
+       "share": 2.2
+      }
+     ],
+     "hold": 0.9
+    },
+    {
+     "say": "And Thaw. A frozen lake, northern lights, and something under the ice.",
+     "draw": "name",
+     "data": {
+      "n": 20,
+      "name": "Thaw",
+      "tile": 5
+     },
+     "shots": [
+      {
+       "clip": "thaw-s1",
+       "at": 2,
+       "share": 3.6
+      },
+      {
+       "clip": "thaw-s4",
+       "at": 4,
+       "share": 2.4
+      }
+     ],
+     "hold": 0.7
+    }
+   ]
+  },
+  {
+   "name": "All twenty",
+   "beats": [
+    {
+     "say": "[excited] That's twenty. They're all free, and they all run right in your browser, on playtoki dot app.",
+     "draw": "all",
+     "label": false,
+     "speed": 0.15,
+     "hold": 0.5
+    },
+    {
+     "say": "The links are right below this video. [curious] So... which one did you pick?",
+     "draw": "all",
+     "label": false,
+     "speed": 0.05,
+     "hold": 3.2
+    }
+   ]
+  }
+ ]
+}

@@ -69,7 +69,7 @@ export function timeline(script, spoken, { titles = {} } = {}) {
         last = { clip, end: from + secs * speed, speed };
         return { clip, f0: sf0, at: +from.toFixed(3), speed: +speed.toFixed(4), end: +(from + secs * speed).toFixed(3), ...(x.zoom ?? b.zoom ? { zoom: x.zoom ?? b.zoom } : {}), ...(x.focus ?? b.focus ? { focus: x.focus ?? b.focus } : {}), ...(x.push ? { push: x.push } : {}) };
       });
-      const game = b.game ?? shots[0]?.clip?.replace(/-s\d+$/, ''), show = b.label ?? (game && !named.has(game) && b.label !== false && !b.shots ? titles[game] : null);
+      const game = b.game ?? shots[0]?.clip?.replace(/-s\d+$/, ''), one = new Set(shots.map((x) => x.clip?.replace(/-s\d+$/, ''))).size === 1, show = b.label ?? (game && !named.has(game) && b.label !== false && one ? titles[game] : null);
       if (show) named.add(game);
       for (const q of b.fx ?? []) fx.push({ t: start + (q.at ?? 0), s: q.s, g: q.g ?? .5 });
       beats.push({ i: beats.length, chapter: ci, t0: start, t1: f1 / FPS, f0, f1, say: b.say ?? null, game, label: show || null, label_f0: f0 + (bi === 0 && c.title ? Math.round(CARD * FPS) : 0), draw: b.draw ? [b.draw].flat() : [], data: b.data ?? null,
@@ -162,7 +162,7 @@ async function make(run) {
   fs.writeFileSync(path.join(run, 'parts.txt'), parts.map((p) => `file ${p}`).join('\n'));
   const pre = normalise(path.join(run, 'mix.wav'), null, CONFIG.video.lufs), final = path.join(run, 'final.mp4');
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', path.join(run, 'parts.txt'), '-i', path.join(run, 'mix.wav'), '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-    '-af', `loudnorm=I=${CONFIG.video.lufs}:TP=-1.5:LRA=11:measured_I=${pre.input_i}:measured_TP=${pre.input_tp}:measured_LRA=${pre.input_lra}:measured_thresh=${pre.input_thresh}:offset=${pre.target_offset}:linear=true`,
+    '-af', `loudnorm=I=${CONFIG.video.lufs}:TP=-2:LRA=11:measured_I=${pre.input_i}:measured_TP=${pre.input_tp}:measured_LRA=${pre.input_lra}:measured_thresh=${pre.input_thresh}:offset=${pre.target_offset}:linear=true`,
     '-ar', '48000', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', final]);
   log(`rendered ${clock(tl.seconds)} in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   // The week's one post on X: a piece of this video, small enough to hand to the browser in one go (3.8 MB).
@@ -173,7 +173,9 @@ async function make(run) {
   log(`done: ${path.relative(ROOT, final)}, ${(fs.statSync(final).size / 1e6).toFixed(0)} MB`);
 }
 
-const gamesIn = (tl) => { const all = allGames(); return [...new Set(tl.beats.flatMap((b) => [b.game, ...b.shots.map((s) => s.clip.replace(/-s\d+$/, ''))]))].map((s) => all.find((g) => g.slug === s)).filter(Boolean); };
+// The games in the order they are introduced (a quick preview at the start does not count), then any other one that is seen.
+export const order = (tl) => [...new Set([...tl.beats.filter((b) => b.label).map((b) => b.game), ...tl.beats.flatMap((b) => [b.game, ...b.shots.map((s) => s.clip.replace(/-s\d+$/, ''))])])];
+const gamesIn = (tl) => { const all = allGames(); return order(tl).map((s) => all.find((g) => g.slug === s)).filter(Boolean); };
 
 async function qa(run) {
   const script = readJson(path.join(run, 'script.json')), tl = readJson(path.join(run, 'timeline.json')), final = path.join(run, 'final.mp4'), checks = [];
@@ -186,6 +188,9 @@ async function qa(run) {
   const black = [...err.matchAll(/black_start:([\d.]+).*?black_duration:([\d.]+)/g)], frozen = [...err.matchAll(/freeze_start: ([\d.]+)/g)], lufs = +[...err.matchAll(/I:\s+(-?[\d.]+) LUFS/g)].at(-1)[1], peak = +[...err.matchAll(/Peak:\s+(-?[\d.]+) dBFS/g)].at(-1)[1];
   add('no black picture', !black.length, black.map((b) => `${b[1]} s`).join(', ') || 'none'); add('no frozen picture', !frozen.length, frozen.map((b) => `${b[1]} s`).join(', ') || 'none');
   add('loudness', Math.abs(lufs + 14) <= 1 && peak <= -1, `${lufs} LUFS, peak ${peak} dBFS`);
+  // Speech must stand clear of the music (both measured only where somebody speaks).
+  const level = (f) => { const on = tl.beats.filter((b) => b.words.length).map((b) => `between(t,${b.words[0][1].toFixed(2)},${b.words.at(-1)[2].toFixed(2)})`).join('+'); return +[...spawnSync('ffmpeg', ['-hide_banner', '-nostats', '-i', path.join(run, f), '-af', `aselect='${on}',asetpts=N/SR/TB,ebur128`, '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 64 << 20 }).stderr.matchAll(/I:\s+(-?[\d.]+) LUFS/g)].at(-1)[1]; };
+  const v1 = level('voice.wav'), m1 = level('under.wav'); add('voice above the music', v1 - m1 >= 10, `${(v1 - m1).toFixed(1)} dB`);
   const fl = flashes(final); add('no strobing', fl.worst <= 3, `worst second ${fl.worst}`);
   const texts = {}; for (const f of fs.readdirSync(run).filter((x) => x.endsWith('.texts.json'))) for (const [t, p] of Object.entries(readJson(path.join(run, f)))) (texts[t] ??= []).push(...p);
   const out = Object.entries(texts).filter(([, p]) => p.some(([, x, y, w, h]) => x < 60 || x + w > 1860 || y < 40 || y + h > 1030)); add('text inside the frame', !out.length, out.map(([t]) => `"${t}"`).join(', ') || `${Object.keys(texts).length} lines`);

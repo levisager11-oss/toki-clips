@@ -1,7 +1,7 @@
 // The weekly long video: times, chapters, links, and never the same one twice (src/long.mjs).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { drawCard, fresh, timeline, description, FPS } from '../src/long.mjs';
+import { drawCard, fresh, timeline, description, order, FPS } from '../src/long.mjs';
 
 const script = {
   youtube_title: 'Who decides where they go?', description: 'About people in an airport.', angle: 'How passengers in an airport pick a queue on their own',
@@ -38,6 +38,10 @@ test('the description links every game and has chapters only where YouTube takes
   const gs = [{ slug: 'hub', title: 'Hub' }, { slug: 'apex', title: 'Apex' }], long = { ...tl, seconds: 60, chapters: tl.chapters.map((c, i) => ({ ...c, t0: i * 20 })) };
   assert.match(description(script, long, gs), /https:\/\/playtoki\.app\/game\/hub[\s\S]*https:\/\/playtoki\.app\/game\/apex[\s\S]*0:00 The question\n0:20 The rule\n0:40 The end/);
   assert.doesNotMatch(description(script, tl, gs), /0:00/);
+});
+
+test('games are listed in the order they are introduced', () => {
+  assert.deepEqual(order({ beats: [{ game: 'a', label: null, shots: [{ clip: 'c-s1' }] }, { game: 'b', label: 'B', shots: [{ clip: 'b-s0' }] }, { game: 'a', label: 'A', shots: [{ clip: 'a-s0' }] }] }), ['b', 'a', 'c']);
 });
 
 test('a card comes back only after all others, and the same angle is refused', () => {
