@@ -7,6 +7,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { args, log, readJson, writeJson } from './util.mjs';
 import { transcribe } from './eleven.mjs';
+import { before, textChecks, flashes } from './showpiece.mjs';
 
 const ff = (argv) => spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...argv], { encoding: 'utf8', maxBuffer: 64 << 20 }).stderr ?? '';
 const probe = (file) => JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', file]).toString());
@@ -59,7 +60,36 @@ export const UNSAFE = [
 ];
 const SAFE_OVERLAY = UNSAFE.map((z) => `drawbox=x=${z.x}:y=${z.y}:w=${z.w}:h=${z.h}:color=red@0.28:t=fill`).join(',');
 
+/** Showpieces (SHOWPIECE.md) are drawn freely: they are checked for what a viewer must be able to see. */
+async function qaShowpiece(runDir) {
+  const file = path.join(runDir, 'final.mp4'), script = readJson(path.join(runDir, 'script.json'), {}), checks = [];
+  const check = (name, ok, detail) => { checks.push({ name, ok: !!ok, detail }); };
+  const p = probe(file), v = p.streams.find((s) => s.codec_type === 'video'), a = p.streams.find((s) => s.codec_type === 'audio'), dur = +p.format.duration;
+  check('format 1080x1920 H.264, 60 fps, AAC', v?.width === 1080 && v.height === 1920 && v.codec_name === 'h264' && v.r_frame_rate === '60/1' && a?.codec_name === 'aac', `${v?.width}x${v?.height} ${v?.codec_name} ${v?.r_frame_rate}`);
+  check('length 15-25 s', dur >= 14.9 && dur <= 25.2, `${dur.toFixed(2)} s`);
+  const bad = before(runDir);
+  check('a new idea, all texts written', !bad.length, bad.join('; ') || `"${script.idea.name}"`);
+  for (const [n, ok, d] of textChecks(readJson(path.join(runDir, 'texts.json'), {}), script.lines, dur)) check(n, ok, d);
+  const fl = flashes(file);
+  check('no strobing (3 flashes a second at most)', fl.worst <= 3, `${fl.reversals} strong changes of brightness, at most ${fl.worst} flashes in a second`);
+  const blacks = [...ff(['-i', file, '-vf', 'blackdetect=d=0.3:pix_th=0.06', '-an', '-f', 'null', '-']).matchAll(/black_start:([\d.]+)/g)].map((m) => +m[1]);
+  check('no black stretches', !blacks.length, blacks.join(', ') || 'none');
+  const frozen = [...ff(['-i', file, '-vf', 'freezedetect=n=0.0005:d=1.0', '-an', '-f', 'null', '-']).matchAll(/freeze_start: ([\d.]+)/g)].map((m) => +m[1]).filter((t) => t < dur - 2.6);
+  check('something always moves (the last 2.6 s may rest)', !frozen.length, frozen.length ? `still from ${frozen.join(', ')} s` : 'yes');
+  const L = loudness(file);
+  check('loudness about -14 LUFS, no clipping', L.lufs != null && Math.abs(L.lufs + 14) <= 1.5 && L.truePeak <= -0.5, `${L.lufs} LUFS, true peak ${L.truePeak} dBFS`);
+  fs.mkdirSync(path.join(runDir, 'qa'), { recursive: true });
+  const times = Array.from({ length: 24 }, (_, i) => (i * (dur - 0.1)) / 23);
+  const sheets = [sheet(file, times, path.join(runDir, 'qa', 'frames.jpg')), sheet(file, times.filter((_, i) => i % 4 === 3), path.join(runDir, 'qa', 'safe-zones.jpg'), SAFE_OVERLAY)];
+  const ok = checks.every((c) => c.ok);
+  writeJson(path.join(runDir, 'qa.json'), { ok, checks, heard: null, sheets: sheets.map((s) => path.relative(runDir, s)) });
+  for (const c of checks) log(`${c.ok ? 'ok  ' : 'FAIL'} ${c.name}: ${c.detail ?? ''}`);
+  log(ok ? 'all checks passed' : `${checks.filter((c) => !c.ok).length} checks failed`);
+  return { ok, checks };
+}
+
 export async function qa(runDir, { stt = true } = {}) {
+  if (readJson(path.join(runDir, 'plan.json'), {}).format === 'showpiece') return qaShowpiece(runDir);
   const file = path.join(runDir, 'final.mp4');
   const props = readJson(path.join(runDir, 'props.json'));
   const produced = readJson(path.join(runDir, 'produce.json'), {});

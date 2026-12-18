@@ -1,0 +1,53 @@
+{
+  "note": "cards: starting points for showpieces, drawn by src/pick.mjs (one per film, not again until most others had their turn). A card is a constraint, not a design. past: films made outside the pipeline; the others are in history.json -> idea.",
+  "cards": [
+    { "id": "one-take", "card": "One unbroken camera move from the first frame to the address. No cuts: every next thing is already somewhere inside the picture." },
+    { "id": "inside-letters", "card": "The games only ever play inside the letters. The words are the screen." },
+    { "id": "one-word", "card": "One single word on screen for the whole film. Its meaning changes because the picture under it changes." },
+    { "id": "backwards", "card": "Start at the biggest moment and tell it backwards, until the one press that caused it." },
+    { "id": "domino", "card": "A chain reaction: whatever moves in one game pushes, drops or lights something in the next." },
+    { "id": "score", "card": "A number is the main character. It counts something real on the screen and everything obeys it." },
+    { "id": "the-same-shape", "card": "Find one shape that exists in every game (a circle, a road, a curve, a tower) and never leave it: each cut keeps it exactly in place." },
+    { "id": "opposites", "card": "Two halves that disagree (fast / slow, day / night, tiny / huge, build / crash) and fight for the frame until they agree on one thing." },
+    { "id": "paper", "card": "Everything is flat cut-outs: pieces of gameplay torn, folded, stacked and slid over each other. No glow, hard edges." },
+    { "id": "the-boring-thing", "card": "Begin with the most boring everyday thing of the viewer's day, drawn plainly. A game breaks out of it." },
+    { "id": "rhythm-game", "card": "The film itself is played like a rhythm game: things arrive on the beat and every hit changes the picture." },
+    { "id": "too-many", "card": "One, two, four, eight: it doubles on the beat until it is absurd, then one is left." },
+    { "id": "tiny-hero", "card": "Follow one tiny thing from a game (a car, a marble, a train, a plane) as it leaves its game and travels through the others." },
+    { "id": "argument", "card": "The text argues with the picture: it claims something, the game proves it wrong, it has to correct itself." },
+    { "id": "weather", "card": "One force (gravity, wind, water, a magnet) acts on everything on screen: pictures, words and the logo." },
+    { "id": "map", "card": "All games are places on one map. The film is the trip." },
+    { "id": "slot-machine", "card": "Chance decides: reels, dice, shuffles. The combination that lands is the story." },
+    { "id": "five-seconds", "card": "A countdown the viewer can feel. What happens at zero is not what they expect." },
+    { "id": "two-colours", "card": "Two colours only (ink and yellow) until full colour is earned." },
+    { "id": "instructions", "card": "A manual with numbered steps that gets out of hand." },
+    { "id": "silence", "card": "Most of the film holds back: big empty space, one small playing thing, almost no sound. Then one second of everything." },
+    { "id": "split-time", "card": "The same scene in many strips, each at another moment in time." },
+    { "id": "keyhole", "card": "You never see the whole game, only through openings that move, grow and hide the best part until the end." },
+    { "id": "typewriter", "card": "Somebody types, and the games do what is typed." }
+  ],
+  "past": [
+    {
+      "date": "2026-12-18",
+      "card": null,
+      "name": "This is a browser tab",
+      "world": "a browser window whose tab strip fills up",
+      "opening": "a race start, the browser drops in around it",
+      "move": "every new tab replaces the game: pixels, tiles, strips",
+      "type": "one line above the window, the last word swaps: this / so is this / and this",
+      "ending": "a wall of hundreds of playing pixels collapses into the yellow gamepad, the address types itself",
+      "lines": ["This is a browser tab.", "So is this.", "And this.", "No download.", "No account.", "Just play."]
+    },
+    {
+      "date": "2026-12-18",
+      "card": "two-colours",
+      "name": "The runaway full stop",
+      "world": "a two-colour printed poster made of ink and yellow halftone dots",
+      "opening": "a dull sentence over a dotted print, its full stop wobbles loose and drops",
+      "move": "wherever the falling ball lands, printed dots swell and melt into full colour: a burst, a tide, a nightfall",
+      "type": "a headline loses its punctuation; every line finishes the thought the ball started",
+      "ending": "the ball hops across the letters of the address and becomes the dot before app",
+      "lines": ["Lunch break is boring.", "Add a marble.", "Or a tide.", "Or a frozen lake.", "Nothing to install.", "It's all free."]
+    }
+  ]
+}

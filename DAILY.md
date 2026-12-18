@@ -70,6 +70,9 @@ striking moment (the payoff), what leads up to it, anything ugly (empty frames, 
 avoid. `plan.json` → `clips[].moments` lists the big moments the game reported, with their
 second. Read the game's `description` in `plan.json` and each clip's `about`.
 
+**If `plan.json` -> `format` is `showpiece`:** go on in SHOWPIECE.md instead of steps 4 to 6 and come
+back for step 7.
+
 ## 4. Write the script
 
 A viewer in the feed owes the video nothing. It has to earn the first second, then the next
@@ -251,10 +254,10 @@ try the Google Drive connector: it cannot carry a video.
 ## 8. Commit
 
 ```bash
-git add history.json && git commit -m "Video for <date>: <game>, <format>" && git push origin HEAD:auto
+git add history.json film/made && git commit -m "Video for <date>: <game>, <format>" && git push origin HEAD:auto
 ```
 
-Only `history.json` (and code you fixed) goes into git; `runs/` is ignored. If the push is
+Only `history.json`, `film/made` (and code you fixed) goes into git; `runs/` is ignored. If the push is
 rejected because `auto` moved on, `git pull --rebase origin auto` and push again. If pushing to
 `auto` is not allowed at all, push the commit to this session's own branch instead
 (`git push origin HEAD`): the next run's `sync-history` reads it from there. Say in the report
