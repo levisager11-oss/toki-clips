@@ -60,7 +60,7 @@ export function timeline(script, spoken, { titles = {} } = {}) {
       const before = b.before ?? (bi === 0 && c.title ? CARD * .8 : 0.06), dur = Math.max(before + said + (b.hold ?? 0.28), b.seconds ?? 0);
       const f0 = Math.round(t * FPS), f1 = Math.round((t + dur) * FPS), start = f0 / FPS, len = (f1 - f0) / FPS;
       // Footage: one take for the beat, or several "shots" that share it; without any it goes on where the last one stopped.
-      const want = b.shots ?? [{ clip: b.clip, at: b.at, until: b.until, zoom: b.zoom, focus: b.focus, push: b.push }];
+      const want = b.shots ?? [{ clip: b.clip, at: b.at, until: b.until, speed: b.speed, zoom: b.zoom, focus: b.focus, push: b.push }];
       const shares = want.map((x) => x.share ?? 1), sum = shares.reduce((a, x) => a + x, 0); let g = 0;
       const shots = want.map((x, k) => {
         const sf0 = f0 + Math.round((g / sum) * (f1 - f0)); g += shares[k]; const secs = (f0 + Math.round((g / sum) * (f1 - f0)) - sf0) / FPS;
@@ -95,7 +95,7 @@ function pick(a) {
   const card = a.card ? cards.find((c) => c.id === a.card) : drawCard(videos, cards, n), dir = path.join(ROOT, 'runs', `long-${date}`);
   const here = allGames().filter((g) => g.enabled !== false && fs.existsSync(g.path));
   fs.mkdirSync(dir, { recursive: true });
-  writeJson(path.join(dir, 'plan.json'), { date, format: 'long', card: card.id, ask: card.ask, publish: { day: 'same day', time: '18:45' }, before: videos.slice(-12).map(({ date: d, card: k, youtube_title: y, angle, games }) => ({ date: d, card: k, youtube_title: y, angle, games })),
+  writeJson(path.join(dir, 'plan.json'), { date, format: 'long', card: card.id, ask: card.ask, publish: { time: '18:45' }, before: videos.slice(-12).map(({ date: d, card: k, youtube_title: y, angle, games }) => ({ date: d, card: k, youtube_title: y, angle, games })),
     games: here.map((g) => ({ slug: g.slug, title: g.title, scenes: g.record?.scenes, about: g.description, path: g.path, ...(g.by ? { by: g.by } : {}) })) });
   log(`card "${card.id}": ${card.ask}`); log(`RUN FOLDER: ${path.relative(ROOT, dir)}`);
 }

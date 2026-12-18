@@ -27,7 +27,7 @@ rules     build the    record the    looks at the footage,        voice, edit,  
 
 ## The weekly long video
 
-`LONG.md`, `src/long.mjs`, `film/long.py`: one landscape video a week (2-5 min) that shows how something in the games works,
+`LONG.md`, `src/long.mjs`, `film/long.py`: one landscape video a week (2-5 min, made by the 14:56 run on Saturdays) that shows how something in the games works,
 with the maker's voice and drawings made for that one episode. Its description links every game it shows, and the Shorts
 point to it as their "related video", because links under a Short cannot be clicked.
 

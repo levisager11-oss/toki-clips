@@ -8,6 +8,9 @@ He asked for it on 2026-12-18. It has two jobs:
    upload task connects the Shorts to it.
 2. **A reason to subscribe.** It shows something a 20-second Short cannot: how a thing works, how it compares, how it grows.
 
+It is made by the 14:56 run on Saturdays (after that run's Short, if one is still missing; on Sundays if Saturday's failed),
+because that task has the voice and the Drive upload. The upload task plans it the next day for 18:45.
+
 Nobody is watching this session: decide sensibly, finish, report. If the video is not good, make none: a week without a
 long video is better than a weak one on the channel.
 
@@ -87,7 +90,8 @@ Look at every sheet in `look/` (Read tool).
   made by somebody else: say "a friend made" or leave it out.
 - **Three to six chapters**, each with a reason to stay for the next one. The last one: the answer, then `playtoki.app` in one
   sentence, then a question for the comments. No "like and subscribe".
-- X post and reply: English, first person, at most 2 hashtags (`#ScreenshotSaturday` fits), the link only in the reply.
+- X post and reply: English, first person, at most 2 hashtags (`#indiedev`, `#gamedev`), the link only in the reply. Look at
+  the newest `data/snapshots/*/x_posts.csv` first: what did people react to, what was said already?
 
 ## 3. Draw what footage cannot show
 

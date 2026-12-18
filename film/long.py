@@ -38,7 +38,9 @@ def beat(f):
 
 def at(word, n=0):
     """Second of the film where the n-th occurrence of a word starts."""
-    k = [w for b in BEATS for w in b['words'] if w[0].lower().strip('.,!?:;\'"') == word.lower()]
+    bare = lambda x: x.lower().strip('.,!?:;\'"')
+    k = [w for b in BEATS for w in b['words'] if bare(w[0]) == bare(word)]
+    if len(k) <= n: sys.exit(f'"{word}" is not spoken {n + 1} time(s)')
     return k[n][1]
 
 
