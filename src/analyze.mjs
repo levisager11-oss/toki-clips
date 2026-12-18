@@ -137,9 +137,11 @@ export function analyze({ now = Date.now() } = {}) {
   if (!snaps.length) throw new Error('no snapshots in data/snapshots: the optimizer run saves one a day');
   const latest = snaps.at(-1);
 
+  // The weekly long videos (long.json) stand in the same table; they are another thing and never scored with the Shorts.
+  const longs = latest.rows.filter((r) => r.video_id && num(r.length_s) > 65).map((r) => ({ published: r.published, title: r.title, length: num(r.length_s), views: num(r.views), avg_view: num(r.avg_view_s), likes: num(r.likes), comments: num(r.comments), subs: num(r.subs_gained) }));
   // One record per Short, from the newest snapshot, matched to its history entry. Built twice when
   // the first pass finds an impossible 48-hour count: the second pass ignores that column.
-  const build = (ignore48) => latest.rows.filter((r) => r.video_id).map((r) => {
+  const build = (ignore48) => latest.rows.filter((r) => r.video_id && !(num(r.length_s) > 65)).map((r) => {
     const near = (v) => Math.abs(Date.parse(v.date) - Date.parse(r.published)) <= 86400000;
     const h = history.videos.find((v) => near(v) && (r.game ? v.game === r.game : v.format === 'montage'))
       ?? history.videos.find((v) => clean(v.youtube_title) === clean(r.title));
@@ -264,7 +266,7 @@ export function analyze({ now = Date.now() } = {}) {
     byGame, byFormat, bySlot: group('slot'), byPublishHour: group((s) => hourBucket(s.publish_time)), byHookStyle: group('hook_style'),
     byLength: group('length_bucket'), byTitleQuestion: group((s) => (s.title_question ? 'question in title' : 'no question')),
     byTitleEmoji: group((s) => (s.title_emoji ? 'emoji' : 'no emoji')), byVoice: group('voice'), byWeek,
-    experiments, suggested, budget, subscribers, traffic, ignored48: bad48,
+    experiments, suggested, budget, subscribers, traffic, longs, ignored48: bad48,
     unmatched: shorts.filter((s) => s.made_by === 'unknown').map((s) => s.title),
   };
   return report;
@@ -290,6 +292,7 @@ function markdown(r) {
     L.push(`Last 7 full days (${tr.window}): ${tr.youtubeVisitors7d ?? '?'} visitors from YouTube, ${tr.xVisitors7d ?? '?'} from X; ${tr.youtubeVisitorsPer1000Views ?? '?'} YouTube visitors per 1,000 views of the Shorts published in those days.`, '');
     L.push('| date | visitors | from YouTube | from X |', '|---|---|---|---|', ...tr.days.map((d) => `| ${d.date}${d.partial ? ' (today)' : ''} | ${d.visitors ?? ''} | ${d.from_youtube ?? ''} | ${d.from_x ?? ''} |`));
   } else L.push('No daily.csv in the newest snapshot.');
+  if (r.longs.length) L.push('', '## Long videos (the bridge from the Shorts to the site)', '', '| published | title | length | views | average view | likes | comments | subs |', '|---|---|---|---|---|---|---|---|', ...r.longs.map((l) => `| ${l.published} | ${l.title} | ${l.length} s | ${l.views ?? ''} | ${l.avg_view ?? ''} s | ${l.likes ?? ''} | ${l.comments ?? ''} | ${l.subs ?? ''} |`));
   L.push('', '## Budget', '', `~${r.budget.creditsPerVideo} credits a video; a month at 1/2/3 a day: ${[1, 2, 3].map((n) => `${r.budget.perMonth[n].credits}${r.budget.perMonth[n].ok ? '' : ' (too much)'}`).join(' / ')} of ${r.budget.planCredits}`);
   if (r.subscribers.length) L.push('', `YouTube subscribers: ${r.subscribers.slice(-8).map((s) => `${s.date} ${s.followers}`).join(', ')}`);
   if (r.unmatched.length) L.push('', `Not matched to history.json: ${r.unmatched.join('; ')}`);

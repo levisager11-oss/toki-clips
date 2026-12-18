@@ -1,0 +1,4 @@
+skia-python
+opencv-python-headless
+numpy
+scipy

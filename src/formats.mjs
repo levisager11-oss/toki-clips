@@ -1,4 +1,4 @@
-// The five video formats. `shot` is the range of shot lengths in seconds; the rest steers
+// The six video formats. `shot` is the range of shot lengths in seconds; the rest steers
 // src/edit.mjs. `brief` is what the daily run reads before writing the script.
 //
 // Every beat of the script gets one continuous take of footage (src/edit.mjs). `shot` says how
@@ -49,6 +49,18 @@ export const FORMATS = {
     punch: true,
     scenes: 3,
     clipSeconds: 24,
+  },
+  // Invented and drawn for one day, never twice the same: SHOWPIECE.md. It has its own maker
+  // (src/showpiece.mjs) and its own look, so nothing above (beats, captions, voice) applies.
+  showpiece: {
+    brief: 'A fast, fancy ad invented for this one video, drawn in code around real gameplay. No voice, few words. Follow SHOWPIECE.md instead of DAILY.md steps 4 to 6; plan.json -> idea has the starting card.',
+    words: [8, 24],
+    scenes: 3,
+    cast: 3, // other games it may use next to the lead
+    clipSeconds: 7,
+    fps: 60,
+    minDays: 2, // at most one every other day: it should stay an event (and costs the run more time)
+    knobs: ['publish_time'], // the experiments that make sense for it; the others are about the voiced script
   },
   montage: {
     brief: 'Sunday montage of 4 to 5 Toki games I made, about 4 seconds each with the game name on screen. Hook, one short first-person line per game (in the same order), the question "which one would you play first?", then "All free on playtoki.app".',

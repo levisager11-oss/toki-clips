@@ -4,7 +4,8 @@ What a scheduled session does, up to three times a day (about 12:56, 13:56 and 1
 time): each run makes the **next** of the day's videos (`playbook.json` → `videosPerDay`). Follow
 it step by step. Every command runs from the `toki-clips` folder, checked out on the branch
 `auto` (the live branch: the daily optimizer, OPTIMIZER.md, keeps `playbook.json` there).
-Times: recording ~10 min, rendering ~5 min.
+Times: recording ~10 min, rendering ~5 min; a showpiece takes about an hour and may still be running when the
+next run starts. That is fine: `pick` claims its video (step 1), so the next run makes another one.
 
 The goal: one finished vertical video (1080x1920, 60 fps, the length in `plan.json` → `playbook.seconds`) about one Toki game (the
 first video on Sundays is a montage), told by its maker in the first person so that people watch to the end, answer
@@ -22,11 +23,10 @@ bash setup.sh
 
 It installs the pipeline's packages and checks that the game repositories are next to this
 folder. If a game's repository is missing, run `node src/prepare.mjs --clone-only` (clones the
-public ones, builds nothing). For every game still listed as MISSING (private repositories), call the add_repo tool with the
-owner and name from its `repo` in `games.json` (read access is enough), clone it next to this
-folder as add_repo says, and run `bash setup.sh` again. Do this before step 1, not only when the
-game is picked: "clone failed: no access" means add_repo was not called. Only a game that add_repo
-refuses is skipped today (step 2).
+public ones, builds nothing). A game still listed as MISSING is private. Only if you have the add_repo tool:
+call it with the owner and name from its `repo` in `games.json` (read access is enough) and clone it next to
+this folder. Without that tool, or if it refuses, do nothing: `pick` leaves games that are not here out by
+itself. Do not search for another way in and do not note a skip for them.
 
 ## 1. Choose
 
@@ -40,11 +40,14 @@ could not push to `main`), so the rotation knows today's first video and does no
 again. `pick` then chooses the next video of today and writes its `plan.json` into the run
 folder it prints on the last line (`RUN FOLDER: runs/<date>` for the first video,
 `runs/<date>-2` for the second). **In every step below, `runs/<date>` means that run folder.**
-Do not override the choice unless a rule in `src/pick.mjs` is broken. The choice follows
+Do not override the choice unless a rule in `src/pick.mjs` is broken. `pick` also **claims** the
+video (a small commit on the branch `claims`, `src/claim.mjs`), so that a run that starts while this
+one is still working makes the next video and not the same one; picking again (`--skip`,
+`--no-showpiece`) replaces this run's own claim. If it says it cannot write the claim, go on. The choice follows
 `playbook.json` (game and format weights the optimizer learned), and `plan.json` also carries
 what the optimizer wants from this video: `playbook` (target length and rules for the script),
-`experiments` (the arms this video tests) and `publish` (its publish time). If it says today's videos
-are already done (exit code 3), stop here and report that.
+`experiments` (the arms this video tests) and `publish` (its publish time). If it says there is nothing to do
+(exit code 3: today's videos are done, or other runs are making them), stop here and report that.
 
 ## 2. Build and record
 
@@ -69,6 +72,9 @@ printed on it. Note what actually happens and when: what is on screen at which s
 striking moment (the payoff), what leads up to it, anything ugly (empty frames, glitches) to
 avoid. `plan.json` → `clips[].moments` lists the big moments the game reported, with their
 second. Read the game's `description` in `plan.json` and each clip's `about`.
+
+**If `plan.json` -> `format` is `showpiece`:** go on in SHOWPIECE.md instead of steps 4 to 6 and come
+back for step 7.
 
 ## 4. Write the script
 
@@ -127,6 +133,8 @@ of step 6.
   has...", "you can enjoy..."). English, spoken, short sentences, the way you would show a
   friend something you built. The plan's `brief` says what the format wants and `words` gives
   the word range for all beats together.
+- **A game with `by` in `plan.json` → `games`** was made by somebody else (Wattage): never "I made" or "my game". Say
+  "there is a game on Toki where..." or "a friend of Toki built...", in the text, the title and the description too.
 - **Only true claims.** Everything said must be visible in today's footage or in the game's
   description. "I made" is true; how long it took, how hard it was, how many people play it are
   things you do not know, so never say them. No "best game ever", no features the game does not
@@ -251,11 +259,11 @@ try the Google Drive connector: it cannot carry a video.
 ## 8. Commit
 
 ```bash
-git add history.json && git commit -m "Video for <date>: <game>, <format>" && git push origin HEAD:auto
+git add history.json film/made && git commit -m "Video for <date>: <game>, <format>" && git pull --rebase origin auto && git push origin HEAD:auto
 ```
 
-Only `history.json` (and code you fixed) goes into git; `runs/` is ignored. If the push is
-rejected because `auto` moved on, `git pull --rebase origin auto` and push again. If pushing to
+Only `history.json`, `film/made` (and code you fixed) goes into git; `runs/` is ignored. If the push is
+rejected because `auto` moved on meanwhile, `git pull --rebase origin auto` and push again (both runs' videos belong in `history.json`). If pushing to
 `auto` is not allowed at all, push the commit to this session's own branch instead
 (`git push origin HEAD`): the next run's `sync-history` reads it from there. Say in the report
 which branch it went to. Never push to `main` (the owner's baseline).

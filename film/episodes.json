@@ -1,0 +1,21 @@
+{
+  "note": "Starting points for the weekly long video (LONG.md). A card is a question to answer, not a script. long.json knows which ones were used.",
+  "cards": [
+    { "id": "trailer", "once": true, "ask": "Every game in one go, so that somebody who comes from a Short finds the one he saw and its link." },
+    { "id": "one-problem-three-games", "ask": "Two or three games that take the same subject from different sides (the airport as a builder, as a ground crew, as an airline). What is the fun in each, and what did each leave out?" },
+    { "id": "how-it-thinks", "ask": "One thing in a game that decides something on its own (cars finding a way, bidders lying, marbles choosing a side). Read the code and draw how it really decides, on top of the running game." },
+    { "id": "from-nothing", "ask": "One run from an empty field to the biggest thing the recording shows. What are the three moments where it changes character?" },
+    { "id": "what-you-never-notice", "ask": "Five small things in the games that are easy to miss (found in the code or in the footage): show each one, then show it again with the spot marked." },
+    { "id": "by-mood", "ask": "Five minutes of break, a rainy evening, four friends online: which game for which moment, and why?" },
+    { "id": "one-number", "ask": "Take one real number out of a game's code (150 cities, 144 upgrades) and make the viewer see what it means on screen." },
+    { "id": "break-it", "ask": "Push one game to where it nearly falls apart (the fullest page, the tallest tower, the busiest airport). What gives first?" },
+    { "id": "one-minute-each", "ask": "Four games, one minute each, a clock on screen. How far does each of them get in that minute?" },
+    { "id": "the-same-sky", "ask": "Light and weather across the games: dusk, snow, rain, northern lights. How does each of them make it with almost nothing?" },
+    { "id": "what-changed", "ask": "What is new in the games since the last long video (the commits of the last weeks)? Show before and after where the footage can." },
+    { "id": "rules-in-one-drawing", "ask": "Explain one game completely with a single drawing that grows while the game runs beside it." },
+    { "id": "the-opponent", "ask": "The computer players: what do they know, what do they pretend, how do you beat them? From the code, with examples from the footage." },
+    { "id": "sound-off-sound-on", "ask": "One scene three times, each time with one more thing to look for. What did the viewer miss the first time?" },
+    { "id": "map-of-toki", "ask": "Draw all games as one map by what they ask of you (fast or slow, alone or together, building or surviving) and travel across it." },
+    { "id": "one-piece", "ask": "One single building block of a game (a belt, a track piece, a gate) and everything that can be made from it." }
+  ]
+}

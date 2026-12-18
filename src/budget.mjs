@@ -1,5 +1,5 @@
 // The monthly budget. Paid APIs (ElevenLabs voice and music) are used only while
-//  - this month's videos in history.json cost less than budget.monthlyUsd together with this one,
+//  - this month's videos in history.json and long.json cost less than budget.monthlyUsd together with this one,
 //  - the ElevenLabs account has enough credits left for this video, and
 //  - the account shows no overage charges.
 // Otherwise the run uses the free fallback (no voice, music from assets/music).
@@ -11,7 +11,7 @@ export async function budgetState(estimateCredits) {
   const cfg = readJson(path.join(ROOT, 'config.json')).budget;
   const rate = cfg.planUsd / cfg.planCredits;
   const month = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' }).slice(0, 7);
-  const history = readJson(path.join(ROOT, 'history.json'), { videos: [] }).videos;
+  const history = ['history.json', 'long.json'].flatMap((f) => readJson(path.join(ROOT, f), { videos: [] }).videos);
   const spent = history.filter((v) => (v.date ?? '').startsWith(month)).reduce((s, v) => s + (v.cost?.usd ?? 0), 0);
   const est = estimateCredits * rate;
   const sub = await subscription();

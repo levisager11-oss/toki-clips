@@ -15,7 +15,10 @@ const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
-export async function record({ game, scene, seed, seconds, out, timescale = 1, fps }) {
+/** Landscape, for the long videos (LONG.md): 1920x1080 at dpr 2. */
+export const WIDE = { width: 960, height: 540 };
+
+export async function record({ game, scene, seed, seconds, out, timescale = 1, fps, viewport }) {
   const g = typeof game === 'string' ? gameById(game) : game;
   const rec = g.record;
   fps = fps ?? rec.fps ?? 60;
@@ -24,10 +27,10 @@ export async function record({ game, scene, seed, seconds, out, timescale = 1, f
   if (!fs.existsSync(dir)) throw new Error(`no build at ${dir}: run prepare first`);
   const { server, url } = await serve(dir);
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required', '--mute-audio'] });
-  const file = path.join(out, `raw-${g.slug}-s${scene}-${seed}${timescale !== 1 ? '-x' + timescale : ''}.mp4`);
+  const file = path.join(out, `raw-${g.slug}-s${scene}-${seed}${timescale !== 1 ? '-x' + timescale : ''}${viewport ? '-wide' : ''}.mp4`);
   const info = { game: g.slug, scene, seed, fps, timescale, seconds, file: path.basename(file) };
   try {
-    const page = await browser.newPage({ viewport: rec.viewport ?? { width: 540, height: 960 }, deviceScaleFactor: rec.dpr ?? 2 });
+    const page = await browser.newPage({ viewport: viewport ?? rec.viewport ?? { width: 540, height: 960 }, deviceScaleFactor: rec.dpr ?? 2 });
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e).slice(0, 300)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 300)); });
@@ -94,5 +97,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   // --entry file.json tests a games.json entry that is not in games.json yet.
   let game = a.game;
   if (a.entry) { game = readJson(path.resolve(a.entry)); game.path = path.resolve(ROOT, '..', game.dir); }
-  record({ game, scene: +(a.scene ?? 0), seed: +(a.seed ?? 1), seconds: +(a.seconds ?? 10), out: a.out ?? 'runs/test', timescale: +(a.timescale ?? 1), fps: a.fps ? +a.fps : undefined }).then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
+  record({ game, scene: +(a.scene ?? 0), seed: +(a.seed ?? 1), seconds: +(a.seconds ?? 10), out: a.out ?? 'runs/test', timescale: +(a.timescale ?? 1), fps: a.fps ? +a.fps : undefined, viewport: a.wide ? WIDE : undefined }).then(() => process.exit(0), (e) => { console.error(e); process.exit(1); });
 }

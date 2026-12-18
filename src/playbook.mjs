@@ -85,7 +85,7 @@ export function check(pb, { history = readJson(path.join(ROOT, 'history.json'), 
     if (!FORMATS[f]) bad.push(`unknown format ${f}`);
     if (!(w >= 0 && w <= 3)) bad.push(`format weight ${f} ${w} outside 0-3`);
   }
-  const live = Object.keys(FORMATS).filter((f) => f !== 'montage' && (fw[f] ?? 1) > 0);
+  const live = Object.keys(FORMATS).filter((f) => !['montage', 'showpiece'].includes(f) && (fw[f] ?? 1) > 0); // a showpiece may not come every day
   if (live.length < 2) bad.push('at least 2 single-game formats must stay switched on');
   for (const key of ['script', 'music']) {
     const r = pb[key]?.rules ?? [];

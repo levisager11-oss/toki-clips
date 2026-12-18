@@ -87,7 +87,8 @@ at 3 seconds, half-way and the end (over 100 % = rewatches). It shows where a vi
 a low `ret_3s` means the hook or the first shot, a big drop from `ret_3s` to `ret_mid` means the
 middle drags. Use it to choose the next experiment and to understand a verdict (each experiment
 lists its arms' retention), not as the score. "Traffic to playtoki.app" shows how many visitors
-YouTube and X sent each day and YouTube visitors per 1,000 views: report it every day; it is the
+YouTube and X sent each day and YouTube visitors per 1,000 views (links under Shorts are dead: the way to the site is the Short's "related video", a long video whose
+description has links, see LONG.md and `long.json`): report it every day; it is the
 number the owner cares about most once reach grows. `score`
 mixes percentile ranks, so 0.5 is average for this channel. `shrunk` pulls groups with few Shorts
 toward 0.5; trust `shrunk`, not `score`, for groups. One Short is an anecdote; 3 comparable ones
@@ -123,6 +124,9 @@ numbers behind it.
    `newGameWeight` (leave it out of `weights`). New games in `games.json` join automatically.
 3. **Format weights** (`formats.weights`): toward the suggestion, at most 0.3 a day. A format
    goes to 0 (off) only after 5+ scored Shorts with shrunk ≤ 0.40; at least 2 stay on.
+   `showpiece` (SHOWPIECE.md) is weighted like the others (it starts at 1 and comes at most every
+   other day). Compare it as a whole. Its films differ on purpose, so never write rules that make them
+   alike; what the numbers say about openings may go into SHOWPIECE.md as a hint, with the evidence.
 4. **Videos per day** (`videosPerDay`, 1-3): change at most once in 14 days. Up to 3 only if the
    budget line in the report says it fits, at least 14 games are enabled, and the second Short of
    the day has not been clearly weaker than the first (bySlot, 6+ days). Down if Short 2 scores

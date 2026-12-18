@@ -33,7 +33,7 @@ test('every beat plays the footage its script names', () => {
 });
 
 test('shots follow each other without a gap and stay inside the recording', () => {
-  for (const format of Object.keys(FORMATS)) {
+  for (const format of Object.keys(FORMATS).filter((f) => f !== 'showpiece')) {
     const s = script();
     if (format === 'montage') s.beats.forEach((b, i) => { delete b.scene; delete b.at; delete b.until; if (i < s.beats.length - 1) b.game = ['a', 'b', 'c'][i % 3]; });
     const clips = format === 'montage' ? ['a', 'b', 'c'].map((g) => clip(0, { src: `raw-${g}.mp4`, game: g, title: g.toUpperCase(), seconds: 10 })) : [clip(0), clip(1), clip(2)];
