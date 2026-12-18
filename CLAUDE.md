@@ -23,7 +23,8 @@ the scheduled daily run, `RECORDING.md` is the contract a game's recording mode 
   do not loosen them without the owner. Its goal: reach and subscribers.
 - Branches: `main` is the owner's baseline, `auto` the live branch (daily runs check it out and
   push `history.json` there; the optimizer merges `main` into it every day), `outbox` holds only
-  today's videos for the upload task.
+  today's videos for the upload task, `claims` says which video a run is making right now
+  (`src/claim.mjs`: two runs must never make the same one).
 - DeepSub is not filmed (the owner's decision, 2026-12-08).
 - Only true claims in scripts: what is visible in the footage or in the game's description.
 - The videos are told by the games' maker in the first person ("I made a game where..."), end on
