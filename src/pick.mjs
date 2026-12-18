@@ -19,6 +19,11 @@
 //  - The video gets its arms of the running experiments, its publish time and the playbook's
 //    script rules in plan.json (src/playbook.mjs).
 //  - A game whose recording mode fails is skipped for the day (--skip) and noted in history.json.
+//  - A game whose repository is not next to this folder is left out (a private one this session cannot
+//    reach), so no time is lost on it.
+//  - The video is claimed (src/claim.mjs) before the work starts: another run that starts meanwhile
+//    makes the next one, with another game and format. A showpiece only starts until SHOWPIECE_UNTIL,
+//    so that it is ready for the upload at 15:58.
 import fs from 'node:fs';
 import path from 'node:path';
 import { args, games as allGames, log, readJson, writeJson, ROOT } from './util.mjs';
@@ -26,18 +31,24 @@ import { FORMATS } from './formats.mjs';
 import { loadPlaybook, assignArms, publishTime } from './playbook.mjs';
 import { drawCard } from './ideas.mjs';
 import { canFilm } from './showpiece.mjs';
+import { active, claim, myClaim, readClaims } from './claim.mjs';
 
 const DAY = 86400000;
+export const SHOWPIECE_UNTIL = '14:20';
 export const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' });
 const hashOf = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 export const byOrder = (a, b) => a.date.localeCompare(b.date) || (a.slot ?? 1) - (b.slot ?? 1);
 const daysBetween = (a, b) => Math.round((Date.parse(a) - Date.parse(b)) / DAY);
 
-export function pick({ date = today(), game: forceGame, format: forceFormat, skip = [], showpiece = true, playbook = loadPlaybook(), history = readJson(path.join(ROOT, 'history.json'), { videos: [], skipped: [] }) } = {}) {
+export function pick({ date = today(), game: forceGame, format: forceFormat, skip = [], showpiece = true, claims = [], playbook = loadPlaybook(), history = readJson(path.join(ROOT, 'history.json'), { videos: [], skipped: [] }) } = {}) {
   const pb = playbook;
   // Every video up to now, today's earlier ones included, in the order they were made.
-  const videos = history.videos.filter((v) => v.date <= date).sort(byOrder);
-  const slot = videos.filter((v) => v.date === date).length + 1;
+  // A video another run is making right now (claims) counts like one that is finished.
+  const making = claims.map((c) => ({ date, slot: c.slot, format: c.format, game: c.format === 'montage' ? null : c.games[0], games: c.games, shots: [] }));
+  const videos = [...history.videos.filter((v) => v.date <= date), ...making].sort(byOrder);
+  // The first free number: a run that died leaves a gap, the next run fills it.
+  const taken = new Set(videos.filter((v) => v.date === date).map((v, i) => v.slot ?? i + 1));
+  let slot = 1; while (taken.has(slot)) slot++;
   const enabled = allGames().filter((g) => g.enabled !== false && !skip.includes(g.slug));
   if (!enabled.length) throw new Error('no game can be recorded today');
   const yesterday = videos.at(-1); // the video before this one (today's earlier one, if any)
@@ -140,7 +151,7 @@ function finish(p) {
     experiments,
     ...(p.idea ? { idea: p.idea } : {}),
     publish: publishTime(p.pb, p.slot, experiments),
-    games: p.games.map((g) => ({ slug: g.slug, title: g.title, url: `https://playtoki.app/game/${g.slug}`, description: g.description, mood: g.mood, music: g.music, fit: g.record?.fit, video: g.video })),
+    games: p.games.map((g) => ({ slug: g.slug, title: g.title, url: `https://playtoki.app/game/${g.slug}`, description: g.description, mood: g.mood, music: g.music, fit: g.record?.fit, video: g.video, ...(g.by ? { by: g.by } : {}) })),
     shoot: p.shoot,
   };
   return plan;
@@ -148,12 +159,27 @@ function finish(p) {
 
 if (process.argv[1] && path.basename(process.argv[1]) === 'pick.mjs') {
   const a = args();
-  // config.json -> videosPerDay a day: when today's are all done, there is nothing to do (unless --again).
+  // playbook.json -> videosPerDay a day: when today's are all done, there is nothing to do (unless --again).
   const date = a.date ?? today();
   const perDay = loadPlaybook().videosPerDay ?? readJson(path.join(ROOT, 'config.json')).videosPerDay ?? 1;
-  const done = readJson(path.join(ROOT, 'history.json'), { videos: [] }).videos.filter((v) => v.date === date && /^drive/.test(v.uploaded ?? ''));
+  const history = readJson(path.join(ROOT, 'history.json'), { videos: [] });
+  const done = history.videos.filter((v) => v.date === date && /^drive/.test(v.uploaded ?? ''));
   if (done.length >= perDay && !a.again) { log(`today's ${perDay} video(s) are already done (${done.map((v) => `${v.title}, ${v.format}`).join('; ')}): nothing to do`); process.exit(3); }
-  const plan = pick({ date, game: a.game, format: a.format, skip: a.skip ? String(a.skip).split(',') : [], showpiece: !a['no-showpiece'] && canFilm() });
+  const skip = a.skip ? String(a.skip).split(',') : [];
+  const on = allGames().filter((g) => g.enabled !== false), gone = on.filter((g) => !fs.existsSync(g.path));
+  if (gone.length && gone.length < on.length) { log(`left out, their repository is not here: ${gone.map((g) => g.slug).join(', ')}`); skip.push(...gone.map((g) => g.slug)); }
+  const clock = new Date().toLocaleTimeString('sv-SE', { timeZone: 'Europe/Zurich' }).slice(0, 5);
+  const live = date === today() && !a.again && !a['no-claim']; // only a real run claims its video
+  const late = live && clock > SHOWPIECE_UNTIL;
+  let plan;
+  for (let i = 0; i < 5; i++) {
+    const read = live ? readClaims() : { claims: [], ok: false };
+    const others = active(read.claims, { date, history, mine: myClaim() });
+    if (done.length + others.length >= perDay && !a.again) { log(`nothing to do: ${done.length} of ${perDay} done, being made by another run right now: ${others.map((c) => `video ${c.slot} (${c.games[0]}, ${c.format}, since ${c.at.slice(11, 16)} UTC)`).join('; ')}`); process.exit(3); }
+    plan = pick({ date, game: a.game, format: a.format, skip, claims: others, history, showpiece: !a['no-showpiece'] && !late && canFilm() });
+    if (!live || claim(plan, read)) break;
+    log('another run was faster: choosing again');
+  }
   const dir = path.join(ROOT, 'runs', plan.slot > 1 ? `${plan.date}-${plan.slot}` : plan.date);
   fs.mkdirSync(dir, { recursive: true });
   writeJson(path.join(dir, 'plan.json'), plan);

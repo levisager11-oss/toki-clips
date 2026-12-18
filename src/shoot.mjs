@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { record } from './record.mjs';
+import { record, WIDE } from './record.mjs';
 import { args, log, readJson, writeJson, ROOT } from './util.mjs';
 
 /** Mean picture change per 0.1 s (0 = still, ~20+ = lots of motion). */
@@ -30,11 +30,11 @@ export async function shoot(runDir) {
   fs.mkdirSync(path.join(runDir, 'look'), { recursive: true });
   const clips = [];
   for (const job of plan.shoot) {
-    const raw = path.join(runDir, `raw-${job.game}-s${job.scene}-${job.seed}${job.timescale && job.timescale !== 1 ? '-x' + job.timescale : ''}.mp4`);
+    const raw = path.join(runDir, `raw-${job.game}-s${job.scene}-${job.seed}${job.timescale && job.timescale !== 1 ? '-x' + job.timescale : ''}${job.wide ? '-wide' : ''}.mp4`);
     let info;
     try {
       if (fs.existsSync(raw) && fs.existsSync(raw.replace(/\.mp4$/, '.json'))) info = readJson(raw.replace(/\.mp4$/, '.json'));
-      else info = await record({ game: job.game, scene: job.scene, seed: job.seed, seconds: job.seconds, timescale: job.timescale ?? 1, fps: job.fps, out: runDir });
+      else info = await record({ game: job.game, scene: job.scene, seed: job.seed, seconds: job.seconds, timescale: job.timescale ?? 1, fps: job.fps, viewport: job.wide ? WIDE : undefined, out: runDir });
     } catch (e) {
       log(`recording failed: ${job.game} scene ${job.scene}: ${e.message}`);
       clips.push({ ...job, ok: false, error: String(e.message).slice(0, 500) });
