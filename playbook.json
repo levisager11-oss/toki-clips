@@ -1,6 +1,6 @@
 {
-  "version": 10,
-  "updated": "2026-12-17",
+  "version": 11,
+  "updated": "2026-12-18",
   "goal": "reach+subs",
   "score": {
     "weights": {
@@ -27,18 +27,18 @@
   },
   "games": {
     "weights": {
-      "blocktown": 1.52,
-      "hub": 1.17,
+      "blocktown": 1.49,
+      "hub": 1.15,
       "apex": 1.27,
-      "marble-yard": 1.07,
-      "debtdrifter": 1.24,
-      "contrail": 1.03,
-      "fabric": 1,
-      "popline": 1.25,
-      "localhost": 0.99,
+      "marble-yard": 1.06,
+      "debtdrifter": 1.22,
+      "contrail": 1.02,
+      "fabric": 0.99,
+      "popline": 1.28,
+      "localhost": 0.98,
       "pushback": 0.87,
       "lot-47": 0.78,
-      "dos": 0.72
+      "dos": 0.71
     },
     "newGameWeight": 1.3,
     "cooldownDays": 4,
@@ -46,10 +46,10 @@
   },
   "formats": {
     "weights": {
-      "best-moments": 1.06,
-      "three-reasons": 1.07,
-      "fast-forward": 0.81,
-      "hook-voiceover": 0.82
+      "best-moments": 1.04,
+      "three-reasons": 1.05,
+      "fast-forward": 0.87,
+      "hook-voiceover": 0.81
     },
     "montageSunday": true
   },
@@ -144,20 +144,20 @@
     }
   ],
   "findings": [
-    "Views are YouTube's 48 h views, or the snapshot nearest 48 h (at least 40 h) for the newest Shorts: 30 scored on 2026-12-17.",
-    "Reach fell on 8 Dec: 15 Shorts before average 808 views, stayed 29.2 %, score 0.576; 15 since average 204 views, 26.2 %, 0.424. Cause unknown.",
-    "Slight recovery: the 6 scored Shorts of 13-15 Dec average 283 views, stayed 32.4 % (8-12 Dec: 151 views, 22 %, n 9). Uneven: Popline 657 and Apex 578, but Fabric 46 and the montage 50. Still young: Blocktown 15 Dec 425 views, stayed 45 % at 40 h; Thaw 16 Dec 443 views, 33.9 % at 16 h.",
-    "Best since the fall: Popline 15 Dec ('THE BOSS HITS THE WALL', best-moments, 17:30): 657 views at 42 h, stayed 52.8 % (the highest of all Shorts), score 0.619.",
-    "Games (shrunk, n 2 each): Blocktown 0.59, Apex 0.551, Popline 0.549, Debtdrifter 0.546, Hub 0.534 lead; Dos 0.428 (n 2), Coastr 0.429 and Overloaded 0.435 (n 1 each) trail. Dos stayed-to-watch was low both times: 20.1 and 13.8 %.",
-    "Games with a 2nd Short since 8 Dec are pulled down by the fall (Blocktown 1296 -> 284, Hub 1236 -> 211, Contrail 971 -> 123, Fabric 860 -> 46, Marble Yard 1246 -> 127), so scores across games are not fully comparable. Move bigger weight changes in half steps.",
-    "Formats (shrunk): three-reasons 0.515 (n 11, 521 views, stayed 29.9 %) and best-moments 0.512 (n 10, 568 views, 32 %) are level; hook-voiceover 0.456 (n 1), fast-forward 0.454 (n 5, 306 views, 17.6 %), montage 0.443 (n 2).",
-    "Retention: scored Shorts keep 104-230 % at 3 s, but most fall to 31-80 % at half-way (23 of 30): the middle loses people more than the hook. High retention alone does not bring reach: Pushback (230 / 170 / 132) got 201 views, Debtdrifter 11 Dec (173 / 126 / 100) 49.",
-    "Slots: Short 1 (n 13) averages 497 views, stayed 28.7 %, score 0.492; Short 2 (n 12) 373 views, 24.8 %, 0.459 (93 % of Short 1, views 75 %).",
-    "videosPerDay: since 3 Dec 25 Shorts average 438 views vs 849 for the 5 before, but those 5 came out in 3 days (30 Nov - 2 Dec), so there is no real one-a-day period to compare with, and 3-7 Dec at two a day still averaged 788 (n 10). Kept at 2 on 17 Dec; look again once Blocktown 15 Dec and Thaw 16 Dec are scored, go to 1 if the Shorts since 13 Dec then average below the 204 of all since 8 Dec.",
-    "Publish hour (all since 8 Dec): 17:30 0.495 shrunk (n 4, 260 views, stayed 34 %) > 12:30 0.431 (n 4, 199 views, 24 %) > 20:00 0.423 (n 7, 175 views, 22.9 %). In the experiment 17:30 leads 12:30 with P(best) 86 %, but n is 3 / 4 and it needs 5 each. Next publish_time experiment (slot 2 at 20:00 vs another time) once it ends.",
-    "Hooks: the experiment has turned: result-only B 0.431 (n 7) vs first-person A 0.406 (n 7), P(best) 68 / 32 %, not decided (a winner needs 80 %). Over all Shorts first-person is ahead: 0.505 (n 15) vs statement 0.475 (n 13) shrunk.",
-    "Titles (hints): emoji 0.544 shrunk (n 7, 638 views) vs none 0.484 (n 23); no question 0.52 (n 13) vs question 0.484 (n 17). Candidate for a title experiment when a slot frees up.",
-    "Length (shrunk): 17-20 s 0.541 (n 15, 648 views, stayed 30.5 %) > over 20 s 0.466 (n 7) and under 17 s 0.461 (n 8, stayed 23.2 %). In the experiment 19-22 s B leads 0.462 vs 15-17 s A 0.412 (n 5 each), P(best) 77 %, just short of the 80 % a winner needs.",
-    "Subscribers 20 -> 21 in 7 days (10-17 Dec). YouTube sent 1 visitor to playtoki.app in 10-16 Dec (0.3 per 1,000 views; 9-15 Dec: 4, 1.4 per 1,000), X 0."
+    "Views are YouTube's 48 h views, or the snapshot nearest 48 h (at least 40 h) for the newest Shorts: 31 scored on 2026-12-18.",
+    "Reach fell on 8 Dec: 15 Shorts before average 808 views, stayed 29.2 %, score 0.573; 16 since average 223 views, 27.3 %, 0.432. Cause unknown.",
+    "Partial recovery: the 7 scored Shorts of 13-15 Dec average 315 views, stayed 34.2 % (8-12 Dec: 151 views, 22 %, n 9). Uneven: Popline 733, Apex 578, Blocktown 427, but Fabric 46 and the montage 50. Still young: Thaw 16 Dec 457 views, 34.7 % at 40 h; 17 Dec: Lowtide 310 at 23 h, Pushback 104 at 18 h, Lot 47 only 18 at 16 h.",
+    "Best since the fall: Popline 15 Dec ('THE BOSS HITS THE WALL', best-moments, 17:30): 733 views, stayed 52.8 % (the highest of all Shorts), score 0.637. Next: Blocktown 15 Dec (fast-forward, 20:00): 427 views, stayed 45 %, 0.585.",
+    "Games (shrunk): Blocktown 0.587 (n 3), Popline 0.553, Apex 0.551, Debtdrifter 0.543, Hub 0.53 (n 2 each) lead; Dos 0.427 (n 2), Coastr 0.429 and Overloaded 0.434 (n 1 each) trail. Dos stayed-to-watch was low both times: 20.1 and 13.8 %.",
+    "Games with a repeat Short since 8 Dec are pulled down by the fall (Blocktown 1296 -> 284 -> 427, Hub 1236 -> 211, Contrail 971 -> 123, Fabric 860 -> 46, Marble Yard 1246 -> 127), so scores across games are not fully comparable. Move bigger weight changes in half steps.",
+    "Formats (shrunk): three-reasons 0.511 (n 11, 521 views, stayed 29.9 %) and best-moments 0.509 (n 10, 576 views, 32 %) are level; fast-forward 0.469 (n 6, 327 views, 22.2 %), up from 0.454 after Blocktown 15 Dec; hook-voiceover 0.455 (n 1), montage 0.443 (n 2).",
+    "Retention: scored Shorts keep 104-230 % at 3 s, but 24 of 31 fall to 31-80 % at half-way: the middle loses people more than the hook. High retention alone does not bring reach: Pushback 5 Dec (230 / 170 / 132) got 201 views, Debtdrifter 11 Dec (174 / 125 / 99) 49.",
+    "Slots: Short 1 (n 13) averages 503 views, stayed 28.7 %, score 0.49; Short 2 (n 13) 378 views, 26.4 %, 0.465 (95 % of Short 1, views 75 %).",
+    "videosPerDay: kept at 2 on 18 Dec. The Shorts since 13 Dec average 315 views (n 7), above the line of 204 set on 17 Dec for going down to 1. Since 3 Dec 26 Shorts average 440 views vs 849 for the 5 before, but those 5 came out in 3 days, so there is no real one-a-day period to compare with.",
+    "Publish hour (all since 8 Dec): 17:30 0.496 shrunk (n 4, 279 views, stayed 34 %) > 20:00 0.437 (n 8, 207 views, 25.7 %) > 12:30 0.427 (n 4, 200 views, 24 %). In the experiment 17:30 leads 12:30 with P(best) 88 %, but n is 3 / 4 and it needs 5 each. Next publish_time experiment (slot 2 at 20:00 vs another time) once it ends.",
+    "Hooks: the experiment is open: result-only B 0.431 (n 7) vs first-person A 0.424 (n 8), P(best) 55 / 45 %. B holds more viewers at half-way (81 vs 62 %). Over all Shorts first-person is ahead: 0.506 (n 16) vs statement 0.474 (n 13) shrunk.",
+    "Titles (hints): emoji 0.544 shrunk (n 8, 611 views) vs none 0.482 (n 23); no question 0.522 (n 14) vs question 0.481 (n 17). Candidate for a title experiment when a slot frees up.",
+    "Length (shrunk): 17-20 s 0.541 (n 16, 639 views, stayed 31.4 %) > over 20 s 0.463 (n 7) and under 17 s 0.459 (n 8, stayed 23.2 %). In the experiment 19-22 s B leads 0.461 vs 15-17 s A 0.407 (n 5 each), P(best) 79 %, just short of the 80 % a winner needs.",
+    "Subscribers 21, unchanged in 7 days (11-18 Dec). YouTube sent 1 visitor to playtoki.app in 11-17 Dec (0.3 per 1,000 views), X 0."
   ]
 }

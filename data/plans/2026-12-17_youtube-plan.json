@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-17",
+  "videos": [
+    {
+      "slot": 1,
+      "game": "pushback",
+      "file": "2026-12-17_pushback_three-reasons.mp4",
+      "video_id": "t4gJTX3RegQ",
+      "title": "I made an airport rush hour game. Could you run it? #Shorts",
+      "publish_at": "2026-12-17 17:30",
+      "status": "scheduled",
+      "test": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "B"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "A"
+        }
+      ],
+      "pinned_comment": "Be honest: could you keep every gate on time at rush hour, or would planes start getting diverted? ✈️"
+    },
+    {
+      "slot": 2,
+      "game": "lot-47",
+      "file": "2026-12-17_lot-47_best-moments.mp4",
+      "video_id": "Dj1-986w2aA",
+      "title": "I made an auction game. Would you pay 420 for an egg? #Shorts",
+      "publish_at": "2026-12-17 20:00",
+      "status": "scheduled",
+      "test": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "A"
+        }
+      ],
+      "pinned_comment": "Dinosaur egg, once in a famous film. What's your top bid: 100, 265 or all 420?"
+    }
+  ]
+}
