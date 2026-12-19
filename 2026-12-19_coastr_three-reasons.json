@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-19",
+  "slot": 1,
+  "game": "coastr",
+  "games": [
+    "coastr"
+  ],
+  "title": "Coastr",
+  "link": "https://playtoki.app/game/coastr",
+  "format": "three-reasons",
+  "round": null,
+  "scene": 3,
+  "shots": [
+    {
+      "game": "coastr",
+      "scene": 3,
+      "seed": 94123,
+      "primary": true,
+      "timescale": 1
+    },
+    {
+      "game": "coastr",
+      "scene": 4,
+      "seed": 94124,
+      "primary": false,
+      "timescale": 1
+    },
+    {
+      "game": "coastr",
+      "scene": 0,
+      "seed": 94125,
+      "primary": false,
+      "timescale": 1
+    }
+  ],
+  "seed": 94123,
+  "playbook_version": 12,
+  "experiments": [
+    {
+      "id": "hook-claim-vs-result",
+      "knob": "hook",
+      "arm": "B"
+    },
+    {
+      "id": "length-short-vs-mid",
+      "knob": "length",
+      "arm": "B"
+    },
+    {
+      "id": "slot1-evening-vs-midday",
+      "knob": "publish_time",
+      "arm": "A"
+    }
+  ],
+  "publish_time": "17:30",
+  "hook": "A WHOLE PARK ON A LAGOON",
+  "question": "Lagoon park or snowy mountain?",
+  "pinned_comment": "Lagoon or snowy mountain: which map would you build your park on first?",
+  "youtube_title": "I made a theme park game with a log flume and snow #Shorts",
+  "description": "Three things I put in my theme park game: a log flume whose boats plunge down the drops, track that runs out over a lagoon, and a snowy mountain park where coasters weave through the crowd.\n\nCoastr is a theme park and roller coaster builder you play in the browser. Free, no download.\n▶ Play: https://playtoki.app/game/coastr\n\n#themepark #rollercoaster #tycoon #browsergames #indiegame #Shorts",
+  "instagram_caption": "A whole theme park on a lagoon 🎢\n\nI made a park builder with a log flume, track out over the water and a snowy mountain park. Which one would you build in?\n\n🎮 Play free on playtoki.app (link in bio)\n\n#themepark #rollercoaster #browsergames #indiegame",
+  "voiceover": "[excited] I made a theme park game. Three things I put in! [excited] A log flume, and the boats plunge down the drops! The track even runs right out over the lagoon. [impressed] And a snowy mountain park, where the coasters weave through the crowd. [curious] Lagoon park or snowy mountain? [excited] Coastr is free on playtoki.app!",
+  "voice": "Charlie",
+  "music_prompt": "Upbeat fairground-flavoured pop instrumental: bouncy synth, glockenspiel, bright claps, plucked bass, 128 bpm, a lift at three seconds, light and airy to leave room for a voice, clean ending, no vocals",
+  "music": "music-50ced9382525144288f2.mp3",
+  "length": 19.27,
+  "cost": {
+    "credits": 387,
+    "usd": 0.0628,
+    "paid": true
+  },
+  "qa": {
+    "ok": true,
+    "failed": [],
+    "retries": 1
+  },
+  "drive": "https://drive.google.com/file/d/1kQbfzbgfxzrxEg_KQp8riU0L87Y_F6ON/view?usp=drivesdk",
+  "uploaded": "drive",
+  "problems": []
+}

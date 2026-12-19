@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-19",
+  "slot": 2,
+  "game": "debtdrifter",
+  "games": [
+    "debtdrifter"
+  ],
+  "title": "Debtdrifter",
+  "link": "https://playtoki.app/game/debtdrifter",
+  "format": "fast-forward",
+  "round": null,
+  "scene": 0,
+  "shots": [
+    {
+      "game": "debtdrifter",
+      "scene": 0,
+      "seed": 78422,
+      "primary": true,
+      "timescale": 4
+    }
+  ],
+  "seed": 78422,
+  "playbook_version": 12,
+  "experiments": [
+    {
+      "id": "hook-claim-vs-result",
+      "knob": "hook",
+      "arm": "A"
+    }
+  ],
+  "publish_time": "20:00",
+  "hook": "I MADE A SPACE DEBT GAME",
+  "question": "What would you upgrade first?",
+  "pinned_comment": "What would you upgrade first: your ship or your station?",
+  "youtube_title": "I made a game about paying off space debt #Shorts",
+  "description": "One whole salvage run, fast-forwarded: a tug hooks scrap, tows it back to the station, sells it, and the debt counter goes down.\n\nDebtdrifter is a space game where you collect scrap to pay off your debts, fight drones and upgrade your ship and base. Free, no download.\n▶ Play: https://playtoki.app/game/debtdrifter\n\n#debtdrifter #spacegame #browsergames #indiegame #Shorts",
+  "instagram_caption": "I made a game where you start deep in space debt 🚀\n\nHook the scrap, tow it home, sell it. Every trip the debt gets a little smaller.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#spacegame #debtdrifter #browsergames #indiegame",
+  "voiceover": "[mischievously] I made a game where you start deep in space debt, with one little tug. Hook the scrap, tow it all the way home, sell it. [excited] And every trip, the debt shrinks a little. [curious] What would you upgrade first? [excited] Debtdrifter is free on playtoki.app!",
+  "voice": "Charlie",
+  "music_prompt": "Dark synthwave instrumental for a lonely space salvage run: pulsing analog bass, bright arpeggios, gated drums, 118 bpm, building and accelerating with a lift halfway, a dry playful edge, clean ending, no vocals",
+  "music": "music-b94ce4a860bc3af5fee0.mp3",
+  "length": 15.73,
+  "cost": {
+    "credits": 318,
+    "usd": 0.0516,
+    "paid": true
+  },
+  "qa": {
+    "ok": true,
+    "failed": [],
+    "retries": 1
+  },
+  "drive": "https://drive.google.com/file/d/1y9msLGEBvXZtlVeItdAr7eV8-P5Hi4jV/view?usp=drivesdk",
+  "uploaded": "drive",
+  "problems": [
+    "15.7 s, a little under the playbook target of 16-21 s (one fast-forward run with few words)."
+  ]
+}
