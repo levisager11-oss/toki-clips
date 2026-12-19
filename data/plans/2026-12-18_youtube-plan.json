@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-18",
+  "videos": [
+    {
+      "slot": 1,
+      "game": "wattage",
+      "file": "2026-12-18_wattage_three-reasons.mp4",
+      "video_id": "J_OQaGSrOC0",
+      "title": "I made a game where you build a power empire #Shorts",
+      "publish_at": "2026-12-19 12:30",
+      "status": "scheduled",
+      "test": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "A"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "B"
+        }
+      ],
+      "pinned_comment": "Wind or solar: what would you build first to beat the coal plant? 🌬️☀️"
+    },
+    {
+      "slot": 2,
+      "game": "tackt",
+      "file": "2026-12-18_tackt_best-moments.mp4",
+      "video_id": "bkq2hnx0hHo",
+      "title": "I made a game where you draw railways on real maps #Shorts",
+      "publish_at": "2026-12-18 20:00",
+      "status": "scheduled",
+      "test": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "B"
+        }
+      ],
+      "pinned_comment": "Which country would you lay your first track in: the Netherlands, Italy or England?"
+    }
+  ]
+}
