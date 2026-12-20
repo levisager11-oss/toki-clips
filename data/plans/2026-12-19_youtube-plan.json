@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-19",
+  "videos": [
+    {
+      "slot": 1,
+      "game": "coastr",
+      "file": "2026-12-19_coastr_three-reasons.mp4",
+      "video_id": "cFTAOutdz1c",
+      "title": "I made a theme park game with a log flume and snow #Shorts",
+      "publish_at": "2026-12-19 17:30",
+      "status": "scheduled",
+      "related": "I made 20 free browser games. Here's every one of them",
+      "test": [
+        { "id": "hook-claim-vs-result", "knob": "hook", "arm": "B" },
+        { "id": "length-short-vs-mid", "knob": "length", "arm": "B" },
+        { "id": "slot1-evening-vs-midday", "knob": "publish_time", "arm": "A" }
+      ],
+      "pinned_comment": "Lagoon or snowy mountain: which map would you build your park on first?"
+    },
+    {
+      "slot": 2,
+      "game": "debtdrifter",
+      "file": "2026-12-19_debtdrifter_fast-forward.mp4",
+      "video_id": "lxmQBm3qLQI",
+      "title": "I made a game about paying off space debt #Shorts",
+      "publish_at": "2026-12-19 20:00",
+      "status": "scheduled",
+      "related": "I made 20 free browser games. Here's every one of them",
+      "test": [
+        { "id": "hook-claim-vs-result", "knob": "hook", "arm": "A" }
+      ],
+      "pinned_comment": "What would you upgrade first: your ship or your station?"
+    }
+  ]
+}
