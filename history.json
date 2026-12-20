@@ -2627,6 +2627,96 @@
       "problems": [
         "15.7 s, a little under the playbook target of 16-21 s (one fast-forward run with few words)."
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "slot": 1,
+      "game": null,
+      "games": [
+        "marble-yard",
+        "localhost",
+        "apex",
+        "dos",
+        "fabric"
+      ],
+      "title": "Toki montage",
+      "link": "https://playtoki.app",
+      "format": "montage",
+      "round": null,
+      "scene": 3,
+      "shots": [
+        {
+          "game": "marble-yard",
+          "scene": 3,
+          "seed": 31535,
+          "primary": true
+        },
+        {
+          "game": "localhost",
+          "scene": 2,
+          "seed": 31536,
+          "primary": true
+        },
+        {
+          "game": "apex",
+          "scene": 2,
+          "seed": 31537,
+          "primary": true
+        },
+        {
+          "game": "dos",
+          "scene": 4,
+          "seed": 31538,
+          "primary": true
+        },
+        {
+          "game": "fabric",
+          "scene": 4,
+          "seed": 31539,
+          "primary": true
+        }
+      ],
+      "seed": 31535,
+      "playbook_version": 13,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "17:30",
+      "hook": "THE MARBLES SPIRAL DOWN",
+      "question": "Which one would you play first?",
+      "pinned_comment": "Which one first: the marble run, the server empire, the rainy formula race, the chaos card game or the asteroid factory?",
+      "youtube_title": "I made 5 browser games. Which would you play first? #Shorts",
+      "description": "Five browser games I made, a few seconds each: a marble run, a server empire that reaches the Moon, a formula racer in the rain, a card game that fights back and a factory on an asteroid.\n\nMarble Yard, localhost, Apex, Dos and Fabric are all free on Toki, no download.\n▶ Play: https://playtoki.app\n\n#browsergames #indiegame #gamedev #racinggame #cardgame #Shorts",
+      "instagram_caption": "Five games, one maker 🎮\n\nA marble run, servers on the Moon, a racer in the rain, a card game that fights back and a factory on an asteroid. Which one first?\n\n🎮 Play free on playtoki.app (link in bio)\n\n#browsergames #indiegame #gamedev #racinggame #cardgame",
+      "voiceover": "[excited] I made all of these! Marble Yard: marbles spiral down. localhost: servers under the sea, then the Moon. Apex: ten cars in the rain. [laughs] Dos: plus two, plus four! Fabric: an asteroid factory. [curious] Which one would you play first? [excited] All free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Upbeat varied electronic pop instrumental: bright synth arpeggios, marimba, punchy drums, snappy claps and a bouncy bass, 126 bpm, an immediate lift in the first second, clean ending, no vocals",
+      "music": "music-a34851b746a915fc9f31.mp3",
+      "length": 22.61,
+      "cost": {
+        "credits": 408,
+        "usd": 0.0662,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/1Qvc_7yxmbE3e8jdcSDrv3veJI7Kv5ubB/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": [
+        "22.6 s, a little over the playbook target of 16-21 s (five games plus question and call to action; the voice alone was ~21 s after trimming)."
+      ]
     }
   ],
   "skipped": [
