@@ -2717,6 +2717,81 @@
       "problems": [
         "22.6 s, a little over the playbook target of 16-21 s (five games plus question and call to action; the voice alone was ~21 s after trimming)."
       ]
+    },
+    {
+      "date": "2026-12-20",
+      "slot": 2,
+      "game": "sketchy",
+      "games": [
+        "sketchy"
+      ],
+      "title": "Sketchy",
+      "link": "https://playtoki.app/game/sketchy",
+      "format": "best-moments",
+      "round": null,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "sketchy",
+          "scene": 0,
+          "seed": 37906,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "sketchy",
+          "scene": 1,
+          "seed": 37907,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "sketchy",
+          "scene": 2,
+          "seed": 37908,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 37906,
+      "playbook_version": 13,
+      "experiments": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "I MADE A DRAWING GAME",
+      "question": "Could you guess this one?",
+      "pinned_comment": "The ink faded and only two wheels and a squiggle were left. What would you have guessed?",
+      "youtube_title": "I made a drawing game where everyone guesses #Shorts",
+      "description": "I pick a word, draw a bird, the guesses roll in and I paint it in. Then a twist turn with fading ink: could you still guess it?\n\nSketchy is a party drawing game: one draws, the others guess, with silly twist turns like fading ink and mirrored strokes. Up to 16 friends in a room, or a quick game with other players. Free, no download.\n▶ Play: https://playtoki.app/game/sketchy\n\n#drawinggame #partygame #browsergames #indiegame #Shorts",
+      "instagram_caption": "I made a drawing game where everyone guesses ✏️\n\nI pick a word, draw it, and the guesses roll in. On twist turns the ink fades while you draw: could you still guess it?\n\n🎮 Play free on playtoki.app (link in bio)\n\n#drawinggame #partygame #browsergames #indiegame",
+      "voiceover": "[excited] I made a game where you draw and they guess! I pick a word, I draw it, and the guesses roll in. [excited] Paint it in... and everyone got it! [laughs] Could you guess this one? [excited] Sketchy is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Bouncy playful indie pop instrumental for a doodle guessing party game: ukulele, marimba, pencil-scratch percussion, handclaps, 118 bpm, light and quick with room for a voice, a small lift at two seconds, clean ending, no vocals",
+      "music": "music-96112d6e668e4a6c4626.mp3",
+      "length": 15,
+      "cost": {
+        "credits": 289,
+        "usd": 0.0469,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1KQ3Lfg3pX4Ntgz8GyIeceUbRhYDkUDZE/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
