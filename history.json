@@ -2872,6 +2872,64 @@
       "drive": "https://drive.google.com/file/d/1RuulOxTZpUvgsrF7HBlIQh5qbNzVL1v2/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-21",
+      "slot": 2,
+      "game": "upshot",
+      "games": [
+        "upshot"
+      ],
+      "title": "Upshot",
+      "link": "https://playtoki.app/game/upshot",
+      "format": "fast-forward",
+      "round": null,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "upshot",
+          "scene": 0,
+          "seed": 6531,
+          "primary": true,
+          "timescale": 4
+        }
+      ],
+      "seed": 6531,
+      "playbook_version": 14,
+      "experiments": [
+        {
+          "id": "opening-idea-vs-moment",
+          "knob": "opening_line",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "I FLEW FROM FARM TO DESERT",
+      "question": "How far would you fly?",
+      "pinned_comment": "How far would you get: past the coast, into the desert, or all the way to the spaceport?",
+      "youtube_title": "I made a game where my home-made rocket flies to the desert #Shorts",
+      "description": "One flight, fast-forwarded: a home-made rocket leaves the farm's catapult, crosses the coast and the sea and reaches the desert.\n\nUpshot: fire a home-made rocket from a catapult, grab fuel, coins and boost rings and fly as far as you can. Free, no download.\n▶ Play: https://playtoki.app/game/upshot\n\n#rocket #flyinggame #browsergames #indiegame #gamedev #Shorts",
+      "instagram_caption": "One shot from the farm to the desert 🚀\n\nI made a game where a home-made rocket leaves a farm catapult, crosses the sea and reaches the desert. How far would you fly?\n\n🎮 Play free on playtoki.app (link in bio)\n\n#rocket #browsergames #indiegame #gamedev",
+      "voiceover": "[excited] I made a game where my home-made rocket flies from farm to desert! [impressed] Past the coast... out over the sea... [gasps] and here comes the desert! [curious] How far would you fly? [excited] Upshot is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Uplifting synth-pop instrumental for a rocket flight: bright arpeggios, punchy kick, soaring lead synth, building lift from the first second, 128 bpm, joyful and a little silly, clean ending, no vocals",
+      "music": "music-b6050d73c6bb39199107.mp3",
+      "length": 15,
+      "cost": {
+        "credits": 292,
+        "usd": 0.0474,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/1SOFxA5gy6vQHvcoO_wfxa_TkFPRY4pu6/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": [
+        "15.0 s long, just under the playbook target of 16-21 s (fast-forward plays the 24 s recording at x6 to the voice length)."
+      ]
     }
   ],
   "skipped": [
