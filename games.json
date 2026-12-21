@@ -581,7 +581,7 @@
       "title": "Lowtide",
       "repo": "levisager11-oss/Lowtide",
       "dir": "Lowtide",
-      "ref": "claude/recording-mode",
+      "ref": "main",
       "build": [
         "npm ci --no-audit --no-fund",
         "npx vite build"
