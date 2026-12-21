@@ -1,6 +1,6 @@
 {
-  "version": 13,
-  "updated": "2026-12-20",
+  "version": 14,
+  "updated": "2026-12-21",
   "goal": "reach+subs",
   "score": {
     "weights": {
@@ -27,18 +27,21 @@
   },
   "games": {
     "weights": {
-      "blocktown": 1.49,
-      "hub": 1.14,
-      "apex": 1.29,
+      "blocktown": 1.52,
+      "hub": 1.16,
+      "apex": 1.31,
       "marble-yard": 1.05,
-      "debtdrifter": 1.22,
-      "contrail": 1,
-      "fabric": 1,
-      "popline": 1.3,
-      "localhost": 1,
-      "pushback": 0.82,
-      "lot-47": 0.84,
-      "dos": 0.7
+      "debtdrifter": 1.24,
+      "contrail": 1.01,
+      "fabric": 1.01,
+      "popline": 1.33,
+      "localhost": 1.01,
+      "pushback": 0.83,
+      "lot-47": 0.89,
+      "dos": 0.72,
+      "wattage": 1.08,
+      "tackt": 1.03,
+      "coastr": 0.84
     },
     "newGameWeight": 1.3,
     "cooldownDays": 4,
@@ -46,17 +49,18 @@
   },
   "formats": {
     "weights": {
-      "best-moments": 1.07,
-      "three-reasons": 1.02,
-      "fast-forward": 0.86,
-      "hook-voiceover": 0.82
+      "best-moments": 1.08,
+      "three-reasons": 1.0,
+      "fast-forward": 0.87,
+      "hook-voiceover": 0.81
     },
     "montageSunday": true
   },
   "script": {
     "rules": [
       "The opening second decides everything: the 3 Shorts with the best 'stayed to watch' (Apex 46 %, Debtdrifter 41 %, Hub 40 %) all open on big, moving, readable action. For UI-heavy games (cards, auctions, menus) open on the most visual moment there is, never on a table of cards or numbers.",
-      "Titles: first person ('I made…', 'I built…'), under 60 letters, the striking idea first. These scored higher than titles in the third person (score 0.56 vs 0.42, 13 Shorts, 30 Nov – 6 Dec)."
+      "Titles: first person ('I made…', 'I built…'), under 60 letters, the striking idea first. These scored higher than titles in the third person (score 0.56 vs 0.42, 13 Shorts, 30 Nov – 6 Dec).",
+      "Hook (on-screen text): first person by default ('I BUILT A WHOLE AIRPORT'). A line that states only the result on screen did as well (score 0.449 vs 0.439, 11 Shorts each, 9-19 Dec), so use one where it fits the first shot clearly better."
     ]
   },
   "voice": null,
@@ -79,8 +83,10 @@
         }
       },
       "minPerArm": 5,
-      "status": "running",
-      "started": "2026-12-09"
+      "status": "stopped",
+      "started": "2026-12-09",
+      "ended": "2026-12-21",
+      "result": "No clear difference: first person 0.449 vs result only 0.439 (n 11 each), P(best) 61 / 39 %. B held more viewers at half-way (78 vs 69 %), without a better score. First person stays the default."
     },
     {
       "id": "length-short-vs-mid",
@@ -141,23 +147,47 @@
       "minPerArm": 5,
       "status": "running",
       "started": "2026-12-09"
+    },
+    {
+      "id": "opening-idea-vs-moment",
+      "knob": "opening_line",
+      "question": "Does the voice keep more viewers when it opens on what is happening on screen instead of 'I made a game where…'?",
+      "arms": {
+        "A": {
+          "label": "game idea first",
+          "instruction": "The first spoken line says what I made, as in the videos so far: 'I made a game where a small town becomes a city!'. Footage and on-screen hook as usual."
+        },
+        "B": {
+          "label": "moment first",
+          "instruction": "The first spoken line (at most 8 words) reacts, in the maker's voice, to what is on screen in that very second, e.g. 'Watch my boss hit this wall!'. It does not say 'I made'; the second line does ('I made a game where…'). Footage and on-screen hook as usual."
+        }
+      },
+      "formats": [
+        "best-moments",
+        "three-reasons",
+        "fast-forward",
+        "hook-voiceover"
+      ],
+      "minPerArm": 5,
+      "status": "running",
+      "started": "2026-12-22"
     }
   ],
   "findings": [
-    "Views are YouTube's 48 h views, or the snapshot nearest 48 h (at least 40 h) for the newest Shorts: 35 scored on 2026-12-20.",
-    "Reach fell on 8 Dec: 15 Shorts before average 808 views, stayed 29.2 %, score 0.573; 20 since average 226 views, 28.1 %, 0.446. Cause unknown.",
-    "Partial recovery, uneven: 8-12 Dec 151 views, stayed 22 % (n 9); 13-15 Dec 315 views, 34.2 % (n 7); 16-17 Dec 238 views, 31.4 % (n 4). Popline 733, Apex 578, Thaw 465, Blocktown 427, but Lot 47 25, Fabric 46 and the montage 50. Still young: Wattage 19 Dec 465 views at 23 h (stayed 19.1 %), Tackt 18 Dec 173 at 40 h (27 %), Coastr 19 Dec 164 at 18 h, Debtdrifter 19 Dec 73 at 16 h.",
-    "Best since the fall: Popline 15 Dec ('THE BOSS HITS THE WALL', best-moments, 17:30): 733 views, stayed 52.8 % (the highest of all Shorts), score 0.651. Next: Blocktown 15 Dec (fast-forward, 20:00) 427 views, 45 %, 0.594; Apex 13 Dec 578 views, 44.2 %, 0.56; Thaw 16 Dec ('THE ICE MIRRORS THE SKY', best-moments, 20:00) 465 views, 34.9 %, 0.546.",
-    "Games (shrunk): Blocktown 0.587 (n 3), Popline 0.556, Apex 0.555, Debtdrifter 0.543, Hub 0.529 (n 2 each) lead; Dos 0.424 and Pushback 0.458 (n 2 each), Coastr 0.43 and Overloaded 0.433 (n 1 each) trail. Stayed-to-watch was low both times for Dos (20.1, 13.8 %) and Pushback (16.5, 21 %).",
-    "A score from very few views is weak evidence: Lot 47 17 Dec scores 0.53 on only 25 views (stayed 43.5 %, watched 135 %), so its weight moves in half steps.",
+    "Views are YouTube's 48 h views, or the snapshot nearest 48 h (at least 40 h) for the newest Shorts: 38 scored on 2026-12-21.",
+    "Reach fell on 8 Dec: 15 Shorts before average 808 views, stayed 29.2 %, score 0.581; 23 since average 233 views, 27.4 %, 0.447. Cause unknown.",
+    "Partial recovery, uneven: the Shorts since 13 Dec average 286 views, stayed 30.9 % (n 14); those since 16 Dec 257 views, 27.5 % (n 7). Newest: Wattage 19 Dec 475 views, Tackt 18 Dec 200, Coastr 19 Dec 171. Still young: montage 20 Dec 205 views at 18 h, Sketchy 72 at 16 h, Debtdrifter 19 Dec 83 at 40 h.",
+    "Best since the fall: Popline 15 Dec ('THE BOSS HITS THE WALL', best-moments, 17:30): 733 views, stayed 52.8 % (the highest of all Shorts), score 0.659. Next: Blocktown 15 Dec (fast-forward, 20:00) 427 views, 45 %, 0.598; Apex 13 Dec 578 views, 44.2 %, 0.572; Thaw 16 Dec (best-moments, 20:00) 465 views, 34.9 %, 0.552.",
+    "Games (shrunk): Blocktown 0.591 (n 3), Popline 0.561, Apex 0.559, Debtdrifter 0.546, Hub 0.533 (n 2 each) lead; Coastr 0.413, Dos 0.429 and Pushback 0.46 (n 2 each), Overloaded 0.431 (n 1) trail. Stayed-to-watch was low both times for Coastr (13.1, 18.3 %), Dos (20.1, 13.8 %) and Pushback (16.5, 21 %).",
+    "A score from very few views is weak evidence: Lot 47 17 Dec scores 0.534 on only 25 views (stayed 43.5 %, watched 135 %).",
     "Games with a repeat Short since 8 Dec are pulled down by the fall (Blocktown 1296 -> 284 -> 427, Hub 1236 -> 211, Contrail 971 -> 123, Fabric 860 -> 46, Marble Yard 1246 -> 127), so scores across games are not fully comparable. Move bigger weight changes in half steps.",
-    "Formats (shrunk): best-moments 0.515 (n 12, 521 views, stayed 33.2 %) and three-reasons 0.504 (n 13, 476 views, 28.9 %) are close; fast-forward 0.468 (n 6, 327 views, 22.2 %); hook-voiceover 0.456 (n 1), montage 0.444 (n 2). No showpiece is among the scored Shorts yet.",
-    "Retention: scored Shorts keep 104-230 % at 3 s, but 27 of 34 with a curve fall to 31-80 % at half-way: the middle loses people more than the hook. High retention alone does not bring reach: Pushback 5 Dec (230 / 170 / 132) got 201 views, Debtdrifter 11 Dec (174 / 125 / 99) 49.",
-    "Slots: Short 1 (n 15) averages 467 views, stayed 28 %, score 0.486; Short 2 (n 15) 360 views, 28.1 %, 0.476 (98 % of Short 1, views 77 %). videosPerDay kept at 2 on 20 Dec: the Shorts since 13 Dec average 287 views (n 11), above the line of 204 set on 17 Dec for going down to 1.",
-    "Publish hour (all since 8 Dec): 17:30 0.484 shrunk (n 5, 248 views, stayed 31.4 %) > 20:00 0.455 (n 10, 214 views, 28.4 %) > 12:30 0.437 (n 5, 227 views, 24.4 %). In the experiment 17:30 leads 12:30 with P(best) 79 %, n 4 / 5, needs 5 each. Next publish_time experiment (slot 2 at 20:00 vs another time) once it ends.",
-    "Hooks: the experiment is level: first-person A 0.444 (n 10) vs result-only B 0.441 (n 9), P(best) 53 / 47 %; at 10 each it ends without a clear difference unless something changes. B holds more viewers at half-way (79 vs 62 %). Over all Shorts first-person is ahead: 0.508 (n 18) vs statement 0.475 (n 15) shrunk.",
-    "Titles (hints): emoji 0.544 shrunk (n 8, 611 views) vs none 0.485 (n 27); unshrunk before 8 Dec 0.612 (n 5) vs 0.553 (n 10), since then 0.458 (n 3) vs 0.443 (n 17), so ahead in both periods. No question 0.525 (n 16) vs question 0.479 (n 19). Emoji is the first candidate for a title experiment when the hook experiment ends.",
-    "Length (shrunk): 17-20 s 0.541 (n 17, 603 views, stayed 32.1 %) > over 20 s 0.466 (n 9) and under 17 s 0.463 (n 9, stayed 23.5 %). In the experiment 19-22 s B leads 0.469 vs 15-17 s A 0.439 (n 7 each), P(best) 70 % (77 % the day before); a winner needs 80 %.",
-    "Subscribers 21, unchanged in 7 days (13-20 Dec). YouTube and X sent 0 visitors to playtoki.app in 13-19 Dec. The first long video (19 Dec, the Shorts' related video) has 21 views, average view 58 of 125 s."
+    "Formats (shrunk): best-moments 0.517 (n 13, 496 views, stayed 32.9 %) ahead of three-reasons 0.499 (n 15, 456 views, 27.6 %); fast-forward 0.47 (n 6, 327 views, 22.2 %); hook-voiceover 0.454 (n 1), montage 0.447 (n 2). No showpiece has been made yet.",
+    "What goes with reach: stayed to watch (rank correlation with views +0.48 over all 38 Shorts, +0.34 over the 23 since 8 Dec). Retention does not: ret at 3 s -0.44, half-way -0.41, watched share -0.46 (Shorts shown to few people have the highest). So the opening second is the lever, not the middle.",
+    "Every voiceover from 10 to 20 Dec (22 videos) opens with 'I made…'. The experiment opening-idea-vs-moment tests a reaction to the picture as the first line instead.",
+    "Slots: Short 1 (n 17) averages 450 views, stayed 26.9 %, score 0.483; Short 2 (n 16) 350 views, 28.2 %, 0.48 (99 % of Short 1, views 78 %). videosPerDay kept at 2 on 21 Dec: the Shorts since 13 Dec average 286 views (n 14), above the line of 204 set on 17 Dec for going down to 1.",
+    "Publish hour (all since 8 Dec): 17:30 0.473 shrunk (n 6, 235 views, stayed 29.2 %) > 20:00 0.459 (n 11, 213 views, 28.5 %) > 12:30 0.441 (n 6, 269 views, 23.6 %). In the experiment 17:30 leads 12:30 with P(best) 69 % (79 % the day before), n 5 / 6. Next publish_time experiment (slot 2 at 20:00 vs another time) once it ends.",
+    "Hook text: experiment ended level on 21 Dec: first person 0.449 vs result only 0.439 (n 11 each), P(best) 61 / 39 %. Titles (hints): emoji 0.551 shrunk (n 8) vs none 0.484 (n 30), but since 8 Dec only 0.466 (n 3) vs 0.444 (n 20); no question 0.516 vs question 0.484 (n 19 each). Candidates for a title experiment when a knob is free.",
+    "Length (shrunk): 17-20 s 0.535 (n 19, 559 views, stayed 31.3 %) > over 20 s 0.469 (n 9) and under 17 s 0.466 (n 10, stayed 23.1 %). In the experiment 19-22 s B 0.461 (n 9) vs 15-17 s A 0.446 (n 8), P(best) down to 60 % (77, 70 % the days before); it ends without a clear difference at 10 each unless that changes.",
+    "Subscribers 21, unchanged in 7 days (14-21 Dec). YouTube and X sent 0 visitors to playtoki.app in 14-20 Dec. The first long video (19 Dec, the Shorts' related video) has 366 views, average view 52 of 125 s, 1 like, 1 comment."
   ]
 }

@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-20",
+  "videos": [
+    {
+      "slot": 1,
+      "game": "toki",
+      "file": "2026-12-20_toki_montage.mp4",
+      "video_id": "a3nkTgt-9eU",
+      "title": "I made 5 browser games. Which would you play first? #Shorts",
+      "publish_at": "2026-12-20 17:30",
+      "status": "scheduled",
+      "related": "I made 20 free browser games. Here's every one of them",
+      "test": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "B"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "A"
+        }
+      ],
+      "pinned_comment": "Which one first: the marble run, the server empire, the rainy formula race, the chaos card game or the asteroid factory?"
+    },
+    {
+      "slot": 2,
+      "game": "sketchy",
+      "file": "2026-12-20_sketchy_best-moments.mp4",
+      "video_id": "PQdgTteF8m0",
+      "title": "I made a drawing game where everyone guesses #Shorts",
+      "publish_at": "2026-12-20 20:00",
+      "status": "scheduled",
+      "related": "I made 20 free browser games. Here's every one of them",
+      "test": [
+        {
+          "id": "hook-claim-vs-result",
+          "knob": "hook",
+          "arm": "A"
+        },
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "A"
+        }
+      ],
+      "pinned_comment": "The ink faded and only two wheels and a squiggle were left. What would you have guessed?"
+    }
+  ]
+}
