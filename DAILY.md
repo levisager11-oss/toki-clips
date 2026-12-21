@@ -90,8 +90,8 @@ Write `runs/<date>/script.json`:
   "hook": "I BUILT A MARBLE RACE GAME",
   "question": "What would you build?",
   "beats": [
-    { "say": "[excited] I made a game about racing marbles!", "scene": 2, "at": 18.6 },
-    { "say": "You build the track, piece by piece.", "scene": 1, "at": 0.4, "until": 5.4 },
+    { "say": "[excited] I made a marble race where you build the track!", "scene": 2, "at": 18.6 },
+    { "say": "Every piece goes where you want it.", "scene": 1, "at": 0.4, "until": 5.4 },
     { "say": "[mischievously] Then you let them go.", "scene": 1, "at": 5.7 },
     { "say": "Down the drop, through the hoop...", "scene": 1, "at": 8.8, "until": 12.4 },
     { "say": "[excited] and the first one home wins!", "scene": 1, "at": 13.5 },
@@ -100,7 +100,7 @@ Write `runs/<date>/script.json`:
   ],
   "music_prompt": "Bright upbeat toy-box pop instrumental for a marble race: marimba, glockenspiel, plucked bass, light claps, 124 bpm, a lift at four seconds, clean ending, no vocals",
   "music_mood": "upbeat",
-  "youtube_title": "I built a marble race game. What would you build? #Shorts",
+  "youtube_title": "I made a marble race where you build the track #Shorts",
   "description": "Two or three sentences of what the video shows.\n\n<Game> is ... Free, no download.\n▶ Play: https://playtoki.app/game/<slug>\n\n#tag #tag #browsergames #indiegame #Shorts",
   "instagram_caption": "Hook line with one emoji\n\nTwo sentences.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#tag #tag #browsergames #indiegame",
   "pinned_comment": "What would you build first: a loop, a jump or a giant funnel?"
@@ -133,12 +133,20 @@ of step 6.
   has...", "you can enjoy..."). English, spoken, short sentences, the way you would show a
   friend something you built. The plan's `brief` says what the format wants and `words` gives
   the word range for all beats together.
-- **A game with `by` in `plan.json` → `games`** was made by somebody else (Wattage): never "I made" or "my game". Say
+- **A game with `by` in `plan.json` → `games`** was made by somebody else: never "I made" or "my game". Say
   "there is a game on Toki where..." or "a friend of Toki built...", in the text, the title and the description too.
 - **Only true claims.** Everything said must be visible in today's footage or in the game's
   description. "I made" is true; how long it took, how hard it was, how many people play it are
   things you do not know, so never say them. No "best game ever", no features the game does not
   have. The game is free on Toki: "it's free" is fine.
+- **Claim the game, never the idea.** Many of the games are the owner's own take on something everybody knows (draw and
+  guess, a shedding card game, a property board game, tower defense). "I made" plus only that known idea sounds as if he
+  had invented it: under "I made a drawing game where everyone guesses" (Sketchy, 20 Dec 2026) a viewer called him a liar.
+  So where the title, the voice, the description or the caption says "I made" / "I built", the same sentence says what is
+  different in this one, and the footage shows it: "I made a drawing game where the ink fades", "I made a tower defense
+  game in a notebook". The hook has little room: there the difference alone is best ("THE INK FADES WHILE I DRAW"). Never
+  "new idea", "never seen before" or "I invented", and never name the other game. This also holds inside an experiment
+  arm that asks for "I made".
 
 ### Every line points at its picture
 
@@ -162,7 +170,7 @@ of step 6.
    swirl in the funnel, the grown town, the closest finish). Most viewers decide in the first
    second, and the first two Shorts lost 65-75% of them there. Never the empty start of a
    round, a menu or a loading screen. The line says in the first person what this is: "I made a
-   game about racing marbles!"
+   marble race where you build the track!"
 2. **Hook** (on screen during beat 1): **at most 26 letters**, shown big on two lines. The same
    idea as beat 1, as a claim the first shot proves or a question it raises ("I BUILT A MARBLE
    RACE GAME", "THE CITY BUILDS ITSELF"). Never the game's name: nobody in the feed knows it
@@ -198,7 +206,7 @@ of step 6.
   voice; fast-forward: building, accelerating; montage: upbeat, varied). Name the genre,
   instruments, tempo and "clean ending, no vocals". Never name real artists or songs.
 - **Post texts:** `youtube_title` (under 70 letters, ends with `#Shorts`, the hook idea in the
-  first person, the question if it fits, at most one emoji), `description` (what the video shows,
+  first person with what is different in this game, the question if it fits, at most one emoji), `description` (what the video shows,
   one line about the game, the game's link, 4-6 hashtags), `instagram_caption` (same idea, "link
   in bio" instead of a link, since Instagram captions have no clickable links), `pinned_comment`
   (the question again, a little more concrete, for the owner to post and pin under the video:

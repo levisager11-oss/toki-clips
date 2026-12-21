@@ -87,7 +87,8 @@ Look at every sheet in `look/` (Read tool).
   big happens, a `hold` of 1 to 2 s without talking.
 - **Only true claims**: what the footage shows, or what you read in the code or the commits. If you say how something works,
   open that function first. Never how long it took, how hard it was, how many people play. A game with `by` in `plan.json` was
-  made by somebody else: say "a friend made" or leave it out.
+  made by somebody else: say "a friend made" or leave it out. Where the basic idea is a known one (draw and guess, tower
+  defense), say what is different in this game, never as if the idea were new (DAILY.md step 4, "Claim the game, never the idea").
 - **Three to six chapters**, each with a reason to stay for the next one. The last one: the answer, then `playtoki.app` in one
   sentence, then a question for the comments. No "like and subscribe".
 - X post and reply: English, first person, at most 2 hashtags (`#indiedev`, `#gamedev`), the link only in the reply. Look at

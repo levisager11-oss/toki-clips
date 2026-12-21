@@ -26,7 +26,8 @@ the scheduled daily run, `LONG.md` for the weekly one, `RECORDING.md` is the con
   today's videos for the upload task, `claims` says which video a run is making right now
   (`src/claim.mjs`: two runs must never make the same one).
 - DeepSub is not filmed (the owner's decision, 2026-12-08).
-- Only true claims in scripts: what is visible in the footage or in the game's description.
+- Only true claims in scripts: what is visible in the footage or in the game's description. "I made" goes with what is
+  different in this game, never with a known idea alone (DAILY.md step 4; a viewer called the Sketchy title a lie, 20 Dec 2026).
 - The videos are told by the games' maker in the first person ("I made a game where..."), end on
   a question for the comments and have no end card: the gameplay runs to the last frame under
   the link panel. The owner chose this (2026-12-01); do not go back to a third-person host or a
