@@ -2792,6 +2792,86 @@
       "drive": "https://drive.google.com/file/d/1KQ3Lfg3pX4Ntgz8GyIeceUbRhYDkUDZE/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-21",
+      "slot": 1,
+      "game": "marble-yard",
+      "games": [
+        "marble-yard"
+      ],
+      "title": "Marble Yard",
+      "link": "https://playtoki.app/game/marble-yard",
+      "format": "three-reasons",
+      "round": null,
+      "scene": 1,
+      "shots": [
+        {
+          "game": "marble-yard",
+          "scene": 1,
+          "seed": 9154,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "marble-yard",
+          "scene": 2,
+          "seed": 9155,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "marble-yard",
+          "scene": 0,
+          "seed": 9156,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 9154,
+      "playbook_version": 14,
+      "experiments": [
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "A"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "B"
+        },
+        {
+          "id": "opening-idea-vs-moment",
+          "knob": "opening_line",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "12:30",
+      "hook": "I BUILD IT, THEY RACE IT",
+      "question": "Which marble would you race?",
+      "pinned_comment": "Glass, galaxy or gold: which marble would you send down the track first?",
+      "youtube_title": "I made a marble race where you build the track #Shorts",
+      "description": "Marbles swirl down a glass funnel, I lay a track piece by piece, then the marbles race down it to the finish. Stars unlock new marble looks like galaxy and gold.\n\nMarble Yard: everyone gets the same box of track pieces and two minutes to build, then the marbles race. Up to 8 friends in one room, or a sandbox with no clock. Free, no download.\n▶ Play: https://playtoki.app/game/marble-yard\n\n#marblerun #marblerace #browsergames #indiegame #Shorts",
+      "instagram_caption": "I build the track, then they race it 🏁\n\nIn Marble Yard you build a marble run piece by piece, then let the marbles go. Stars unlock galaxy, glass and gold marbles.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#marblerun #marblerace #browsergames #indiegame",
+      "voiceover": "[gasps] Look at them swirl down my funnel! [excited] I made a marble race where you build the track! [mischievously] Then they race down it! [impressed] Stars unlock galaxy and gold marbles. [curious] Which marble would you race? [excited] Marble Yard is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Bright upbeat toy-box pop instrumental for a marble race: marimba, glockenspiel, plucked bass, light claps, 126 bpm, an early lift at two seconds, clean ending, no vocals",
+      "music": "music-e946d0cce9d85bf29abd.mp3",
+      "length": 15.89,
+      "cost": {
+        "credits": 320,
+        "usd": 0.0519,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1RuulOxTZpUvgsrF7HBlIQh5qbNzVL1v2/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
