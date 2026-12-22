@@ -615,7 +615,7 @@
       "title": "Thaw",
       "repo": "levisager11-oss/Thaw",
       "dir": "Thaw",
-      "ref": "claude/recording-mode",
+      "ref": "main",
       "build": [
         "npm ci --no-audit --no-fund",
         "npx vite build"
