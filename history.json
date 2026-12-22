@@ -3004,6 +3004,81 @@
       "drive": "https://drive.google.com/file/d/19MjnQmCCInPvf6EhAfZofnBlecbaoQXh/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-22",
+      "slot": 2,
+      "game": "bankroll",
+      "games": [
+        "bankroll"
+      ],
+      "title": "Bankroll",
+      "link": "https://playtoki.app/game/bankroll",
+      "format": "best-moments",
+      "round": null,
+      "scene": 3,
+      "shots": [
+        {
+          "game": "bankroll",
+          "scene": 3,
+          "seed": 9400,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "bankroll",
+          "scene": 0,
+          "seed": 9401,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "bankroll",
+          "scene": 1,
+          "seed": 9402,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 9400,
+      "playbook_version": 15,
+      "experiments": [
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "A"
+        },
+        {
+          "id": "opening-idea-vs-moment",
+          "knob": "opening_line",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "I MADE A 3D BOARD GAME",
+      "question": "Which street would you buy first?",
+      "pinned_comment": "Which street would you buy first: cheap Pipe Lane for $70 or Glass Tower Way for $330?",
+      "youtube_title": "I made a board game on a 3D wooden table #Shorts",
+      "description": "The dice fly across a 3D board on a wooden table, the pieces hop along and the streets get bought: Glass Tower Way, Harbor Ferry, Studio Yard.\n\nBankroll is my 3D board game: buy streets, build shops and towers and outplay your rivals, against computers or with up to 8 friends online. Free, no download.\n▶ Play: https://playtoki.app/game/bankroll\n\n#boardgame #3dgame #browsergames #indiegame #Shorts",
+      "instagram_caption": "I made a board game on a 3D wooden table 🎲\n\nRoll the dice, hop along the city board and buy the streets. Play against computers or with up to 8 friends online.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#boardgame #3dgame #browsergames #indiegame",
+      "voiceover": "[excited] Here go the dice! I made a board game on a 3D wooden table. Roll the dice, hop along, buy the street. [curious] Which street would you buy first? [excited] Bankroll is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Warm jazzy funk instrumental for a cosy game night around a board: upright bass, brushed drums, cheeky piano stabs, light finger snaps, 108 bpm, playful and scheming, a small lift at four seconds, clean ending, no vocals",
+      "music": "music-f5759dc1aea2d0ffd7ce.mp3",
+      "length": 15,
+      "cost": {
+        "credits": 276,
+        "usd": 0.0448,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/1o1m7UHwp4_U3HVhZXIHRC8lsUw6w-was/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
