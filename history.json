@@ -2930,6 +2930,80 @@
       "problems": [
         "15.0 s long, just under the playbook target of 16-21 s (fast-forward plays the 24 s recording at x6 to the voice length)."
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "slot": 1,
+      "game": "hub",
+      "games": [
+        "hub"
+      ],
+      "title": "Hub",
+      "link": "https://playtoki.app/game/hub",
+      "format": "hook-voiceover",
+      "round": null,
+      "scene": 2,
+      "shots": [
+        {
+          "game": "hub",
+          "scene": 2,
+          "seed": 76297,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "hub",
+          "scene": 0,
+          "seed": 76298,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 76297,
+      "playbook_version": 15,
+      "experiments": [
+        {
+          "id": "length-short-vs-mid",
+          "knob": "length",
+          "arm": "B"
+        },
+        {
+          "id": "slot1-evening-vs-midday",
+          "knob": "publish_time",
+          "arm": "A"
+        },
+        {
+          "id": "opening-idea-vs-moment",
+          "knob": "opening_line",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "17:30",
+      "showpiece_off": "drawing kit missing (film/requirements.txt)",
+      "hook": "EVERY DOT IS A PASSENGER",
+      "question": "Where would your first flight go?",
+      "pinned_comment": "Where would your first flight from this airport go? Tell me the city ✈️",
+      "youtube_title": "I made an airport where every dot is a passenger #Shorts",
+      "description": "A plane lands, taxis to the terminal, and the tiny passengers inside queue, shop and walk out to board.\n\nHub is an airport builder where you lay out runways and a terminal and watch every passenger walk through it. Free, no download.\n▶ Play: https://playtoki.app/game/hub\n\n#airport #tycoon #browsergames #indiegame #Shorts",
+      "instagram_caption": "Every tiny dot in my airport is a passenger ✈️\n\nA plane lands, taxis to the terminal and the people inside queue, shop and board. I built the whole thing as a browser game.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#airport #tycoon #browsergames #indiegame",
+      "voiceover": "[excited] I made an airport game where every tiny dot is a passenger! [curious] Watch this plane touch down on my runway... rolls off and taxis all the way to the terminal, where tiny people queue up, shop, and then walk out to board their plane. [curious] So where would your first flight go? [excited] Hub is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Calm cinematic chill electronic, ambient house with soft pads, gentle pulsing synth bass, light plucked mallets and airy piano, 112 bpm, a soft lift at three seconds, room for a voice, clean ending, no vocals",
+      "music": "music-772ad0a3d0588484821c.mp3",
+      "length": 19.57,
+      "cost": {
+        "credits": 391,
+        "usd": 0.0634,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/19MjnQmCCInPvf6EhAfZofnBlecbaoQXh/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
