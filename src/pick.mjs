@@ -30,7 +30,7 @@ import { args, games as allGames, log, readJson, writeJson, ROOT } from './util.
 import { FORMATS } from './formats.mjs';
 import { loadPlaybook, assignArms, publishTime } from './playbook.mjs';
 import { drawCard } from './ideas.mjs';
-import { canFilm } from './showpiece.mjs';
+import { canFilm, waitForKit } from './showpiece.mjs';
 import { active, claim, myClaim, readClaims } from './claim.mjs';
 
 const DAY = 86400000;
@@ -135,8 +135,14 @@ export function pick({ date = today(), game: forceGame, format: forceFormat, ski
   return finish({ pb, history, date, slot, format: f, seed, idea, games: [g, ...cast], shoot, round: thisRound, timescale: F.timescale, why: `${g.title} (weight ${weight(g).toFixed(2)}, shown ${lastShown(g) ? 'last on ' + lastShown(g) : 'never'}${overdue.some((x) => x.slug === g.slug) ? ', overdue' : ''}), format ${f} (weight ${fw(f)}, video before: ${yesterday?.format ?? 'none'})` });
 }
 
+/** Is there a long video with this game's link in its description? (The upload task links the Short to it.) */
+export const hasLongVideo = (slug, long = readJson(path.join(ROOT, 'long.json'), { videos: [] })) => long.videos.some((v) => (v.games ?? []).includes(slug));
+
 function finish(p) {
-  const experiments = assignArms(p.pb, { date: p.date, slot: p.slot, format: p.format, history: p.history }).filter((e) => !FORMATS[p.format].knobs || FORMATS[p.format].knobs.includes(e.knob));
+  const experiments = assignArms(p.pb, { date: p.date, slot: p.slot, format: p.format, history: p.history })
+    .filter((e) => !FORMATS[p.format].knobs || FORMATS[p.format].knobs.includes(e.knob))
+    // "Tap the video below" is only true when that video has this game's link.
+    .filter((e) => e.params?.cta !== 'link' || p.format === 'montage' || hasLongVideo(p.games[0].slug));
   const lengthArm = experiments.find((e) => e.params?.seconds);
   const plan = {
     date: p.date, slot: p.slot, format: p.format, seed: p.seed, round: p.round, timescale: p.timescale, why: p.why,
@@ -151,6 +157,7 @@ function finish(p) {
     experiments,
     ...(p.idea ? { idea: p.idea } : {}),
     publish: publishTime(p.pb, p.slot, experiments),
+    cta: experiments.find((e) => e.params?.cta)?.params.cta ?? 'site',
     games: p.games.map((g) => ({ slug: g.slug, title: g.title, url: `https://playtoki.app/game/${g.slug}`, description: g.description, mood: g.mood, music: g.music, fit: g.record?.fit, video: g.video, ...(g.by ? { by: g.by } : {}) })),
     shoot: p.shoot,
   };
@@ -176,6 +183,12 @@ if (process.argv[1] && path.basename(process.argv[1]) === 'pick.mjs') {
     const read = live ? readClaims() : { claims: [], ok: false };
     const others = active(read.claims, { date, history, mine: myClaim() });
     if (done.length + others.length >= perDay && !a.again) { log(`nothing to do: ${done.length} of ${perDay} done, being made by another run right now: ${others.map((c) => `video ${c.slot} (${c.games[0]}, ${c.format}, since ${c.at.slice(11, 16)} UTC)`).join('; ')}`); process.exit(3); }
+    // A showpiece needs the drawing kit, which setup.sh installs in the background: wait for it only when one is due.
+    if (live && !a['no-showpiece'] && !late && !canFilm()) {
+      let due = a.format === 'showpiece';
+      try { due ||= !a.format && pick({ date, game: a.game, skip, claims: others, history, showpiece: true }).format === 'showpiece'; } catch { /* no showpiece possible */ }
+      if (due) waitForKit();
+    }
     const off = a['no-showpiece'] ? '--no-showpiece' : late ? `after ${SHOWPIECE_UNTIL}` : !canFilm() ? 'drawing kit missing (film/requirements.txt)' : null;
     plan = pick({ date, game: a.game, format: a.format, skip, claims: others, history, showpiece: !off });
     // When the rules would have made a showpiece, say why this one is not (history.json keeps it).

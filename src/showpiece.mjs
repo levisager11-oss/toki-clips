@@ -14,8 +14,34 @@ import { normalise } from './produce.mjs';
 
 const CONFIG = readJson(path.join(ROOT, 'config.json'));
 const py = (argv, cwd) => { const r = spawnSync('python3', argv, { cwd, encoding: 'utf8', maxBuffer: 64 << 20 }); if (r.status) throw new Error((r.stderr || r.stdout || 'python failed').split('\n').filter((l) => !/Fontconfig/.test(l)).slice(-12).join('\n')); return r.stdout; };
-/** Can this machine draw them? (setup.sh installs film/requirements.txt) */
+/** Can this machine draw them? (film/install-kit.sh installs film/requirements.txt, setup.sh starts it) */
 export const canFilm = () => spawnSync('python3', ['-c', 'import skia, cv2, numpy, scipy.signal'], { stdio: 'ignore' }).status === 0;
+
+const KIT_STATE = '/tmp/toki-kit.state';
+/** 'ready', 'installing' or 'missing' (never started, or it gave up). */
+function kitState() {
+  if (canFilm()) return 'ready';
+  const [what, pid] = (fs.existsSync(KIT_STATE) ? fs.readFileSync(KIT_STATE, 'utf8') : '').trim().split(' ');
+  try { if (what === 'installing') { process.kill(+pid, 0); return 'installing'; } } catch { /* that process is gone */ }
+  return 'missing';
+}
+const startKit = () => { spawn('bash', [path.join(ROOT, 'film', 'install-kit.sh')], { detached: true, stdio: 'ignore' }).unref(); spawnSync('sleep', ['2']); };
+
+/**
+ * Waits for the drawing kit: about 100 MB, which can take many minutes on a slow line. An install that
+ * stopped is started again once. True when the kit is there.
+ */
+export function waitForKit(seconds = 540, { state = kitState, start = startKit, sleep = (s) => spawnSync('sleep', [String(s)]), say = log } = {}) {
+  let restarted = false, told = false;
+  for (let waited = 0; ; waited += 5) {
+    const now = state();
+    if (now === 'ready') return true;
+    if (now === 'missing') { if (restarted) return false; restarted = true; start(); }
+    if (waited >= seconds) return false;
+    if (!told) { told = true; say(`waiting for the drawing kit (up to ${Math.round(seconds / 60)} min)`); }
+    sleep(5);
+  }
+}
 const MUSIC_SECONDS = 24; // longer than the film, so it can be cut to the story (sound.json -> music)
 
 export async function music(runDir, file = null) {
@@ -40,7 +66,7 @@ export function before(runDir) {
   const film = path.join(runDir, 'film.py');
   if (!fs.existsSync(film)) return ['film.py is missing'];
   const bad = originality(script.idea, script.lines, { source: fs.readFileSync(film, 'utf8'), date: plan.date });
-  for (const k of ['youtube_title', 'description', 'instagram_caption', 'pinned_comment']) if (!script[k]) bad.push(`script.json has no ${k}`);
+  for (const k of ['youtube_title', 'description', 'pinned_comment']) if (!script[k]) bad.push(`script.json has no ${k}`);
   if (/(?<!\.)\brandom\.\w+\(|np\.random\.(?!RandomState\(\d|default_rng\(\d)|time\.time|datetime/.test(fs.readFileSync(film, 'utf8'))) bad.push('film.py uses unseeded random numbers or the clock: use K.rnd() or np.random.default_rng(1), every frame must depend on f alone');
   return bad;
 }

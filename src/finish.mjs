@@ -22,7 +22,7 @@ function record(runDir, extra = {}) {
   const up = readJson(path.join(runDir, 'upload-result.json'), {});
   const problems = [...(produced.problems ?? []), ...(script.problems ?? []), ...(extra.problems ?? [])];
   for (const c of plan.clips ?? []) if (!c.ok) problems.push(`recording ${c.game} scene ${c.scene}: ${c.error}`);
-  if (qa && !qa.ok) problems.push(...qa.checks.filter((c) => !c.ok).map((c) => `check failed: ${c.name} (${c.detail})`));
+  if (qa && !qa.ok) problems.push(...qa.checks.filter((c) => !c.ok && !c.advice).map((c) => `check failed: ${c.name} (${c.detail})`));
   const game = plan.games[0];
   return {
     date: plan.date,
@@ -44,6 +44,7 @@ function record(runDir, extra = {}) {
     ...(extra.note ?? script.note ? { note: extra.note ?? script.note } : {}),
     ...(plan.format === 'showpiece' ? { idea: { ...script.idea, card: plan.idea?.id ?? null, lines: script.lines ?? [] } } : {}),
     hook: script.hook ?? script.lines?.[0] ?? null,
+    ...(props._opening ? { opening: { scene: props._opening.scene, at: props._opening.at, motion: props._opening.motion, hook_at: props._opening.hook_at } } : {}),
     question: script.question ?? null,
     pinned_comment: script.pinned_comment ?? null,
     youtube_title: script.youtube_title ?? null,
@@ -55,7 +56,7 @@ function record(runDir, extra = {}) {
     music: produced.music ?? null,
     length: props.duration ? +props.duration.toFixed(2) : null,
     cost: { credits: produced.credits ?? 0, usd: produced.usd ?? 0, paid: !!produced.paid },
-    qa: qa ? { ok: qa.ok, failed: qa.checks.filter((c) => !c.ok).map((c) => c.name), retries: script.retries ?? 0 } : null,
+    qa: qa ? { ok: qa.ok, failed: qa.checks.filter((c) => !c.ok && !c.advice).map((c) => c.name), retries: script.retries ?? 0 } : null,
     drive: up.video?.link ?? extra.uploaded ?? null,
     uploaded: up.via === 'apps-script' ? 'drive' : extra.uploaded ? 'drive (by hand)' : 'not uploaded',
     problems,

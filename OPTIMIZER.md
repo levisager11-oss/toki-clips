@@ -6,9 +6,9 @@ changes how the next videos are made and posted. Nobody is watching: decide, fin
 
 **The owner (Levi) decided on 2026-12-08:** the optimizer works fully on its own. It may change
 everything in `playbook.json` within the bounds of `src/playbook.mjs`, and the pipeline's own code
-in this repository, and push both to the branch `auto` without asking. Goal: **reach and
-subscribers** (views, stayed to watch, share watched, new subscribers); visitors on playtoki.app
-follow later. Games are weighted by performance, but every game keeps its turn
+in this repository, and push both to the branch `auto` without asking. **Goal since 2026-12-22 (his decision): two halves
+that count the same. Reach** (views, stayed to watch, share watched, new subscribers) **and visits to playtoki.app.** Until
+then visits came later; in 15-21 Dec about 3,700 views brought 1 visitor from YouTube. Instagram is paused since the same day. Games are weighted by performance, but every game keeps its turn
 (`games.maxGapDays`). He also freed: the video length, the publish times (any time 07:00-23:30),
 the number of videos a day (1-3, within the ElevenLabs budget) and the style of voice and music.
 
@@ -16,7 +16,7 @@ the number of videos a day (1-3, within the ElevenLabs budget) and the style of 
 
 - Only true claims about a game (what the footage or the game's description shows). The maker
   speaks in the first person. Every video ends on a question and the call to action with
-  `playtoki.app`. Toki logo + @playtokiapp on every frame. Text stays outside the YouTube /
+  `playtoki.app` (spoken or on the panel). Toki logo + @playtokiapp on every frame. Text stays outside the YouTube /
   Instagram interface areas (`src/qa.mjs`).
 - Only real gameplay footage, no generated pictures or video.
 - The budget: `config.json` → `budget` (USD 10 a month, ElevenLabs Starter credits) and the
@@ -88,8 +88,8 @@ a low `ret_3s` means the hook or the first shot, a big drop from `ret_3s` to `re
 middle drags. Use it to choose the next experiment and to understand a verdict (each experiment
 lists its arms' retention), not as the score. "Traffic to playtoki.app" shows how many visitors
 YouTube and X sent each day and YouTube visitors per 1,000 views (links under Shorts are dead: the way to the site is the Short's "related video", a long video whose
-description has links, see LONG.md and `long.json`): report it every day; it is the
-number the owner cares about most once reach grows. `score`
+description has links, see LONG.md and `long.json`): report it every day, with all visitors of the last 7 days against the 7 before; it is half
+of the goal. YouTube's app does not always say where a visitor came from, so a rise in all visitors counts too. `score`
 mixes percentile ranks, so 0.5 is average for this channel. `shrunk` pulls groups with few Shorts
 toward 0.5; trust `shrunk`, not `score`, for groups. One Short is an anecdote; 3 comparable ones
 are a hint; a clear pattern over 5+ is a finding. Views depend a lot on YouTube's test waves:
@@ -108,13 +108,20 @@ numbers behind it.
    - `no clear difference`: set `status` `"stopped"` with `"result"`, keep the simpler or
      cheaper arm as the default.
    - `collecting`: leave it alone. Never stop an experiment early because of one Short.
+   - **One of them is always about visits** (`"measure": "visits"`; `playbook.mjs check` insists on it). Visits are known per
+     day, not per video, so its arms take turns in blocks: `blockDays` (3-7), `minBlocks` (2 or more, per arm), `started`. The
+     report leaves out the first day of each block and decides by `VISITS`: visitors from YouTube first, then the views the
+     long videos gained. A visits winner is adopted only if its mean score is not clearly worse (more than 0.08 below).
+     `too few visitors to tell` ends it too: keep the default and test something bigger, not a finer wording. When it ends,
+     start the next one the same day.
    - At most 3 run at once, one per knob. When one ends, start the next from the ideas below or
      your own idea from the report. An experiment: `id`, `knob`, `question`, 2 (at most 3) `arms`
      with a concrete `instruction` the script writer can follow and/or `params` that code reads
      (`time` for knob `publish_time`, `seconds` for knob `length`), optional `formats` / `slots`
      filters, `minPerArm` (5; 4 when an arm costs a lot of days), `status: "running"`,
      `started` (tomorrow's date). Arms differ in exactly one thing.
-   - Knobs that code reads: `publish_time` (params.time, used by the upload task), `length`
+   - Knobs that code reads: `cta` (params.cta `site` or `link`: the panel names the address, or points at the video linked
+     under the Short; games without a long video always get `site`), `publish_time` (params.time, used by the upload task), `length`
      (params.seconds, goes into plan.json → playbook.seconds). Every other knob works through
      its `instruction` (the daily run follows it when writing the script). Knob `voice` is a
      block test, not per video: switch `playbook.json` → `voice` for 7+ days, compare with the
@@ -161,6 +168,14 @@ node src/playbook.mjs check && npm test
 Both must pass. If `check` fails, fix the playbook (never the bounds in `src/playbook.mjs`).
 
 ### Ideas for experiments (take the most promising one the data has not answered)
+
+About visits (one always runs):
+
+- The call to action: the address vs the linked video (running since 23 Dec 2026); then the wording that won, earlier in the video.
+- The pinned comment: the question alone vs "all games are linked in the video below" with the question.
+- The question at the end asks for something only playing answers ("How far do you get?") vs an opinion.
+
+About reach ("Movement in the opening second" in the report is new: use it once 8 Shorts have it):
 
 - Hook: first person vs result only vs a question; 2 lines vs 1; text size.
 - Opening: payoff first vs a 1-second tease of the build-up; the first spoken word (game idea vs reaction).

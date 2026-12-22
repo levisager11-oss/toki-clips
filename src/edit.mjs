@@ -12,6 +12,7 @@ export function qrFor(url) {
 }
 
 const MIN_LEN = 15, MAX_LEN = 25;
+export const OPENING = 1.2; // seconds of the best moment a fast-forward opens on
 
 /** Words with times from ElevenLabs' character alignment; audio tags like [excited] are skipped. */
 export function wordsFrom(alignment) {
@@ -147,6 +148,7 @@ const clampN = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
  *                   scene's footage (as printed on the contact sheet).
  * @param o.voice    { src, alignment, duration } or null (no voice: captions come from the beats)
  * @param o.game     { title, slug } or null for the montage
+ * @param o.cta      'link' sends the viewer to the linked video, anything else to the address
  */
 export function buildTimeline(o) {
   const F = FORMATS[o.format];
@@ -197,7 +199,9 @@ export function buildTimeline(o) {
 
   // Hook: on screen until the first beat is said (at least 1.3 s, at most 2.6 s).
   const hookEnd = o.script.hook ? Math.min(2.6, Math.max(1.3, B[0].end + 0.15)) : 0;
-  const hook = o.script.hook ? { text: o.script.hook, start: 0, end: +hookEnd.toFixed(3) } : null;
+  // "hook_at": "high" moves it up when the thing it talks about is low in the picture (not in a
+  // montage: the game's name is up there).
+  const hook = o.script.hook ? { text: o.script.hook, start: 0, end: +hookEnd.toFixed(3), ...(o.script.hook_at === 'high' && !F.label ? { pos: 'high' } : {}) } : null;
 
   // ---- takes: one per beat. The picture changes a moment before the line starts.
   const LEAD = 0.08, n = sb.length;
@@ -210,7 +214,10 @@ export function buildTimeline(o) {
   if (F.continuous) {
     // Fast-forward: the whole recording in one take, sped up (or, if it is short, slowed) to fit the video.
     const clip = clipOf(0) ?? o.clips[0];
-    takes.push({ k: 0, clip, start: 0, end: total, from: 0.2, speed: +Math.max(0.1, (clip.seconds - 0.5) / total).toFixed(3), jump: false });
+    // A run starts empty, and the first second decides. "opening": { "at": s } shows its best second first, then the run from the start.
+    const tease = typeof o.script.opening?.at === 'number' ? OPENING : 0;
+    if (tease) takes.push({ k: 0, clip, start: 0, end: tease, at: o.script.opening.at, from: +clampN(o.script.opening.at, 0.2, Math.max(0.2, clip.seconds - 0.2 - tease)).toFixed(3), speed: 1, jump: false });
+    takes.push({ k: 0, clip, start: tease, end: total, from: 0.2, speed: +Math.max(0.1, (clip.seconds - 0.5) / (total - tease)).toFixed(3), jump: !!tease });
   } else {
     const starts = sb.map((_, k) => (k === 0 ? 0 : k === n - 1 ? endStart : Math.max(0, B[k].start - LEAD)));
     for (let k = 0; k < n; k++) {
@@ -315,11 +322,13 @@ export function buildTimeline(o) {
   sfx.push({ src: 'sfx/chime.mp3', at: endStart + 0.08, vol: 0.45 });
   sfx.sort((a, b) => a.at - b.at);
 
-  const badge = F.badge ? F.badge({ ...o, timescale: Math.round((o.timescale ?? 1) * (segs[0].speed ?? 1)) }, total) : null;
+  const badge = F.badge ? F.badge({ ...o, timescale: Math.round((o.timescale ?? 1) * (segs.at(-1).speed ?? 1)) }, total) : null;
   const end = o.game
     ? { start: endStart, title: o.game.title, url: `playtoki.app/game/${o.game.slug}`, line1: `Play ${o.game.title} free`, line2: 'playtoki.app' }
     : { start: endStart, title: 'Toki', url: 'playtoki.app', line1: 'All free on', line2: 'playtoki.app' };
   end.qr = qrFor(`https://${end.url}`);
+  // plan.json -> cta "link" (an experiment): the panel points at the linked video under the Short, the only thing there a viewer can tap.
+  if (o.cta === 'link') { end.line1 = 'Tap the video below'; end.link = true; }
 
   return {
     fps, duration: total, segs, caps, cards, hook, ask, badge, end,

@@ -20,11 +20,18 @@ the scheduled daily run, `LONG.md` for the weekly one, `RECORDING.md` is the con
   `playbook.json` (game and format weights, videos per day, publish times, length, script and
   music rules, experiments) and, when needed, the pipeline's code, on its own (the owner decided
   this on 2026-12-08). Bounds it cannot cross are in `src/playbook.mjs` → `BOUNDS` and `check()`;
-  do not loosen them without the owner. Its goal: reach and subscribers.
+  do not loosen them without the owner. Its goal: reach (views, subscribers) and visits to
+  playtoki.app count the same (the owner's decision, 2026-12-22), so one experiment is always about visits.
 - Branches: `main` is the owner's baseline, `auto` the live branch (daily runs check it out and
   push `history.json` there; the optimizer merges `main` into it every day), `outbox` holds only
   today's videos for the upload task, `claims` says which video a run is making right now
   (`src/claim.mjs`: two runs must never make the same one).
+- **The opening second** is chosen from three (`src/opening.mjs`, DAILY.md "The opening second"), and `produce` refuses one that is
+  nearly still while the footage has livelier ones. In `qa.json`, `advice` marks checks that never fail a video: `ok: false`
+  keeps a finished video off YouTube, so only put something there that must not be published.
+- Instagram is paused (the owner's decision, 2026-12-22). The safe areas in `src/qa.mjs` still cover Reels: keep them.
+- The drawing kit (`film/requirements.txt`) installs in the background (`film/install-kit.sh`); code that needs it calls
+  `waitForKit()`. Installed inside `setup.sh` it most likely ran into the command timeout: showpieces were left out silently.
 - DeepSub is not filmed (the owner's decision, 2026-12-08).
 - Only true claims in scripts: what is visible in the footage or in the game's description. "I made" goes with what is
   different in this game, never with a known idea alone (DAILY.md step 4; a viewer called the Sketchy title a lie, 20 Dec 2026).

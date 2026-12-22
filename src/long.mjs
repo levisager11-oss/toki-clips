@@ -19,7 +19,7 @@ import { budgetState } from './budget.mjs';
 import { speak, compose, ledger, transcribe, MUSIC_CREDITS_PER_SECOND } from './eleven.mjs';
 import { normalise } from './produce.mjs';
 import { loadPlaybook } from './playbook.mjs';
-import { flashes } from './showpiece.mjs';
+import { flashes, waitForKit } from './showpiece.mjs';
 
 const CONFIG = readJson(path.join(ROOT, 'config.json'));
 const LOG = path.join(ROOT, 'long.json');
@@ -91,6 +91,7 @@ export function description(script, tl, gs) {
 function pick(a) {
   const date = a.date ?? zurich(), videos = past(), last = videos.at(-1);
   if (last && !a.again && (Date.parse(date) - Date.parse(last.date)) / 864e5 < 5) { log(`the last long video is from ${last.date}: nothing to do this week`); process.exit(3); }
+  if (!waitForKit()) log('the drawing kit is still missing (/tmp/toki-kit.log): try `bash film/install-kit.sh` again before "make"');
   const cards = readJson(path.join(ROOT, 'film', 'episodes.json')).cards, n = Math.floor(Date.parse(date) / (7 * 864e5));
   const card = a.card ? cards.find((c) => c.id === a.card) : drawCard(videos, cards, n), dir = path.join(ROOT, 'runs', `long-${date}`);
   const here = allGames().filter((g) => g.enabled !== false && fs.existsSync(g.path));

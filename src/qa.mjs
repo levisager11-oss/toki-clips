@@ -8,6 +8,8 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { args, log, readJson, writeJson } from './util.mjs';
 import { transcribe } from './eleven.mjs';
 import { before, textChecks, flashes } from './showpiece.mjs';
+import { motion } from './shoot.mjs';
+import { CALM, liveliness } from './opening.mjs';
 
 const ff = (argv) => spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...argv], { encoding: 'utf8', maxBuffer: 64 << 20 }).stderr ?? '';
 const probe = (file) => JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', file]).toString());
@@ -95,6 +97,8 @@ export async function qa(runDir, { stt = true } = {}) {
   const produced = readJson(path.join(runDir, 'produce.json'), {});
   const checks = [];
   const check = (name, ok, detail) => { checks.push({ name, ok: !!ok, detail }); };
+  // Advice: worth a retry, but it never keeps a finished video off YouTube (qa.ok false does).
+  const advise = (name, ok, detail) => { checks.push({ name, ok: !!ok, advice: true, detail }); };
 
   const p = probe(file);
   const v = p.streams.find((s) => s.codec_type === 'video'), a = p.streams.find((s) => s.codec_type === 'audio');
@@ -149,7 +153,7 @@ export async function qa(runDir, { stt = true } = {}) {
   }
 
   // Captions and other text inside the safe zones (from the layout in Clip.tsx).
-  const textBoxes = [{ name: 'call to action panel', x: 60, y: 1075, w: 840, h: 360 }, { name: 'captions', x: 90, y: 1250, w: 820, h: 170 }, { name: 'hook', x: 70, y: 1090, w: 840, h: 330 }, { name: 'watermark', x: 44, y: 196, w: 360, h: 80 }, { name: 'reason cards, question, game name', x: 44, y: 300, w: 876, h: 330 }];
+  const textBoxes = [{ name: 'call to action panel', x: 60, y: 1075, w: 840, h: 360 }, { name: 'captions', x: 90, y: 1250, w: 820, h: 170 }, { name: 'hook', x: 70, y: 1090, w: 840, h: 330 }, { name: 'hook, high', x: 70, y: 300, w: 840, h: 330 }, { name: 'watermark', x: 44, y: 196, w: 360, h: 80 }, { name: 'reason cards, question, game name', x: 44, y: 300, w: 876, h: 330 }];
   const hits = textBoxes.filter((b) => UNSAFE.some((z) => b.x < z.x + z.w && b.x + b.w > z.x && b.y < z.y + z.h && b.y + b.h > z.y));
   check('text boxes inside the safe zones', !hits.length, hits.length ? hits.map((h) => h.name).join(', ') : 'captions 1250-1420 px, hook 1090-1420 px, panel 1075-1435 px, cards 300-630 px, watermark top left at 196 px');
   check('hook in the first 2 s', props.hook ? props.hook.start < 0.2 && props.hook.end <= 2.7 : props.caps[0]?.start < 1.5, props.hook ? `"${props.hook.text}" 0-${props.hook.end}s` : 'no hook text');
@@ -157,6 +161,10 @@ export async function qa(runDir, { stt = true } = {}) {
     const h = props.hook.text.split('\n').map((l) => l.trim()).filter(Boolean).join(' ');
     check('hook short (26 letters or fewer)', h.length <= 26, `"${h}" (${h.length})`);
   }
+  // The first second on the finished picture, and whether it was a choice (src/opening.mjs).
+  const lively = liveliness(motion(file), 0), op = props._opening;
+  advise('the first second is alive', lively >= CALM || op?.ok, `moves ${lively} (near-still under ${CALM})${op?.at != null ? `, footage from ${op.at} s: ${op.motion}, the lively parts: ${op.best}` : ''}`);
+  advise('three openings compared', readJson(path.join(runDir, 'openings.json'), []).length >= 3, 'node src/opening.mjs, then look/openings.jpg');
   check('first shot starts sharp (no transition)', !props.segs[0]?.trans || props.segs[0].trans === 'cut', `first shot: ${props.segs[0]?.trans ?? 'cut'} from ${props.segs[0]?.from}s`);
   // A transition may never show the background: only these keep the picture on its edges.
   const odd = props.segs.filter((s) => s.trans && !['cut', 'zoom', 'flash'].includes(s.trans));
@@ -187,11 +195,11 @@ export async function qa(runDir, { stt = true } = {}) {
   // Audio picture: the waveform of the mix.
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', file, '-filter_complex', 'showwavespic=s=1200x200:split_channels=0:colors=white', '-frames:v', '1', path.join(runDir, 'qa', 'wave.png')]);
 
-  const ok = checks.every((c) => c.ok);
+  const ok = checks.every((c) => c.ok || c.advice);
   const report = { ok, checks, heard, sheets: sheets.map((s) => path.relative(runDir, s)), wave: 'qa/wave.png' };
   writeJson(path.join(runDir, 'qa.json'), report);
-  for (const c of checks) log(`${c.ok ? 'ok  ' : 'FAIL'} ${c.name}: ${c.detail ?? ''}`);
-  log(ok ? 'all checks passed' : `${checks.filter((c) => !c.ok).length} checks failed`);
+  for (const c of checks) log(`${c.ok ? 'ok  ' : c.advice ? 'WEAK' : 'FAIL'} ${c.name}: ${c.detail ?? ''}`);
+  log(ok ? 'all checks passed' : `${checks.filter((c) => !c.ok && !c.advice).length} checks failed`);
   return report;
 }
 

@@ -1,7 +1,7 @@
 {
-  "version": 15,
+  "version": 16,
   "updated": "2026-12-22",
-  "goal": "reach+subs",
+  "goal": "reach+subs+visits",
   "score": {
     "weights": {
       "views": 0.35,
@@ -145,8 +145,10 @@
         1
       ],
       "minPerArm": 5,
-      "status": "running",
-      "started": "2026-12-09"
+      "status": "stopped",
+      "started": "2026-12-09",
+      "ended": "2026-12-22",
+      "result": "Ended early on the owner's wish to make room for a test about site visits. Level so far: 17:30 0.44 vs 12:30 0.432 (n 6 each), P(best) 54 / 46 %. 17:30 stays."
     },
     {
       "id": "opening-idea-vs-moment",
@@ -171,6 +173,33 @@
       "minPerArm": 5,
       "status": "running",
       "started": "2026-12-22"
+    },
+    {
+      "id": "cta-address-vs-linked-video",
+      "knob": "cta",
+      "measure": "visits",
+      "question": "Do more viewers reach playtoki.app when the last line sends them to the linked video (the only thing under a Short they can tap) instead of naming the address?",
+      "arms": {
+        "A": {
+          "label": "the address",
+          "instruction": "Call to action as usual: one short sentence with the game's name and playtoki.app, e.g. '[excited] Hub is free on playtoki.app!'.",
+          "params": {
+            "cta": "site"
+          }
+        },
+        "B": {
+          "label": "the linked video",
+          "instruction": "The last beat sends the viewer to the video linked under the Short, whose description has this game's link, e.g. '[excited] Tap the video below, the link to play Hub is right there!'. Do not say playtoki.app in it: the panel shows the address. Everything else as usual.",
+          "params": {
+            "cta": "link"
+          }
+        }
+      },
+      "blockDays": 4,
+      "minBlocks": 3,
+      "minPerArm": 5,
+      "status": "running",
+      "started": "2026-12-23"
     }
   ],
   "findings": [

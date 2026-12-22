@@ -4,9 +4,10 @@ set -euo pipefail
 cd "$(dirname "$0")"
 npm ci --no-audit --no-fund >/dev/null
 command -v ffmpeg >/dev/null || (apt-get update -qq && apt-get install -y -qq ffmpeg >/dev/null)
-# The drawing kit of the showpieces (SHOWPIECE.md). Without it they are left out, the rest works.
-python3 -c "import skia, cv2, numpy, scipy.signal" 2>/dev/null || pip install -q --break-system-packages -r film/requirements.txt >/dev/null 2>&1 || true
-python3 -c "import skia, cv2, numpy, scipy.signal" 2>/dev/null && echo "Showpieces: ready" || echo "Showpieces: the drawing kit could not be installed, pick leaves them out"
+# The drawing kit of the showpieces and the long video installs in the background (it can take many
+# minutes); src/pick.mjs and src/long.mjs wait for it when they need it. Log: /tmp/toki-kit.log
+if python3 -c "import skia, cv2, numpy, scipy.signal" 2>/dev/null; then echo "Drawing kit: ready"
+else setsid nohup bash film/install-kit.sh >/tmp/toki-kit.log 2>&1 < /dev/null & echo "Drawing kit: installing in the background"; fi
 node -e "require('playwright')" 2>/dev/null || { echo "Playwright is missing (it comes with the cloud image)"; exit 1; }
 node --input-type=module -e "
 import fs from 'node:fs';

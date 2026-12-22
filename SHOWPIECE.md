@@ -59,7 +59,6 @@ Write `runs/<date>/script.json`:
   "music_mood": "upbeat",
   "youtube_title": "First person, under 70 letters, #Shorts",
   "description": "...https://playtoki.app/game/<lead>...",
-  "instagram_caption": "... link in bio ...",
   "pinned_comment": "A question a viewer can answer in a few words, and playtoki.app"
 }
 ```

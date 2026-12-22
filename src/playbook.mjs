@@ -10,7 +10,7 @@ import { FORMATS } from './formats.mjs';
 
 export const DEFAULTS = {
   version: 0,
-  goal: 'reach+subs',
+  goal: 'reach+subs+visits',
   videosPerDay: 2,
   schedule: { slots: { 1: '17:30', 2: '20:00', 3: '12:30' } },
   length: { seconds: [15, 25] },
@@ -22,7 +22,7 @@ export const DEFAULTS = {
   experiments: [],
 };
 
-// Bounds the optimizer may not cross (the owner's decisions, 2026-12-08).
+// Bounds the optimizer may not cross (the owner's decisions, 2026-12-08 and 2026-12-22).
 export const BOUNDS = {
   videosPerDay: [1, 3],
   time: ['07:00', '23:30'],
@@ -32,6 +32,7 @@ export const BOUNDS = {
   maxGapDays: [7, 21],
   cooldownDays: [1, 10],
   runningExperiments: 3,
+  blockDays: [3, 7],
   rules: 20,
   ruleLength: 320,
 };
@@ -98,6 +99,8 @@ export function check(pb, { history = readJson(path.join(ROOT, 'history.json'), 
   }
   const running = (pb.experiments ?? []).filter((e) => e.status === 'running');
   if (running.length > BOUNDS.runningExperiments) bad.push(`more than ${BOUNDS.runningExperiments} experiments running`);
+  // Reach and visits to playtoki.app count the same (the owner's decision, 2026-12-22): one test is always about visits.
+  if (/visits/.test(pb.goal ?? '') && pb.experiments?.length && !running.some((e) => e.measure === 'visits')) bad.push('no running experiment with "measure": "visits": one of the running experiments is always about getting viewers to playtoki.app (OPTIMIZER.md, Experiments)');
   const knobs = new Set();
   for (const e of pb.experiments ?? []) {
     if (!e.id || !e.knob || !e.arms) { bad.push(`experiment ${e.id ?? '?'}: needs id, knob, arms`); continue; }
@@ -107,6 +110,8 @@ export function check(pb, { history = readJson(path.join(ROOT, 'history.json'), 
       if (knobs.has(e.knob)) bad.push(`two running experiments on knob ${e.knob}`);
       knobs.add(e.knob);
       if (!(e.minPerArm >= 3)) bad.push(`experiment ${e.id}: minPerArm at least 3`);
+      // Visits are only known per day, not per video, so the arms take turns in blocks of days.
+      if (e.measure === 'visits' && !(e.blockDays >= BOUNDS.blockDays[0] && e.blockDays <= BOUNDS.blockDays[1] && e.minBlocks >= 2 && /^\d{4}-\d\d-\d\d$/.test(e.started ?? ''))) bad.push(`experiment ${e.id}: a visits experiment needs blockDays ${BOUNDS.blockDays.join('-')}, minBlocks of 2 or more and started`);
       for (const [a, arm] of Object.entries(e.arms)) {
         if (!arm.instruction && !arm.params) bad.push(`experiment ${e.id} arm ${a}: instruction or params`);
         const t = arm.params?.time;
@@ -119,16 +124,28 @@ export function check(pb, { history = readJson(path.join(ROOT, 'history.json'), 
   return bad;
 }
 
+/** Which arm a block experiment (blockDays) shows on a date, or null before it starts. */
+export function blockArm(e, date) {
+  const day = Math.round((Date.parse(date) - Date.parse(e.started)) / 86400000), arms = Object.keys(e.arms);
+  return day < 0 ? null : { arm: arms[Math.floor(day / e.blockDays) % arms.length], block: Math.floor(day / e.blockDays), dayOfBlock: day % e.blockDays };
+}
+
 /**
  * The experiment arms for one new video. Arms are drawn at random (seeded by date, slot and
  * experiment), but an arm that is 2 or more videos behind is chosen, so the arms stay balanced
- * without lining up with the slot of the day.
+ * without lining up with the slot of the day. An experiment with blockDays shows one arm for that
+ * many days, then the next.
  */
 export function assignArms(pb, { date, slot, format, history }) {
   const out = [];
   for (const e of (pb.experiments ?? []).filter((x) => x.status === 'running')) {
     if (e.formats && !e.formats.includes(format)) continue;
     if (e.slots && !e.slots.includes(slot)) continue;
+    if (e.blockDays) {
+      const b = blockArm(e, date);
+      if (b) out.push({ id: e.id, knob: e.knob, arm: b.arm, label: e.arms[b.arm].label ?? b.arm, instruction: e.arms[b.arm].instruction ?? null, params: e.arms[b.arm].params ?? null });
+      continue;
+    }
     const arms = Object.keys(e.arms);
     const count = Object.fromEntries(arms.map((a) => [a, 0]));
     for (const v of history?.videos ?? []) for (const x of v.experiments ?? []) if (x.id === e.id && x.arm in count) count[x.arm]++;

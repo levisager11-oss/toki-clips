@@ -24,10 +24,10 @@ export type Card = { kind: 'reason'; n: number; text: string; start: number; end
 export type Props = {
   fps: number; duration: number;
   segs: Seg[]; caps: Cap[]; cards: Card[];
-  hook: { text: string; start: number; end: number } | null;
+  hook: { text: string; start: number; end: number; pos?: 'high' } | null;
   ask?: { text: string; start: number; end: number } | null;
   badge: { text: string; start: number; end: number } | null;
-  end: { start: number; title: string; url: string; line1: string; line2: string; games?: string[]; qr?: { url: string; size: number; d: string } };
+  end: { start: number; title: string; url: string; line1: string; line2: string; link?: boolean; games?: string[]; qr?: { url: string; size: number; d: string } };
   audio: { voPieces: { src: string; from: number; to: number; at: number }[]; music?: string; musicVol: number; duckVol: number; duck: [number, number][]; sfx: { src: string; at: number; vol: number }[] };
   watermark: boolean;
   look?: { captionBox?: boolean };
@@ -137,11 +137,12 @@ const Hook: React.FC<{ hook: NonNullable<Props['hook']>; t: number; fps: number 
   const out = interpolate(t, [hook.end - 0.15, hook.end], [1, 0], clamp);
   // Where the captions sit (they are hidden while the hook shows), so the gameplay above stays
   // free. One yellow card, two lines, as big as they fit: Grotesk 900 runs about 0.7 em per
-  // capital and a line (text + 68 px padding) has to fit in 840 px.
+  // capital and a line (text + 68 px padding) has to fit in 840 px. "high" puts it where the
+  // question comes later, for footage whose action is low in the picture.
   const lines = twoLines(hook.text.toUpperCase().split('\n').map((l) => l.trim()).filter(Boolean).join(' '));
   const size = Math.max(48, Math.min(100, Math.floor(770 / (0.7 * Math.max(...lines.map((l) => l.length))))));
   return (
-    <div style={{ position: 'absolute', left: 70, right: 170, top: 1090, height: 330, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: out, transform: `scale(${pop})` }}>
+    <div style={{ position: 'absolute', left: 70, right: 170, top: hook.pos === 'high' ? 300 : 1090, height: 330, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: out, transform: `scale(${pop})` }}>
       <div style={{ background: YELLOW, color: DARK, fontFamily: 'Grotesk', fontWeight: 900, fontSize: size, lineHeight: 1.08, padding: '22px 34px', borderRadius: 30, textAlign: 'center', boxShadow: '0 14px 40px rgba(0,0,0,0.4)' }}>
         {lines.map((l, i) => <div key={i} style={{ whiteSpace: 'nowrap' }}>{l}</div>)}
       </div>
@@ -222,6 +223,12 @@ const EndPanel: React.FC<{ end: Props['end']; t: number; fps: number }> = ({ end
           <div style={{ fontFamily: 'Grotesk', fontWeight: 900, fontSize: 58, color: DARK, background: YELLOW, padding: '10px 22px', borderRadius: 20, whiteSpace: 'nowrap', transform: `scale(${pulse})`, transformOrigin: qr ? '0% 50%' : '50% 50%', boxShadow: '0 12px 40px rgba(255,210,63,0.3)' }}>{end.line2}</div>
           {qr && <div style={{ fontFamily: 'Grotesk', fontWeight: 600, fontSize: 34, color: 'rgba(255,255,255,0.75)' }}>or scan to play</div>}
         </div>
+        {/* An arrow at the linked video, which YouTube shows right under this panel. */}
+        {end.link && (
+          <svg width={50} height={72} viewBox="0 0 64 92" style={{ position: 'absolute', right: 26, bottom: 24, transform: `translateY(${Math.sin(f / 6) * 7}px)` }}>
+            <path d="M32 6v74M8 56l24 26 24-26" fill="none" stroke={YELLOW} strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        )}
       </div>
     </>
   );

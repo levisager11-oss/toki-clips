@@ -11,6 +11,7 @@ import { buildTimeline, joinBeats } from './edit.mjs';
 import { FORMATS } from './formats.mjs';
 import { budgetState } from './budget.mjs';
 import { loadPlaybook } from './playbook.mjs';
+import { checkOpening } from './opening.mjs';
 
 const CONFIG = readJson(path.join(ROOT, 'config.json'));
 // The optimizer may switch the voice to another of config.json → voiceCandidates (playbook.json → voice).
@@ -61,6 +62,18 @@ export async function produce(runDir, { free = false } = {}) {
   const problems = [];
   const { text } = joinBeats(script.beats);
 
+  // Footage.
+  const clips = plan.clips.filter((c) => c.ok).map((c) => {
+    const info = readJson(path.join(runDir, c.src.replace(/\.mp4$/, '.json')));
+    const g = (plan.games ?? []).find((x) => x.slug === c.game) ?? {};
+    return { src: c.src, scene: c.scene, seconds: info.seconds, moments: info.moments, motion: info.motion, game: c.game, title: g.title ?? c.game, fit: c.fit ?? g.fit ?? 'cover', focusX: c.focusX ?? 0.5, captionBox: !!g.video?.captionBox };
+  });
+  if (!clips.length) throw new Error('no usable footage');
+  // The script may put the clips in a better order (best first).
+  if (script.clipOrder) clips.sort((a, b) => (script.clipOrder.indexOf(a.src) + 1 || 99) - (script.clipOrder.indexOf(b.src) + 1 || 99));
+  // Before anything is paid for: a video that opens on a near-still second is not made.
+  const opening = checkOpening(script, clips, plan.format);
+
   // Paid voice and music only while the month's budget allows it.
   const estimate = Math.ceil(text.length * 0.45) + Math.ceil(25 * MUSIC_CREDITS_PER_SECOND) + 20;
   const budget = await budgetState(estimate).catch((e) => ({ paid: false, why: 'could not read the ElevenLabs account: ' + e.message }));
@@ -78,18 +91,9 @@ export async function produce(runDir, { free = false } = {}) {
     log(`voice ${v.duration.toFixed(1)}s, ${v.credits} credits`);
   }
 
-  // Footage.
-  const clips = plan.clips.filter((c) => c.ok).map((c) => {
-    const info = readJson(path.join(runDir, c.src.replace(/\.mp4$/, '.json')));
-    const g = (plan.games ?? []).find((x) => x.slug === c.game) ?? {};
-    return { src: c.src, scene: c.scene, seconds: info.seconds, moments: info.moments, motion: info.motion, game: c.game, title: g.title ?? c.game, fit: c.fit ?? g.fit ?? 'cover', focusX: c.focusX ?? 0.5, captionBox: !!g.video?.captionBox };
-  });
-  if (!clips.length) throw new Error('no usable footage');
-  // The script may put the clips in a better order (best first).
-  if (script.clipOrder) clips.sort((a, b) => (script.clipOrder.indexOf(a.src) + 1 || 99) - (script.clipOrder.indexOf(b.src) + 1 || 99));
-
   const game = plan.format === 'montage' ? null : plan.games[0];
-  const props = buildTimeline({ format: plan.format, clips, script, voice, game, seed: plan.seed, fps: CONFIG.video.fps, timescale: plan.timescale });
+  const props = buildTimeline({ format: plan.format, clips, script, voice, game, seed: plan.seed, fps: CONFIG.video.fps, timescale: plan.timescale, cta: plan.cta });
+  props._opening = { ...opening, hook_at: props.hook?.pos ?? 'low' };
   log(`timeline ${props.duration.toFixed(2)}s, ${props.segs.length} shots, call to action at ${props.end.start.toFixed(2)}s`);
 
   // Music: exactly as long as the video.

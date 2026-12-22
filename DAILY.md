@@ -21,7 +21,8 @@ the best version you have, upload it, and write what went wrong into the problem
 bash setup.sh
 ```
 
-It installs the pipeline's packages and checks that the game repositories are next to this
+It starts the install of the showpieces' drawing kit in the background (that can take many minutes; `pick` waits for it
+when a showpiece is due), installs the pipeline's packages and checks that the game repositories are next to this
 folder. If a game's repository is missing, run `node src/prepare.mjs --clone-only` (clones the
 public ones, builds nothing). A game still listed as MISSING is private. Only if you have the add_repo tool:
 call it with the owner and name from its `repo` in `games.json` (read access is enough) and clone it next to
@@ -34,6 +35,9 @@ itself. Do not search for another way in and do not note a skip for them.
 node src/sync-history.mjs
 node src/pick.mjs
 ```
+
+Run `pick` with a command timeout of 10 minutes: on a day with a showpiece it may wait for the drawing kit. If it is cut off,
+run it again; nothing is claimed while it waits.
 
 `sync-history` first adds the videos that earlier runs recorded on other branches (when a run
 could not push to `main`), so the rotation knows today's first video and does not pick its game
@@ -83,11 +87,12 @@ three, then the end. What earns them is a small story the picture tells and the 
 points at: **something is about to happen, it happens, and the viewer is asked what they think.**
 A list of features is an advert, and adverts get swiped.
 
-Write `runs/<date>/script.json`:
+Write `runs/<date>/script.json` (Instagram is paused since 22 Dec 2026, the owner's decision: no caption for it):
 
 ```json
 {
   "hook": "I BUILT A MARBLE RACE GAME",
+  "openings": [{ "scene": 2, "at": 18.6 }, { "scene": 1, "at": 13.5 }, { "scene": 1, "at": 9.2 }],
   "question": "What would you build?",
   "beats": [
     { "say": "[excited] I made a marble race where you build the track!", "scene": 2, "at": 18.6 },
@@ -102,7 +107,6 @@ Write `runs/<date>/script.json`:
   "music_mood": "upbeat",
   "youtube_title": "I made a marble race where you build the track #Shorts",
   "description": "Two or three sentences of what the video shows.\n\n<Game> is ... Free, no download.\n▶ Play: https://playtoki.app/game/<slug>\n\n#tag #tag #browsergames #indiegame #Shorts",
-  "instagram_caption": "Hook line with one emoji\n\nTwo sentences.\n\n🎮 Play free on playtoki.app (link in bio)\n\n#tag #tag #browsergames #indiegame",
   "pinned_comment": "What would you build first: a loop, a jump or a giant funnel?"
 }
 ```
@@ -170,7 +174,7 @@ of step 6.
    swirl in the funnel, the grown town, the closest finish). Most viewers decide in the first
    second, and the first two Shorts lost 65-75% of them there. Never the empty start of a
    round, a menu or a loading screen. The line says in the first person what this is: "I made a
-   marble race where you build the track!"
+   marble race where you build the track!" Which second it is, is decided in "The opening second" below.
 2. **Hook** (on screen during beat 1): **at most 26 letters**, shown big on two lines. The same
    idea as beat 1, as a claim the first shot proves or a question it raises ("I BUILT A MARBLE
    RACE GAME", "THE CITY BUILDS ITSELF"). Never the game's name: nobody in the feed knows it
@@ -187,7 +191,31 @@ of step 6.
 5. **The call to action** (last beat, spoken while the link and the QR code slide in over the
    gameplay, which keeps running): one short sentence with the game's name and
    `playtoki.app`, e.g. `"[excited] <Game> is free on playtoki.app!"`; for the montage
-   `"[excited] They're all free on playtoki.app!"`. No "link in bio", no "subscribe".
+   `"[excited] They're all free on playtoki.app!"`. No "link in bio", no "subscribe". When `plan.json` → `cta` is
+   `"link"`, follow the instruction of that experiment instead: the line sends the viewer to the video linked under the
+   Short, and the panel does the same (the address stays on it).
+
+### The opening second
+
+Most viewers swipe in the first second, and "stayed to watch" is what goes with reach. The Hub Short of 22 Dec 2026 opened
+on three seconds in which hardly anything moved, with the hook on top of the passengers it was about. So the opening is
+chosen from three, for every video, before step 5:
+
+1. Put three different openings into `script.json` → `openings` (`scene`, `at`; for a montage `game`, `at`): from the contact
+   sheets and `plan.json` → `clips[].moments`, seconds in which something big happens at once. Different moments, not the
+   same one half a second later.
+2. `node src/opening.mjs --run runs/<date>` and look at `look/openings.jpg` with the Read tool: each row is one opening at
+   0, 0.3, 0.6 and 1 second, with the hook drawn where it will sit.
+3. Take the row a stranger without sound would stop for: something large is already happening in the first picture, it
+   clearly changes until the last one, and one look is enough to see what it is. A picture of small things on a large empty
+   ground loses, however pretty the game is.
+4. **The hook never covers what it talks about.** If it does, set `"hook_at": "high"` (the outline on the sheet shows the
+   place; not for a montage) or take another row. Nor may the hook name something the first second does not show.
+5. Write the choice into the first beat's `scene` and `at`. A **fast-forward** has no `at`: write `"opening": { "at": s }`; the
+   video then shows that second first (1.2 s) and runs from the start after it.
+
+`produce` refuses an opening that is nearly still when the footage has livelier seconds, before anything is paid for. If you
+are sure this one is stronger to look at, write why in `script.json` → `"opening_ok"`.
 
 ### The rest
 
@@ -199,7 +227,7 @@ of step 6.
 - **montage:** one beat per game in the order of `plan.json` → `shoot`, each about one short line,
   with `"game": "<slug>"` and `"at"`, so that game's best second is on screen while its line is
   spoken. The question asks which one they would play first.
-- **fast-forward:** the whole recording plays through once, so beats need no `"at"`. Read off
+- **fast-forward:** after its opening second the whole recording plays through once, so beats need no `"at"`. Read off
   the sheet what is on screen when each line is spoken and react to that.
 - **Music prompt:** instrumental only, the game's `mood` and `music` from `plan.json`, the energy
   of the format (best-moments: driving with an early lift; hook-voiceover: lighter, room for the
@@ -207,8 +235,7 @@ of step 6.
   instruments, tempo and "clean ending, no vocals". Never name real artists or songs.
 - **Post texts:** `youtube_title` (under 70 letters, ends with `#Shorts`, the hook idea in the
   first person with what is different in this game, the question if it fits, at most one emoji), `description` (what the video shows,
-  one line about the game, the game's link, 4-6 hashtags), `instagram_caption` (same idea, "link
-  in bio" instead of a link, since Instagram captions have no clickable links), `pinned_comment`
+  one line about the game, the game's link, 4-6 hashtags), `pinned_comment`
   (the question again, a little more concrete, for the owner to post and pin under the video:
   the first comment is the hardest one to get). Same truth rule as the voiceover.
 - Different from the last videos: look at the last 10 entries in `history.json` and do not repeat
@@ -234,7 +261,8 @@ node src/qa.mjs --run runs/<date>
 Then **look** at `runs/<date>/qa/frames.jpg`, `qa/safe-zones.jpg` and `qa/wave.png` with the
 Read tool and check, beyond what `qa.json` says:
 - the first frame is sharp and already shows the payoff (would you stop scrolling for it with
-  the sound off?), and the hook is big, readable and inside the frame;
+  the sound off?), and the hook is big, readable, inside the frame and not on top of what it talks about;
+- a line `WEAK` in the output of `qa` is advice (it does not fail the video): fix it if a retry is left;
 - **every frame shows what its caption says** (the frames are taken a moment after each cut):
   if the caption reads "through the hoop" and there is no hoop, fix that beat's `"at"`;
 - the story can be followed with the sound off: each shot leads to the next, nothing jumps back;

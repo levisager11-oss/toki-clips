@@ -2,6 +2,15 @@
 
 Newest first. One entry per optimizer run (OPTIMIZER.md step 4).
 
+## 2026-12-22, evening: changes by the owner (playbook v16)
+Not an optimizer run. The owner looked at the numbers and decided:
+- Goal: reach (views, subscribers) and visits to playtoki.app count the same. One experiment is always about visits; the first is cta-address-vs-linked-video (from 23 Dec, blocks of 4 days, 3 per arm, so until about 15 Jan).
+- To make room, slot1-evening-vs-midday ended early, level (0.44 vs 0.432, n 6 each). 17:30 stays.
+- Opening second: every video compares three (src/opening.mjs); produce refuses a near-still one; the hook may move up ("hook_at"); a fast-forward opens on its best second. This changes all videos from 23 Dec on, both arms of every experiment alike: compare Shorts before and after 23 Dec with care, and watch "Movement in the opening second" and stayed to watch.
+- Showpieces: none was made; on 22 Dec the recorded reason was that the drawing kit was missing, most likely because its download ran into the command timeout. It now installs in the background, and pick waits for it when one is due.
+- Instagram is paused.
+- The upload on 8 Dec as a cause of the fall in reach: looked at, no evidence (the optimizer and its experiments started the same day; Shorts with about 30 % stayed got 600-1,250 views before and 50-300 after). Nothing changed there.
+
 ## 2026-12-22 (playbook v15)
 Data: 40 Shorts scored, 2 still young (Sketchy 20 Dec 20:00 at 40 h, just under the limit: 97 views, stayed 23.5 %; Upshot 21 Dec 20:00 at 16 h: 83 views, 18.6 %); Marble Yard 21 Dec publishes today 12:30. Newest snapshot 2026-12-22 (dashboard refreshed 11:35 UTC), YouTube subscribers 22 (+1 in 7 days: 21 on 15 Dec), avg views of scored Shorts 15-21 Dec 292 (n 12; 8-14 Dec: 167, n 13). Newly scored: montage 20 Dec 0.355 (225 views, stayed 21.4 %, ret 101 / 20 / 3 %, the steepest drop of all Shorts), Coastr 19 Dec 0.359 (176 views, 18.3 %), Debtdrifter 19 Dec 0.349 (87 views, 18.5 %). YouTube sent 1 visitor to playtoki.app in 15-21 Dec (0.3 per 1,000 views), X 0. The long video of 19 Dec rose to 942 views, average view 50 of 125 s, 1 subscriber. Plan 2026-12-21 saved from Drive. Supabase plays saved (data/snapshots/2026-12-22/plays.csv, 308 rows).
 Changes: game weights to the suggestion: debtdrifter 1.24→1.14 (half-way to the suggested 1.05: shrunk 0.546→0.511, now n 3, after 19 Dec 0.349), coastr 0.84→0.66 (rest of yesterday's half step; 0.411, n 2), blocktown 1.52→1.55 (0.595), popline 1.33→1.35 (0.565), apex 1.31→1.33 (0.562), hub 1.16→1.19 (0.538), wattage 1.08→1.11 (0.522), fabric 1.01→1.04, localhost 1.01→1.03, tackt 1.03→1.05, marble-yard 1.05→1.06, contrail 1.01→1.02, lot-47 0.89→0.91 (0.479), pushback 0.83→0.84 (0.462), dos 0.72→0.74 (0.434). Games with 1 scored Short not moved. Formats to the suggestion: best-moments 1.08→1.11 (0.522, n 13), three-reasons 1.00→1.04 (0.509, n 15), fast-forward 0.87→0.83 (0.46, n 7), hook-voiceover 0.81→0.83 (0.459, n 1). Findings rewritten.

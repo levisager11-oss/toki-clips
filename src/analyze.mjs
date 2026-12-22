@@ -23,7 +23,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, readJson, writeJson, log } from './util.mjs';
-import { loadPlaybook, creditsPerVideo, BOUNDS } from './playbook.mjs';
+import { loadPlaybook, creditsPerVideo, blockArm, BOUNDS } from './playbook.mjs';
 
 const DATA = path.join(ROOT, 'data');
 const HOUR = 3600000;
@@ -90,6 +90,7 @@ export function hookStyle(h) {
   return 'statement';
 }
 const lengthBucket = (s) => (s == null ? 'unknown' : s < 17 ? '<17s' : s <= 20 ? '17-20s' : '>20s');
+const openingBucket = (m) => (m == null ? null : m < 6 ? 'calm (under 6)' : m <= 12 ? 'medium (6-12)' : 'lively (over 12)');
 const hourBucket = (t) => (t ? `${t.slice(0, 2)}:00` : 'unknown');
 const hasEmoji = (t) => /\p{Extended_Pictographic}/u.test(t ?? '');
 
@@ -127,6 +128,36 @@ export function pBest(arms, iterations = 4000) {
   }
   for (const a of names) wins[a] = +(wins[a] / iterations).toFixed(2);
   return wins;
+}
+
+/**
+ * An experiment about visits to playtoki.app ("measure": "visits"). Its arms take turns in blocks of
+ * days, because visits are known per day and not per video. The first day of each block is left out:
+ * most of its visitors still come from the arm before.
+ * @param days  [{ date, visitors, from_youtube, long_gain }], full days only (long_gain: views the long videos gained that day)
+ */
+export function visitsByArm(e, days) {
+  const arms = Object.fromEntries(Object.keys(e.arms).map((a) => [a, { days: 0, blocks: new Set(), youtube: [], visitors: [], long: [] }]));
+  for (const d of days) {
+    const b = blockArm(e, d.date);
+    if (!b || (e.ended && d.date > e.ended)) continue;
+    const a = arms[b.arm];
+    if (b.dayOfBlock === e.blockDays - 1) a.blocks.add(b.block);
+    if (b.dayOfBlock === 0 || d.from_youtube == null) continue;
+    a.days++; a.youtube.push(d.from_youtube);
+    if (d.visitors != null) a.visitors.push(d.visitors);
+    if (d.long_gain != null) a.long.push(d.long_gain);
+  }
+  const sum = (xs) => xs.reduce((x, y) => x + y, 0), mean = (xs) => (xs.length ? +(sum(xs) / xs.length).toFixed(2) : null);
+  const out = Object.fromEntries(Object.entries(arms).map(([k, a]) => [k, { days: a.days, blocks: a.blocks.size, youtubeVisitors: sum(a.youtube), youtubePerDay: mean(a.youtube), visitorsPerDay: mean(a.visitors), longViewsPerDay: mean(a.long) }]));
+  const p = pBest(Object.fromEntries(Object.entries(arms).map(([k, a]) => [k, a.youtube])));
+  const total = sum(Object.values(out).map((a) => a.youtubeVisitors)), leader = Object.entries(p).sort((x, y) => y[1] - x[1])[0];
+  const blocks = Math.min(...Object.values(out).map((a) => a.blocks));
+  let verdict = 'collecting';
+  // Under 10 visitors in all, a "winner" is one or two people: never call it.
+  if (blocks >= e.minBlocks && total >= 10 && leader?.[1] >= 0.8) verdict = `winner: ${leader[0]} (${Math.round(leader[1] * 100)} % likely best)`;
+  else if (blocks >= e.minBlocks) verdict = total < 10 ? `too few visitors to tell (${total}): stop it, keep the default, test something bigger` : 'no clear difference: stop it, keep the simpler or cheaper arm';
+  return { arms: out, pBest: p, verdict };
 }
 
 export function analyze({ now = Date.now() } = {}) {
@@ -172,7 +203,7 @@ export function analyze({ now = Date.now() } = {}) {
       format: h?.format ?? null, slot: h?.slot ?? plan?.slot ?? null, hook: h?.hook ?? null, hook_style: hookStyle(h?.hook),
       question: h?.question ?? null, publish_time: publishTime, made_by: h ? (h.format ? 'pipeline' : 'early') : 'unknown',
       experiments: h?.experiments ?? [], voice: h?.voice ?? null, playbook_version: h?.playbook_version ?? null,
-      length, length_bucket: lengthBucket(length), title_emoji: hasEmoji(r.title), title_question: /\?/.test(r.title),
+      opening_motion: h?.opening?.motion ?? null, length, length_bucket: lengthBucket(length), title_emoji: hasEmoji(r.title), title_question: /\?/.test(r.title),
       mature: mature48 || pickSnap != null, age_hours: Math.round(mature48 ? 48 : pickSnap ? pickAge : ageNow), views_48h: v48,
       ret_1s: num(r.ret_1s), ret_3s: num(r.ret_3s), ret_mid: num(r.ret_mid), ret_end: num(r.ret_end),
       views, stayed: num(src.stayed_pct), viewthrough: avg != null && length ? Math.min(avg / length, 1.5) : null,
@@ -212,6 +243,17 @@ export function analyze({ now = Date.now() } = {}) {
     formatWeights: Object.fromEntries(Object.entries(byFormat).filter(([f]) => f !== 'montage').map(([f, x]) => [f, toWeight(x.shrunk, 0.3, 2)])),
   };
 
+  // Visits per full day, and the views the long videos gained from that day's snapshot to the next.
+  const visitDays = (() => {
+    const file = path.join(DATA, 'snapshots', latest.date, 'daily.csv');
+    const longs = (s) => Object.fromEntries((s?.rows ?? []).filter((r) => num(r.length_s) > 65).map((r) => [r.video_id, num(r.views) ?? 0]));
+    return (fs.existsSync(file) ? parseCsv(fs.readFileSync(file, 'utf8')) : []).filter((r) => r.partial_day !== 'yes').map((r) => {
+      const i = snaps.findIndex((s) => s.date === r.date), a = longs(snaps[i]), b = longs(snaps[i + 1]);
+      const gain = i >= 0 && snaps[i + 1] ? Object.keys(a).reduce((x, id) => x + Math.max(0, (b[id] ?? a[id]) - a[id]), 0) : null;
+      return { date: r.date, visitors: num(r.visitors), from_youtube: num(r.from_youtube), long_gain: gain };
+    });
+  })();
+
   // Experiments.
   const experiments = (pb.experiments ?? []).map((e) => {
     const arms = Object.fromEntries(Object.keys(e.arms).map((a) => [a, []]));
@@ -232,6 +274,7 @@ export function analyze({ now = Date.now() } = {}) {
     let verdict = 'collecting';
     if (enough && leader && leader[1] >= 0.8) verdict = `winner: ${leader[0]} (${Math.round(leader[1] * 100)} % likely best)`;
     else if (Object.values(n).every((x) => x >= 2 * e.minPerArm)) verdict = 'no clear difference: stop it, keep the simpler or cheaper arm';
+    if (e.measure === 'visits') { const visits = visitsByArm(e, visitDays); return { id: e.id, knob: e.knob, measure: 'visits', status: e.status, started: e.started, n, pending, mean, retention, visits: visits.arms, pBest: visits.pBest, verdict: visits.verdict }; }
     return { id: e.id, knob: e.knob, status: e.status, started: e.started, n, pending, mean, pBest: p, retention, verdict };
   });
 
@@ -248,12 +291,14 @@ export function analyze({ now = Date.now() } = {}) {
   const dailyFile = path.join(DATA, 'snapshots', latest.date, 'daily.csv');
   const daily = fs.existsSync(dailyFile) ? parseCsv(fs.readFileSync(dailyFile, 'utf8')).map((r) => ({ date: r.date, visitors: num(r.visitors), from_youtube: num(r.from_youtube), from_x: num(r.from_x), partial: r.partial_day === 'yes' })) : [];
   const full = daily.filter((d) => !d.partial).slice(-7);
+  const weekBefore = daily.filter((d) => !d.partial).slice(-14, -7), total = (ds) => (ds.length === 7 ? ds.reduce((a, d) => a + (d.visitors ?? 0), 0) : null);
   const ytVisits = full.reduce((a, d) => a + (d.from_youtube ?? 0), 0);
   const first = full[0]?.date, last = full.at(-1)?.date;
   const viewsInWindow = shorts.filter((s) => first && s.published >= first && s.published <= last).reduce((a, s) => a + (s.now_views ?? 0), 0);
   const traffic = {
     days: daily.slice(-14),
     window: first ? `${first} – ${last}` : null,
+    visitors7d: total(full), visitorsBefore: total(weekBefore),
     youtubeVisitors7d: full.some((d) => d.from_youtube != null) ? ytVisits : null,
     xVisitors7d: full.some((d) => d.from_x != null) ? full.reduce((a, d) => a + (d.from_x ?? 0), 0) : null,
     youtubeVisitorsPer1000Views: full.some((d) => d.from_youtube != null) && viewsInWindow ? +((ytVisits / viewsInWindow) * 1000).toFixed(1) : null,
@@ -263,7 +308,7 @@ export function analyze({ now = Date.now() } = {}) {
     generated: new Date(now).toISOString(), latestSnapshot: latest.date, snapshots: snaps.length, playbookVersion: pb.version,
     weights: W, matured: pool.length, provisional: shorts.filter((s) => !s.mature).map((s) => ({ title: s.title, age_hours: s.age_hours, views: s.views, stayed: s.stayed })),
     shorts: shorts.sort((a, b) => b.published.localeCompare(a.published) || (a.slot ?? 1) - (b.slot ?? 1)),
-    byGame, byFormat, bySlot: group('slot'), byPublishHour: group((s) => hourBucket(s.publish_time)), byHookStyle: group('hook_style'),
+    byGame, byFormat, bySlot: group('slot'), byPublishHour: group((s) => hourBucket(s.publish_time)), byHookStyle: group('hook_style'), byOpening: group((s) => openingBucket(s.opening_motion)),
     byLength: group('length_bucket'), byTitleQuestion: group((s) => (s.title_question ? 'question in title' : 'no question')),
     byTitleEmoji: group((s) => (s.title_emoji ? 'emoji' : 'no emoji')), byVoice: group('voice'), byWeek,
     experiments, suggested, budget, subscribers, traffic, longs, ignored48: bad48,
@@ -281,15 +326,15 @@ function markdown(r) {
   L.push('## Shorts', '', 'views = 48-hour views where YouTube shows them. ret = % of views still watching at 3 s / half-way / the end (rewatches can push it over 100 %).', '');
   L.push('| published | slot | game | format | hook style | time | len | age h | views | stayed | watched | ret 3s / mid / end | subs | score |', '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
   for (const s of r.shorts) L.push(`| ${s.published} | ${s.slot ?? ''} | ${s.game ?? ''} | ${s.format ?? ''} | ${s.hook_style} | ${s.publish_time ?? ''} | ${s.length ?? ''} | ${s.age_hours}${s.mature ? '' : ' (young)'} | ${s.views ?? ''} | ${s.stayed ?? ''} | ${s.viewthrough != null ? Math.round(s.viewthrough * 100) + ' %' : ''} | ${s.ret_3s != null ? `${s.ret_3s} / ${s.ret_mid ?? '?'} / ${s.ret_end ?? '?'}` : ''} | ${s.subs ?? ''} | ${s.score ?? ''} |`);
-  for (const [name, key] of [['Games', 'byGame'], ['Formats', 'byFormat'], ['Slot of the day', 'bySlot'], ['Publish hour', 'byPublishHour'], ['Hook style', 'byHookStyle'], ['Length', 'byLength'], ['Question in title', 'byTitleQuestion'], ['Emoji in title', 'byTitleEmoji'], ['Voice', 'byVoice'], ['Week', 'byWeek']]) L.push('', `## ${name}`, '', t(r[key]));
+  for (const [name, key] of [['Games', 'byGame'], ['Formats', 'byFormat'], ['Slot of the day', 'bySlot'], ['Publish hour', 'byPublishHour'], ['Hook style', 'byHookStyle'], ['Movement in the opening second', 'byOpening'], ['Length', 'byLength'], ['Question in title', 'byTitleQuestion'], ['Emoji in title', 'byTitleEmoji'], ['Voice', 'byVoice'], ['Week', 'byWeek']]) L.push('', `## ${name}`, '', t(r[key]));
   L.push('', '## Experiments', '');
-  for (const e of r.experiments) L.push(`- **${e.id}** (${e.knob}, ${e.status}, since ${e.started}): n ${JSON.stringify(e.n)}, waiting ${JSON.stringify(e.pending)}, mean ${JSON.stringify(e.mean)}, P(best) ${JSON.stringify(e.pBest)}, retention ${JSON.stringify(e.retention)} → ${e.verdict}`);
+  for (const e of r.experiments) L.push(`- **${e.id}** (${e.knob}, ${e.status}, since ${e.started}): n ${JSON.stringify(e.n)}, waiting ${JSON.stringify(e.pending)}, mean ${JSON.stringify(e.mean)}, P(best) ${JSON.stringify(e.pBest)}, retention ${JSON.stringify(e.retention)}${e.visits ? `, VISITS (this decides) ${JSON.stringify(e.visits)}` : ''} → ${e.verdict}`);
   if (!r.experiments.length) L.push('- none');
   L.push('', '## Suggested weights (from shrunk scores)', '', `games: ${JSON.stringify(r.suggested.gameWeights)}`, '', `formats: ${JSON.stringify(r.suggested.formatWeights)}`);
   L.push('', '## Traffic to playtoki.app', '');
   const tr = r.traffic;
   if (tr.days.length) {
-    L.push(`Last 7 full days (${tr.window}): ${tr.youtubeVisitors7d ?? '?'} visitors from YouTube, ${tr.xVisitors7d ?? '?'} from X; ${tr.youtubeVisitorsPer1000Views ?? '?'} YouTube visitors per 1,000 views of the Shorts published in those days.`, '');
+    L.push(`Last 7 full days (${tr.window}): ${tr.visitors7d ?? '?'} visitors in all (7 days before: ${tr.visitorsBefore ?? '?'}), ${tr.youtubeVisitors7d ?? '?'} visitors from YouTube, ${tr.xVisitors7d ?? '?'} from X; ${tr.youtubeVisitorsPer1000Views ?? '?'} YouTube visitors per 1,000 views of the Shorts published in those days.`, '');
     L.push('| date | visitors | from YouTube | from X |', '|---|---|---|---|', ...tr.days.map((d) => `| ${d.date}${d.partial ? ' (today)' : ''} | ${d.visitors ?? ''} | ${d.from_youtube ?? ''} | ${d.from_x ?? ''} |`));
   } else L.push('No daily.csv in the newest snapshot.');
   if (r.longs.length) L.push('', '## Long videos (the bridge from the Shorts to the site)', '', '| published | title | length | views | average view | likes | comments | subs |', '|---|---|---|---|---|---|---|---|', ...r.longs.map((l) => `| ${l.published} | ${l.title} | ${l.length} s | ${l.views ?? ''} | ${l.avg_view ?? ''} s | ${l.likes ?? ''} | ${l.comments ?? ''} | ${l.subs ?? ''} |`));
