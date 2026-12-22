@@ -40,6 +40,7 @@ function record(runDir, extra = {}) {
     playbook_version: plan.playbook?.version ?? null,
     experiments: (plan.experiments ?? []).map((e) => ({ id: e.id, knob: e.knob, arm: e.arm })),
     publish_time: plan.publish?.time ?? null,
+    ...(plan.showpiece_off ? { showpiece_off: plan.showpiece_off } : {}),
     ...(extra.note ?? script.note ? { note: extra.note ?? script.note } : {}),
     ...(plan.format === 'showpiece' ? { idea: { ...script.idea, card: plan.idea?.id ?? null, lines: script.lines ?? [] } } : {}),
     hook: script.hook ?? script.lines?.[0] ?? null,

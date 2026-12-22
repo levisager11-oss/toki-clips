@@ -176,7 +176,12 @@ if (process.argv[1] && path.basename(process.argv[1]) === 'pick.mjs') {
     const read = live ? readClaims() : { claims: [], ok: false };
     const others = active(read.claims, { date, history, mine: myClaim() });
     if (done.length + others.length >= perDay && !a.again) { log(`nothing to do: ${done.length} of ${perDay} done, being made by another run right now: ${others.map((c) => `video ${c.slot} (${c.games[0]}, ${c.format}, since ${c.at.slice(11, 16)} UTC)`).join('; ')}`); process.exit(3); }
-    plan = pick({ date, game: a.game, format: a.format, skip, claims: others, history, showpiece: !a['no-showpiece'] && !late && canFilm() });
+    const off = a['no-showpiece'] ? '--no-showpiece' : late ? `after ${SHOWPIECE_UNTIL}` : !canFilm() ? 'drawing kit missing (film/requirements.txt)' : null;
+    plan = pick({ date, game: a.game, format: a.format, skip, claims: others, history, showpiece: !off });
+    // When the rules would have made a showpiece, say why this one is not (history.json keeps it).
+    if (off && !a.format) {
+      try { if (pick({ date, game: a.game, skip, claims: others, history, showpiece: true }).format === 'showpiece') { plan.showpiece_off = off; log(`a showpiece was due, left out: ${off}`); } } catch { /* no showpiece possible */ }
+    }
     if (!live || claim(plan, read)) break;
     log('another run was faster: choosing again');
   }
