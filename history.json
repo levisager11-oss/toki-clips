@@ -3184,6 +3184,73 @@
       "drive": "https://drive.google.com/file/d/1omp-jGeEcnm5JkU660nPttSFH3-DZQ35/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-23",
+      "slot": 2,
+      "game": "localhost",
+      "games": [
+        "localhost"
+      ],
+      "title": "localhost",
+      "link": "https://playtoki.app/game/localhost",
+      "format": "fast-forward",
+      "round": null,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "localhost",
+          "scene": 0,
+          "seed": 38929,
+          "primary": true,
+          "timescale": 4
+        }
+      ],
+      "seed": 38929,
+      "playbook_version": 17,
+      "experiments": [
+        {
+          "id": "opening-idea-vs-moment",
+          "knob": "opening_line",
+          "arm": "A"
+        },
+        {
+          "id": "cta-address-vs-linked-video",
+          "knob": "cta",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "I BUILT A SERVER SKYLINE",
+      "opening": {
+        "scene": 0,
+        "at": 22.2,
+        "motion": 3.28,
+        "hook_at": "low"
+      },
+      "question": "Would you have shooed the cat?",
+      "pinned_comment": "There is a cat on the keyboard and the servers are running. Do you shoo it, or let it work?",
+      "youtube_title": "I made a game where a Raspberry Pi becomes a datacenter #Shorts",
+      "description": "One whole run in fast-forward: from a Raspberry Pi in the bedroom, past a cat on the keyboard, to a skyline of servers.\n\nlocalhost is a browser game where you buy machines, keep power and cooling in balance, and click away the alerts before everything goes down. Free, no download.\n▶ Play: https://playtoki.app/game/localhost\n\n#tycoon #servers #raspberrypi #idlegame #browsergames #Shorts",
+      "instagram_caption": null,
+      "voiceover": "[excited] I made a game where a Raspberry Pi becomes a datacenter! [laughs] Oh no, there's a cat on the keyboard. [impressed] One closet of servers turns into a whole hall, and thousands turn into millions! [curious] Would you have shooed the cat? [excited] localhost is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Building, accelerating synthwave chiptune instrumental for a fast-forward server tycoon run: pulsing analog bass, quick 8-bit arpeggios and blips, starts light and gains layers every few seconds, light enough for a voice, 126 bpm, clean ending, no vocals",
+      "music": "music-5b52c8edf40816b6119e.mp3",
+      "length": 17.25,
+      "cost": {
+        "credits": 344,
+        "usd": 0.0558,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/15PEnPOZWiCYAKSeE8OatwNhOxY3LHad9/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
