@@ -9,6 +9,10 @@ flock -n 9 || exit 0 # one install at a time
 STATE=/tmp/toki-kit.state
 here() { python3 -c "import skia, cv2, numpy, scipy.signal" 2>/dev/null; }
 echo "installing $$" > "$STATE"
+# skia loads the system's EGL / GL libraries, which some cloud images do not have; pip cannot bring them.
+if ! ldconfig -p | grep -q 'libEGL\.so\.1' || ! ldconfig -p | grep -q 'libGL\.so\.1'; then
+  (timeout 300 apt-get update -qq; timeout 300 apt-get install -y -qq libegl1 libgl1 fontconfig) >/dev/null 2>&1 || echo "drawing kit: libegl1 / libgl1 could not be installed"
+fi
 for try in 1 2 3; do
   if here; then echo ready > "$STATE"; echo "drawing kit: ready"; exit 0; fi
   echo "drawing kit: try $try, $(date +%T)"
