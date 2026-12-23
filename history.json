@@ -3079,6 +3079,111 @@
       "drive": "https://drive.google.com/file/d/1o1m7UHwp4_U3HVhZXIHRC8lsUw6w-was/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-23",
+      "slot": 1,
+      "game": "apex",
+      "games": [
+        "apex",
+        "blocktown",
+        "popline",
+        "lot-47"
+      ],
+      "title": "Apex",
+      "link": "https://playtoki.app/game/apex",
+      "format": "showpiece",
+      "round": null,
+      "scene": 3,
+      "shots": [
+        {
+          "game": "apex",
+          "scene": 3,
+          "seed": 53916,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "apex",
+          "scene": 0,
+          "seed": 53917,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "apex",
+          "scene": 1,
+          "seed": 53918,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "blocktown",
+          "scene": 3,
+          "seed": 53926,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "popline",
+          "scene": 2,
+          "seed": 53927,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "lot-47",
+          "scene": 1,
+          "seed": 53928,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 53916,
+      "playbook_version": 17,
+      "experiments": [],
+      "publish_time": "17:30",
+      "idea": {
+        "name": "One push",
+        "world": "a table of standing dominoes whose hidden backs carry pieces of gameplay; toppled, they lie together as one playing picture",
+        "opening": "tall yellow dominoes crash toward the viewer in a wave and their backs are a race already under way",
+        "move": "something in each game (a kerb hit, a blast, a pressed bid) kicks over the next field, the camera retreats before the wave, then four fields fall at once",
+        "type": "a deadpan commentator counts what fell, two or three words at a time",
+        "ending": "one last domino refuses to fall, wobbles, then drops flat onto the lens: its yellow face, pips and all, carries the address",
+        "card": "domino",
+        "lines": [
+          "One push.",
+          "Down goes the next.",
+          "And the next.",
+          "Oh no.",
+          "Missed one.",
+          "Your turn."
+        ]
+      },
+      "hook": "One push.",
+      "question": null,
+      "pinned_comment": "Which one would you push first: the race, the chalkboard, the auction or the snowy town? They're all free on playtoki.app",
+      "youtube_title": "I turned my browser games into dominoes #Shorts",
+      "description": "I stood my browser games up like dominoes and pushed one: the race knocks over the chalkboard, the chalkboard knocks over the auction, and it does not stop there.\n\nThe race is Apex, a 3D formula racer with six circuits, DRS and a battery to spend. Free, no download.\n▶ Play: https://playtoki.app/game/apex\n\nAlso in the video: Popline, Lot 47 and Blocktown, all free on playtoki.app.\n\n#racinggame #dominoes #browsergames #indiegame #Shorts",
+      "instagram_caption": null,
+      "voiceover": null,
+      "voice": null,
+      "music_prompt": "Instrumental percussive big beat, exactly 140 BPM, starts on beat one without an intro: rattling woodblocks, claves, dry breakbeat drums, dirty upright bass riff, twangy surf guitar stabs, short brass hits, playful and unstoppable like a chain reaction, building layer by layer, a full stop after about ten seconds, then a huge return, no vocals",
+      "music": "music-52c9c3c81e627cadb6a0.mp3",
+      "length": 19.1,
+      "cost": {
+        "credits": 300,
+        "usd": 0.0487,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1omp-jGeEcnm5JkU660nPttSFH3-DZQ35/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
