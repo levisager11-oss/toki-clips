@@ -2,6 +2,15 @@
 
 Newest first. One entry per optimizer run (OPTIMIZER.md step 4).
 
+## 2026-12-23 (playbook v17)
+Data: 41 Shorts scored, 4 still young (Upshot 21 Dec 20:00 at 40 h, just under the limit: 80 views, stayed 18.1 %; Marble Yard 22 Dec 12:30 at 23 h: 569 views, 29.1 %; Hub 22 Dec 17:30 at 18 h: 52 views, 38.5 %; Bankroll 22 Dec 20:00 at 16 h: 31 views, 15.4 %), newest snapshot 2026-12-23 (dashboard refreshed 10:59 UTC), YouTube subscribers 22 (+1 in 7 days: 21 on 16 Dec), avg views of scored Shorts 16-22 Dec 222 (n 10; 9-15 Dec: 227, n 14). Newly scored: Sketchy 20 Dec 0.412 (98 views, stayed 23.5 %). Plan 2026-12-22 saved from Drive. Supabase plays saved (data/snapshots/2026-12-23/plays.csv, 326 rows).
+Visits: 138 visitors on playtoki.app in 16-22 Dec (9-15 Dec: 124), 10 from YouTube (before: 4; 3.4 per 1,000 views of the Shorts published in those days), X 0. 9 of the 10 came on 22 Dec, which also had the most visitors of the 14 days (37); why is not visible in the data. The long video of 19 Dec rose from 942 to 1,095 views, average view 50 of 125 s, 1 subscriber.
+Changes: game weights to the suggestion: debtdrifter 1.14→1.05 (rest of yesterday's half step; shrunk 0.51, n 3), all others by at most 0.02: blocktown 1.55→1.57 (0.597), popline 1.35→1.36 (0.566), apex 1.33→1.34 (0.563), tackt 1.05→1.07 (0.514), marble-yard 1.06→1.07 (0.514), localhost 1.03→1.04 (0.509), contrail 1.02→1.03 (0.506), pushback 0.84→0.85 (0.464), coastr 0.66→0.67 (0.412); hub, wattage, fabric, lot-47, dos already there. Games with 1 scored Short not moved. Formats to the suggestion: best-moments 1.11→1.08 (0.517, n 14), three-reasons 1.04→1.06 (0.512, n 15), fast-forward 0.83→0.84 (0.461, n 7), hook-voiceover 0.83→0.84 (0.461, n 1); showpiece has no scored Short. Findings rewritten.
+Not changed, on purpose: videosPerDay stays 2: the Shorts since 13 Dec average 260 views (n 17), above the line of 204 set on 17 Dec; Short 2 scores 98 % of Short 1 (0.476 vs 0.486, n 18 each). Script rules stay: nothing new is proven, and the new way of choosing the opening second starts with today's videos.
+Experiments: length-short-vs-mid collecting (A 9, B 9, 2 / 1 waiting; A 0.453, B 0.469, P(best) 37 / 63 %, a winner needs 80 %); opening-idea-vs-moment collecting (A 0, B 0, 2 waiting each); cta-address-vs-linked-video (visits) starts today with arm A (the address) until 26 Dec, arm B from 27 Dec. Three running, so no new one.
+Watch: the jump in YouTube visitors came before the visits experiment, so it says nothing about its arms; if high days go on without a change of arm, the arms are harder to tell apart. Showpiece: none yet; 22 Dec recorded "drawing kit missing", fixed that evening by the owner's change. If today's videos record it again, look at film/install-kit.sh.
+Code: none.
+
 ## 2026-12-22, evening: changes by the owner (playbook v16)
 Not an optimizer run. The owner looked at the numbers and decided:
 - Goal: reach (views, subscribers) and visits to playtoki.app count the same. One experiment is always about visits; the first is cta-address-vs-linked-video (from 23 Dec, blocks of 4 days, 3 per arm, so until about 15 Jan).

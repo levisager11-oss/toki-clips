@@ -1,6 +1,6 @@
 {
-  "version": 16,
-  "updated": "2026-12-22",
+  "version": 17,
+  "updated": "2026-12-23",
   "goal": "reach+subs+visits",
   "score": {
     "weights": {
@@ -27,21 +27,21 @@
   },
   "games": {
     "weights": {
-      "blocktown": 1.55,
+      "blocktown": 1.57,
       "hub": 1.19,
-      "apex": 1.33,
-      "marble-yard": 1.06,
-      "debtdrifter": 1.14,
-      "contrail": 1.02,
+      "apex": 1.34,
+      "marble-yard": 1.07,
+      "debtdrifter": 1.05,
+      "contrail": 1.03,
       "fabric": 1.04,
-      "popline": 1.35,
-      "localhost": 1.03,
-      "pushback": 0.84,
+      "popline": 1.36,
+      "localhost": 1.04,
+      "pushback": 0.85,
       "lot-47": 0.91,
       "dos": 0.74,
       "wattage": 1.11,
-      "tackt": 1.05,
-      "coastr": 0.66
+      "tackt": 1.07,
+      "coastr": 0.67
     },
     "newGameWeight": 1.3,
     "cooldownDays": 4,
@@ -49,10 +49,10 @@
   },
   "formats": {
     "weights": {
-      "best-moments": 1.11,
-      "three-reasons": 1.04,
-      "fast-forward": 0.83,
-      "hook-voiceover": 0.83
+      "best-moments": 1.08,
+      "three-reasons": 1.06,
+      "fast-forward": 0.84,
+      "hook-voiceover": 0.84
     },
     "montageSunday": true
   },
@@ -203,20 +203,20 @@
     }
   ],
   "findings": [
-    "Views are YouTube 48 h views, or the snapshot nearest 48 h (at least 40 h) for the newest Shorts: 40 scored on 2026-12-22.",
-    "Reach fell on 8 Dec: 15 Shorts before average 808 views, stayed 29.2 %, score 0.591; 25 since average 227 views, 26.8 %, 0.446. Cause unknown.",
-    "Partial recovery: Shorts of 15-21 Dec average 292 views (n 12) vs 167 for 8-14 Dec (n 13); all since 13 Dec 270 views, stayed 29.5 % (n 16). Newly scored 22 Dec: montage 20 Dec 225 views (0.355), Coastr 19 Dec 176 (0.359), Debtdrifter 19 Dec 87 (0.349). Still young: Sketchy 20 Dec 97 views at 40 h, Upshot 21 Dec 83 at 16 h.",
-    "Best since the fall: Popline 15 Dec (best-moments, 17:30) 731 views, stayed 52.8 % (the highest of all Shorts), score 0.663; Blocktown 15 Dec (fast-forward) 427 views, 45 %, 0.606; Apex 13 Dec 578 views, 44.2 %, 0.581; Thaw 16 Dec 466 views, 34.9 %, 0.567.",
-    "Games (shrunk): Blocktown 0.595 (n 3), Popline 0.565, Apex 0.562, Hub 0.538, Wattage 0.522 (n 2 each) lead; Coastr 0.411, Dos 0.434, Pushback 0.462 (n 2 each), Overloaded 0.436 and Upshot 0.448 (n 1) trail. Debtdrifter fell to 0.511 (n 3) with 19 Dec (87 views, stayed 18.5 %). A score from very few views is weak evidence (Lot 47 17 Dec: 0.536 on 25 views).",
+    "Views are YouTube 48 h views, or the snapshot nearest 48 h (at least 40 h) for the newest Shorts: 41 scored on 2026-12-23.",
+    "Reach fell on 8 Dec: 15 Shorts before average 808 views, stayed 29.2 %, score 0.593; 26 since average 222 views, 26.7 %, 0.446. Cause unknown.",
+    "Partial recovery: Shorts of 15-21 Dec average 277 views (n 13) vs 167 for 8-14 Dec (n 13); all since 13 Dec 260 views, stayed 29.1 % (n 17). Newly scored 23 Dec: Sketchy 20 Dec 98 views, stayed 23.5 % (0.412). Still young: Marble Yard 22 Dec 569 views at 23 h (29.1 %), Upshot 21 Dec 80 at 40 h, Hub 22 Dec 52 at 18 h (38.5 %), Bankroll 22 Dec 31 at 16 h (15.4 %).",
+    "Best since the fall: Popline 15 Dec (best-moments, 17:30) 731 views, stayed 52.8 % (the highest of all Shorts), score 0.664; Blocktown 15 Dec (fast-forward) 427 views, 45 %, 0.608; Apex 13 Dec 578 views, 44.2 %, 0.584; Thaw 16 Dec 466 views, 34.9 %, 0.57.",
+    "Games (shrunk): Blocktown 0.597 (n 3), Popline 0.566, Apex 0.563, Hub 0.538, Wattage 0.523 (n 2 each) lead; Coastr 0.412, Dos 0.435, Pushback 0.464 (n 2 each), Overloaded 0.437 and Upshot 0.448 (n 1) trail. Debtdrifter 0.51 (n 3). A score from very few views is weak evidence (Lot 47 17 Dec: 0.537 on 25 views).",
     "Repeat Shorts since 8 Dec are pulled down by the fall (Blocktown 1296 -> 284 -> 427, Hub 1236 -> 209, Contrail 971 -> 115, Fabric 860 -> 46, Marble Yard 1246 -> 127, Debtdrifter 820 -> 52 -> 87), so scores across games are not fully comparable. Move bigger weight changes in half steps.",
-    "Formats (shrunk): best-moments 0.522 (n 13, 496 views, stayed 32.9 %) > three-reasons 0.509 (n 15, 457 views, 27.6 %) > fast-forward 0.46 (n 7, 291 views, 21.7 %); hook-voiceover 0.459 (n 1).",
-    "Montage (Sundays) 0.43 shrunk (n 3, 341 views, stayed 21.3 %). The 20 Dec one lost viewers fastest of all Shorts: ret 101 % at 3 s, 20 % half-way, 3 % at the end (225 views).",
-    "Showpiece: none made yet. On 19 and 21 Dec the rules chose one, the runs made a fast-forward instead; the reason was not recorded. From 22 Dec history.json keeps it (showpiece_off).",
-    "What goes with reach: stayed to watch (rank correlation with views +0.50 over all 40 Shorts, +0.37 over the 25 since 8 Dec). Retention does not: ret at 3 s -0.42, half-way -0.42 (Shorts shown to few people keep more). So the opening second is the lever; opening-idea-vs-moment tests the first spoken line.",
-    "Slots: Short 1 (n 18) 438 views, stayed 26.6 %, score 0.483; Short 2 (n 17) 334 views, 27.6 %, 0.478 (99 % of Short 1). videosPerDay kept at 2 on 22 Dec: Shorts since 13 Dec average 270 views (n 16), above the line of 204 set on 17 Dec.",
-    "Publish hour (shrunk): 17:30 0.462 (n 7, 234 views, stayed 28.1 %) > 20:00 0.456 (n 12, 202 views) > 12:30 0.449 (n 6, 270 views, 23.6 %). In the experiment 17:30 vs 12:30 is level: 0.44 vs 0.432, P(best) 54 / 46 % (n 6 each).",
-    "Hook text: experiment ended level on 21 Dec (first person 0.449 vs result only 0.439, n 11 each). Titles (hints): emoji 0.558 shrunk (n 8) vs none 0.483 (n 32); no question 0.516 vs question 0.484 (n 20 each). Candidates for a title experiment when a knob is free.",
-    "Length (shrunk): 17-20 s 0.542 (n 19, 559 views, stayed 31.3 %) > over 20 s 0.465 (n 10) and under 17 s 0.464 (n 11, stayed 22.7 %). In the experiment 19-22 s B 0.466 (n 9) vs 15-17 s A 0.456 (n 8), P(best) 56 / 44 %.",
-    "Subscribers 22 (+1 in 7 days: 21 on 15 Dec). YouTube sent 1 visitor to playtoki.app in 15-21 Dec (0.3 per 1,000 views), X 0. The long video of 19 Dec (the related video) has 942 views, average view 50 of 125 s, 1 subscriber."
+    "Formats (shrunk): best-moments 0.517 (n 14, 467 views, stayed 32.3 %) > three-reasons 0.512 (n 15, 457 views, 27.6 %) > fast-forward 0.461 (n 7, 291 views, 21.7 %); hook-voiceover 0.461 (n 1).",
+    "Montage (Sundays) 0.43 shrunk (n 3, 342 views, stayed 21.3 %). The 20 Dec one lost viewers fastest of all Shorts: ret 101 % at 3 s, 22 % half-way, 6 % at the end (228 views).",
+    "Showpiece: none made yet. The recorded reason on 22 Dec was the missing drawing kit; since that evening it installs in the background and pick waits for it.",
+    "What goes with reach: stayed to watch (rank correlation with views +0.49 over all 41 Shorts, +0.35 over the 26 since 8 Dec). Retention does not: ret at 3 s -0.37, half-way -0.43 (Shorts shown to few people keep more). So the opening second is the lever; from 23 Dec every video chooses it from three, and opening-idea-vs-moment tests the first spoken line.",
+    "Slots: Short 1 (n 18) 438 views, stayed 26.6 %, score 0.486; Short 2 (n 18) 321 views, 27.4 %, 0.476 (98 % of Short 1). videosPerDay kept at 2 on 23 Dec: Shorts since 13 Dec average 260 views (n 17), above the line of 204 set on 17 Dec.",
+    "Publish hour (shrunk): 17:30 0.464 (n 7, 234 views, stayed 28.1 %) > 20:00 0.455 (n 13, 194 views, 27.3 %) > 12:30 0.452 (n 6, 270 views, 23.6 %): practically level. The experiment 17:30 vs 12:30 ended level on 22 Dec.",
+    "Hook text: experiment ended level on 21 Dec (now first person 0.448, n 13, vs result only 0.438, n 12). Titles (hints): emoji 0.56 shrunk (n 8) vs none 0.483 (n 33); no question 0.513 (n 21) vs question 0.486 (n 20). Candidates for a title experiment when a knob is free.",
+    "Length (shrunk): 17-20 s 0.545 (n 19, 559 views, stayed 31.3 %) > over 20 s 0.466 (n 10) and under 17 s 0.461 (n 12, stayed 22.8 %). In the experiment 19-22 s B 0.469 vs 15-17 s A 0.453 (n 9 each), P(best) 63 / 37 %.",
+    "Visits: 138 visitors on playtoki.app in 16-22 Dec (9-15 Dec: 124), 10 from YouTube (before: 4), 9 of them on 22 Dec alone, the day before the visits experiment started: treat one such day as noise. X sent 0. The long video of 19 Dec (the related video) has 1,095 views, average view 50 of 125 s. Subscribers 22 (+1 in 7 days)."
   ]
 }

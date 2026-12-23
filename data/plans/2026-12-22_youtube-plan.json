@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-22",
+  "videos": [
+    {
+      "slot": 1,
+      "game": "hub",
+      "file": "2026-12-22_hub_hook-voiceover.mp4",
+      "video_id": "K2C8h1xccbY",
+      "title": "I made an airport where every dot is a passenger #Shorts",
+      "publish_at": "2026-12-22 17:30",
+      "status": "scheduled",
+      "related": "I made 20 free browser games. Here's every one of them",
+      "test": [
+        { "id": "length-short-vs-mid", "knob": "length", "arm": "B" },
+        { "id": "slot1-evening-vs-midday", "knob": "publish_time", "arm": "A" },
+        { "id": "opening-idea-vs-moment", "knob": "opening_line", "arm": "A" }
+      ],
+      "pinned_comment": "Where would your first flight from this airport go? Tell me the city ✈️"
+    },
+    {
+      "slot": 2,
+      "game": "bankroll",
+      "file": "2026-12-22_bankroll_best-moments.mp4",
+      "video_id": "VBr2Rxj_e8I",
+      "title": "I made a board game on a 3D wooden table #Shorts",
+      "publish_at": "2026-12-22 20:00",
+      "status": "scheduled",
+      "related": "I made 20 free browser games. Here's every one of them",
+      "test": [
+        { "id": "length-short-vs-mid", "knob": "length", "arm": "A" },
+        { "id": "opening-idea-vs-moment", "knob": "opening_line", "arm": "B" }
+      ],
+      "pinned_comment": "Which street would you buy first: cheap Pipe Lane for $70 or Glass Tower Way for $330?"
+    }
+  ]
+}
