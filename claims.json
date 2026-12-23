@@ -54,11 +54,14 @@
       "id": "my02vihz-1014",
       "date": "2026-12-23",
       "slot": 1,
-      "format": "fast-forward",
+      "format": "showpiece",
       "games": [
-        "apex"
+        "apex",
+        "blocktown",
+        "popline",
+        "lot-47"
       ],
-      "at": "2026-12-23T11:57:19.079Z"
+      "at": "2026-12-23T11:57:49.495Z"
     }
   ]
 }
