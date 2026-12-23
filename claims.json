@@ -1,30 +1,6 @@
 {
   "claims": [
     {
-      "id": "mxuf9717-1040",
-      "date": "2026-12-19",
-      "slot": 2,
-      "format": "fast-forward",
-      "games": [
-        "debtdrifter"
-      ],
-      "at": "2026-12-19T12:57:15.739Z"
-    },
-    {
-      "id": "mxvsjghs-878",
-      "date": "2026-12-20",
-      "slot": 1,
-      "format": "montage",
-      "games": [
-        "marble-yard",
-        "localhost",
-        "apex",
-        "dos",
-        "fabric"
-      ],
-      "at": "2026-12-20T11:56:55.744Z"
-    },
-    {
       "id": "mxvup3cd-982",
       "date": "2026-12-20",
       "slot": 2,
@@ -73,6 +49,16 @@
         "bankroll"
       ],
       "at": "2026-12-22T12:57:07.424Z"
+    },
+    {
+      "id": "my02vihz-1014",
+      "date": "2026-12-23",
+      "slot": 1,
+      "format": "fast-forward",
+      "games": [
+        "apex"
+      ],
+      "at": "2026-12-23T11:57:19.079Z"
     }
   ]
 }
