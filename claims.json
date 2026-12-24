@@ -1,26 +1,6 @@
 {
   "claims": [
     {
-      "id": "mxvup3cd-982",
-      "date": "2026-12-20",
-      "slot": 2,
-      "format": "best-moments",
-      "games": [
-        "sketchy"
-      ],
-      "at": "2026-12-20T12:57:17.869Z"
-    },
-    {
-      "id": "mxx7zhfk-877",
-      "date": "2026-12-21",
-      "slot": 1,
-      "format": "three-reasons",
-      "games": [
-        "marble-yard"
-      ],
-      "at": "2026-12-21T11:57:03.873Z"
-    },
-    {
       "id": "mxxa4vnz-991",
       "date": "2026-12-21",
       "slot": 2,
@@ -72,6 +52,16 @@
         "localhost"
       ],
       "at": "2026-12-23T12:57:08.323Z"
+    },
+    {
+      "id": "my1ibgob-5230",
+      "date": "2026-12-24",
+      "slot": 1,
+      "format": "best-moments",
+      "games": [
+        "overloaded"
+      ],
+      "at": "2026-12-24T11:57:23.627Z"
     }
   ]
 }
