@@ -63,6 +63,21 @@ test('experiment arms stay balanced and do not follow the slot', () => {
   for (const s of [1, 2]) assert.ok(bySlot[s].A >= 15 && bySlot[s].B >= 15, JSON.stringify(bySlot));
 });
 
+test('two experiments running at once cross their arms, whatever their ids', () => {
+  const arms = { A: { instruction: 'a' }, B: { instruction: 'b' } };
+  for (const [i, j] of [['opening-idea-vs-moment', 'delivery-excited-vs-calm'], ['hook-claim-vs-result', 'length-short-vs-mid'], ['x', 'y']]) {
+    const experiments = [i, j].map((id) => ({ id, knob: id, arms, status: 'running', minPerArm: 5 }));
+    const h = { videos: [] }, seen = { AA: 0, AB: 0, BA: 0, BB: 0 };
+    for (let d = 0; d < 10; d++) for (const slot of [1, 2]) {
+      const date = new Date(Date.parse('2026-12-24') + d * 864e5).toISOString().slice(0, 10);
+      const out = assignArms({ experiments }, { date, slot, format: 'best-moments', history: h });
+      h.videos.push({ date, slot, experiments: out.map(({ id, arm }) => ({ id, arm })) });
+      seen[out.map((x) => x.arm).join('')]++;
+    }
+    for (const n of Object.values(seen)) assert.ok(n >= 3, `${i} x ${j}: ${JSON.stringify(seen)}`);
+  }
+});
+
 test('the checked-in playbook is valid, and check() catches broken ones', () => {
   assert.deepEqual(check(loadPlaybook()), []);
   const bad = check({ ...DEFAULTS, videosPerDay: 5, length: { seconds: [5, 60] }, schedule: { slots: { 1: '03:00', 2: '03:30' } }, formats: { weights: { 'best-moments': 0, 'three-reasons': 0, 'hook-voiceover': 0 } } });

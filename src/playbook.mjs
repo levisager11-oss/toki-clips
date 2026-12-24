@@ -49,7 +49,15 @@ export function loadPlaybook(file = path.join(ROOT, 'playbook.json')) {
 }
 
 const minutes = (t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
-const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+// The last lines mix the high bits down: without them the lowest bit is only the parity of the letters, so two experiments
+// drew the same arm (or the opposite one) on every date and slot.
+const hash = (s) => {
+  let h = 2166136261;
+  for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+  return (h ^ (h >>> 16)) >>> 0;
+};
 
 /** Average ElevenLabs credits of the recent paid videos (for the budget check). */
 export function creditsPerVideo(history) {
@@ -133,8 +141,9 @@ export function blockArm(e, date) {
 /**
  * The experiment arms for one new video. Arms are drawn at random (seeded by date, slot and
  * experiment), but an arm that is 2 or more videos behind is chosen, so the arms stay balanced
- * without lining up with the slot of the day. An experiment with blockDays shows one arm for that
- * many days, then the next.
+ * without lining up with the slot of the day. Of the arms left it takes the one seen least together
+ * with the arms this video already has, so two experiments never measure each other. An experiment
+ * with blockDays shows one arm for that many days, then the next.
  */
 export function assignArms(pb, { date, slot, format, history }) {
   const out = [];
@@ -152,7 +161,14 @@ export function assignArms(pb, { date, slot, format, history }) {
     const min = Math.min(...Object.values(count));
     const behind = arms.filter((a) => count[a] === min);
     const max = Math.max(...Object.values(count));
-    const pool = max - min >= 2 ? behind : arms;
+    const drawn = out.filter((o) => !pb.experiments.find((x) => x.id === o.id).blockDays);
+    const together = (a) => (history?.videos ?? []).reduce((s, v) => {
+      const has = (id, arm) => (v.experiments ?? []).some((x) => x.id === id && x.arm === arm);
+      return s + (has(e.id, a) ? drawn.filter((o) => has(o.id, o.arm)).length : 0);
+    }, 0);
+    const open = max - min >= 2 ? behind : arms;
+    const least = Math.min(...open.map(together));
+    const pool = open.filter((a) => together(a) === least);
     const arm = pool[hash(`${e.id}|${date}|${slot}`) % pool.length];
     out.push({ id: e.id, knob: e.knob, arm, label: e.arms[arm].label ?? arm, instruction: e.arms[arm].instruction ?? null, params: e.arms[arm].params ?? null });
   }

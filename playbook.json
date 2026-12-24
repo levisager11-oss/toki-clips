@@ -87,7 +87,7 @@
       "status": "stopped",
       "started": "2026-12-09",
       "ended": "2026-12-21",
-      "result": "No clear difference: first person 0.449 vs result only 0.439 (n 11 each), P(best) 61 / 39 %. B held more viewers at half-way (78 vs 69 %), without a better score. First person stays the default."
+      "result": "No clear difference: first person 0.449 vs result only 0.439 (n 11 each), P(best) 61 / 39 %. B held more viewers at half-way (78 vs 69 %), without a better score. First person stays the default. Caution (found 24 Dec): the arms were drawn coupled with those of the other experiments of 9-22 Dec, so this verdict cannot tell the knobs apart."
     },
     {
       "id": "length-short-vs-mid",
@@ -124,7 +124,7 @@
       "status": "stopped",
       "started": "2026-12-09",
       "ended": "2026-12-24",
-      "result": "No clear difference: 15-17 s 0.476 vs 19-22 s 0.473 (n 10 each), P(best) 53 / 47 %. The longer arm held more viewers half-way (79 vs 69 %), without a better score. The default stays 16-21 s."
+      "result": "No clear difference: 15-17 s 0.476 vs 19-22 s 0.473 (n 10 each), P(best) 53 / 47 %. The longer arm held more viewers half-way (79 vs 69 %), without a better score. The default stays 16-21 s. Caution (found 24 Dec): the arms were drawn coupled with those of the other experiments of 9-22 Dec, so this verdict cannot tell the knobs apart."
     },
     {
       "id": "slot1-evening-vs-midday",
@@ -151,7 +151,7 @@
       "status": "stopped",
       "started": "2026-12-09",
       "ended": "2026-12-22",
-      "result": "Ended early on the owner's wish to make room for a test about site visits. Level so far: 17:30 0.44 vs 12:30 0.432 (n 6 each), P(best) 54 / 46 %. 17:30 stays."
+      "result": "Ended early on the owner's wish to make room for a test about site visits. Level so far: 17:30 0.44 vs 12:30 0.432 (n 6 each), P(best) 54 / 46 %. 17:30 stays. Caution (found 24 Dec): the arms were drawn coupled with those of the other experiments of 9-22 Dec, so this verdict cannot tell the knobs apart."
     },
     {
       "id": "opening-idea-vs-moment",
@@ -230,8 +230,7 @@
     }
   ],
   "findings": [
-    "Views are YouTube 48 h views, or the snapshot nearest 48 h (at least 40 h) for the newest Shorts: 44 scored on 2026-12-24.",
-    "Reach fell on 8 Dec: 15 Shorts before average 808 views, stayed 29.2 %, score 0.594; 29 since average 234 views, 26.8 %, 0.451. Cause unknown.",
+    "Views are YouTube 48 h views, or the snapshot nearest 48 h (at least 40 h) for the newest Shorts: 44 scored on 2026-12-24. Reach fell on 8 Dec: 15 Shorts before average 808 views, stayed 29.2 %, score 0.594; 29 since average 234 views, 26.8 %, 0.451. Cause unknown.",
     "Partial recovery: Shorts since 13 Dec average 271 views, stayed 28.9 % (n 20) vs 151 views, 22 % for 8-12 Dec (n 9). Newly scored 24 Dec: Marble Yard 22 Dec 859 views, stayed 29.2 % (0.64, the most views since the fall), Hub 22 Dec 70 views, 35.2 % (0.469), Upshot 21 Dec 87 views, 18.1 % (0.249, the lowest score of all).",
     "Still young on 24 Dec: Localhost 23 Dec, the first Short with an opening chosen from three, 346 views at 16 h, stayed 48.4 %; the first showpiece (Apex 23 Dec) 282 views at 18 h, stayed 16 %, watched 110 %; Bankroll 22 Dec 32 views at 40 h, 16.3 %.",
     "Best since the fall: Popline 15 Dec (best-moments) 731 views, stayed 52.8 % (the highest of all scored Shorts), 0.662; Marble Yard 22 Dec (three-reasons) 859 views, 0.64; Blocktown 15 Dec (fast-forward) 427 views, 45 %, 0.61; Apex 13 Dec 578 views, 44.2 %, 0.584; Thaw 16 Dec 466 views, 34.9 %, 0.572.",
@@ -242,8 +241,9 @@
     "Tone: of the 33 voiced Shorts made 7-23 Dec, 31 open on [excited] and all 33 end on it, so a calm voice was never tried; the experiment started on 24 Dec does.",
     "Slots: Short 1 (n 20) 441 views, stayed 27.2 %, score 0.496; Short 2 (n 19) 308 views, 26.9 %, 0.468 (94 % of Short 1). videosPerDay kept at 2 on 24 Dec: Shorts since 13 Dec average 271 views (n 20), above the line of 204 set on 17 Dec.",
     "Publish hour (shrunk): 12:30 0.476 (n 7, 354 views, stayed 24.4 %), 17:30 0.468 (n 8, 213 views, 29 %), 20:00 0.445 (n 14, 185 views, 26.7 %): close together; the lead of 12:30 rests on Marble Yard 22 Dec.",
-    "Length: the experiment ended level on 24 Dec (15-17 s 0.476 vs 19-22 s 0.473, n 10 each). Hook text: ended level on 21 Dec. Titles (hints): emoji 0.563 shrunk (n 8) vs none 0.484 (n 36), but since 8 Dec only 3 with one (0.481 vs 0.448); no question 0.509 (n 24) vs question 0.49 (n 20).",
+    "Hook, length and publish-time tests of 9-22 Dec were coupled by a bug (hook and length on the same arm in 17 of 18 Shorts, hook and time always opposite): they compared packages (first person + 15-17 s + 12:30 vs result only + 19-22 s + 17:30), which came out level (length 0.476 vs 0.473, n 10 each). Each knob alone is still open; worth a retest when a place is free. Fixed 24 Dec.",
     "Visits: 149 visitors on playtoki.app in 17-23 Dec (10-16 Dec: 119), 10 from YouTube (before: 1), 9 of them on 22 Dec alone; 23 Dec had 30 visitors, none from YouTube. X sent 0. Subscribers 22 (+1 in 7 days).",
-    "The long video of 19 Dec (the related video) has 1,097 views, only 2 more than the day before, although the two Shorts of 23 Dec that point to it had 628 views by then: a sign that few viewers follow the related video (one day, so a hint). Average view 50 of 125 s."
+    "The long video of 19 Dec (the related video) has 1,097 views, only 2 more than the day before, although the two Shorts of 23 Dec that point to it had 628 views by then: a sign that few viewers follow the related video (one day, so a hint). Average view 50 of 125 s.",
+    "Titles (hints): emoji 0.563 shrunk (n 8) vs none 0.484 (n 36), but since 8 Dec only 3 with one (0.481 vs 0.448); no question 0.509 (n 24) vs question 0.49 (n 20)."
   ]
 }
