@@ -3416,6 +3416,114 @@
       "drive": "https://drive.google.com/file/d/1id5xMABI1vn_AK26_fqvQI9PR1dBA0r3/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-25",
+      "slot": 1,
+      "game": "popline",
+      "games": [
+        "popline",
+        "wattage",
+        "coastr",
+        "debtdrifter"
+      ],
+      "title": "Popline",
+      "link": "https://playtoki.app/game/popline",
+      "format": "showpiece",
+      "round": null,
+      "scene": 3,
+      "shots": [
+        {
+          "game": "popline",
+          "scene": 3,
+          "seed": 19630,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "popline",
+          "scene": 0,
+          "seed": 19631,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "popline",
+          "scene": 1,
+          "seed": 19632,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "wattage",
+          "scene": 2,
+          "seed": 19640,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "coastr",
+          "scene": 1,
+          "seed": 19641,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "debtdrifter",
+          "scene": 2,
+          "seed": 19642,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 19630,
+      "playbook_version": 19,
+      "experiments": [],
+      "publish_time": "17:30",
+      "idea": {
+        "name": "They can't agree",
+        "world": "one screen sawn into two rival halves, a different game living on either side of the saw cut",
+        "opening": "a furious ink boss shoves up from below against silent deep space, the jagged seam grinding between them",
+        "move": "the seam is alive: it bites with teeth, pivots like a clock hand, then curls until both rivals chase each other as a spinning yin-yang of gameplay",
+        "type": "an argument in dialogue, each half speaks from its own side of the cut",
+        "ending": "each half owns only half the letters, sliced lengthwise; they slide past each other, miss, and finally line up into a readable address",
+        "card": "opposites",
+        "lines": [
+          "I want quiet.",
+          "I want chaos.",
+          "Build it.",
+          "Break it.",
+          "Mine.",
+          "Is yours free?",
+          "Yes. Yours?",
+          "Same.",
+          "Deal."
+        ]
+      },
+      "hook": "I want quiet. / I want chaos.",
+      "question": null,
+      "pinned_comment": "Which half are you: quiet or chaos? Both are free on playtoki.app",
+      "youtube_title": "I made two games fight over one screen #Shorts",
+      "description": "Two halves of one screen, and they can't agree on anything: silent space against angry ink, building a theme park against breaking a boss. Until they find the one thing they have in common.\n\nPopline is a hand-drawn tower defense where ink floods your notebook and pencils, staplers and a doodle hero hold it back. Free, no download.\n▶ Play: https://playtoki.app/game/popline\n\nAlso in the video: Debtdrifter and Coastr, both free on https://playtoki.app\n\n#towerdefense #browsergames #indiegame #freegames #Shorts",
+      "instagram_caption": null,
+      "voiceover": null,
+      "voice": null,
+      "music_prompt": "Instrumental electro tango duel, exactly 120 BPM, starts on beat one without an intro: staccato bandoneon stabs, sharp pizzicato and spiccato strings, stomping tango bass and kick on every beat, handclaps, castanets, dramatic and cheeky, two instruments arguing back and forth, builds with a whirling violin run to a sudden short stop, then a triumphant full return and a clean ending, no vocals",
+      "music": "music-27ab4ba4013df9981e2b.mp3",
+      "length": 20.02,
+      "cost": {
+        "credits": 300,
+        "usd": 0.0487,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/15NRqqrBG8sG12-uHgrFx-fI7_uqu41rX/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
