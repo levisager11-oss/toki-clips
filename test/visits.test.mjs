@@ -1,7 +1,7 @@
 // Experiments about visits to playtoki.app, and waiting for the drawing kit.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { visitsByArm } from '../src/analyze.mjs';
+import { longGain, visitsByArm } from '../src/analyze.mjs';
 import { assignArms, blockArm, check, loadPlaybook } from '../src/playbook.mjs';
 import { pick, hasLongVideo } from '../src/pick.mjs';
 import { waitForKit } from '../src/showpiece.mjs';
@@ -27,6 +27,17 @@ test('visits: the first day of a block is left out, a clear lead wins', () => {
 test('visits: one or two visitors never make a winner, and half the blocks are not enough', () => {
   assert.match(visitsByArm(e, days(24, (arm, i) => (i === 6 ? 2 : 0))).verdict, /too few visitors to tell \(2\)/);
   assert.equal(visitsByArm(e, days(12, (arm) => (arm === 'B' ? 9 : 0))).verdict, 'collecting');
+});
+
+test('views a long video gains in its own first days are not the work of an arm', () => {
+  const row = (video_id, published, views, length_s = '125') => ({ video_id, published, views: String(views), length_s });
+  const old = row('old', '2026-12-19', 1099), young = row('new', '2026-12-26', 20), short = row('s', '2026-12-19', 100, '20');
+  const next = [row('old', '2026-12-19', 1105), row('new', '2026-12-26', 400), row('s', '2026-12-19', 900, '20')];
+  assert.equal(longGain([old, young, short], next, '2026-12-28'), 6);
+  assert.equal(longGain([old, young, short], next, '2026-12-31'), 386);
+  assert.equal(longGain([young], next, '2026-12-28'), null, 'nothing to measure is not a zero');
+  assert.equal(longGain([old], [], '2026-12-28'), 0);
+  assert.equal(longGain([old], null, '2026-12-28'), null);
 });
 
 test('the playbook must keep one test about visits', () => {

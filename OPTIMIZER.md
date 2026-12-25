@@ -111,7 +111,7 @@ numbers behind it.
    - **One of them is always about visits** (`"measure": "visits"`; `playbook.mjs check` insists on it). Visits are known per
      day, not per video, so its arms take turns in blocks: `blockDays` (3-7), `minBlocks` (2 or more, per arm), `started`. The
      report leaves out the first day of each block and decides by `VISITS`: visitors from YouTube first, then the views the
-     long videos gained. A visits winner is adopted only if its mean score is not clearly worse (more than 0.08 below).
+     long videos gained (not in their first 5 days, when YouTube shows a new one around by itself). A visits winner is adopted only if its mean score is not clearly worse (more than 0.08 below).
      `too few visitors to tell` ends it too: keep the default and test something bigger, not a finer wording. When it ends,
      start the next one the same day.
    - At most 3 run at once, one per knob. When one ends, start the next from the ideas below or

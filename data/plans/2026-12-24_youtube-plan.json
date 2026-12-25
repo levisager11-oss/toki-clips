@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-24",
+  "videos": [
+    {
+      "slot": 1,
+      "game": "overloaded",
+      "file": "2026-12-24_overloaded_best-moments.mp4",
+      "video_id": "Lk1y2c8sCck",
+      "title": "I made a bike game where every parcel makes it wobblier #Shorts",
+      "publish_at": "2026-12-24 17:30",
+      "status": "scheduled",
+      "related": "I made 20 free browser games. Here's every one of them",
+      "test": [
+        {
+          "id": "opening-idea-vs-moment",
+          "knob": "opening_line",
+          "arm": "A"
+        },
+        {
+          "id": "cta-address-vs-linked-video",
+          "knob": "cta",
+          "arm": "A"
+        },
+        {
+          "id": "delivery-excited-vs-calm",
+          "knob": "delivery",
+          "arm": "B"
+        }
+      ],
+      "pinned_comment": "Would you play it safe with five parcels, or go for ten and hope for the best in the corners?",
+      "problem": null
+    },
+    {
+      "slot": 2,
+      "game": "blocktown",
+      "file": "2026-12-24_blocktown_hook-voiceover.mp4",
+      "video_id": "YQrUTGZLdOA",
+      "title": "I made a city builder where my city catches fire at night #Shorts",
+      "publish_at": "2026-12-24 20:00",
+      "status": "scheduled",
+      "related": "I made 20 free browser games. Here's every one of them",
+      "test": [
+        {
+          "id": "opening-idea-vs-moment",
+          "knob": "opening_line",
+          "arm": "B"
+        },
+        {
+          "id": "cta-address-vs-linked-video",
+          "knob": "cta",
+          "arm": "A"
+        },
+        {
+          "id": "delivery-excited-vs-calm",
+          "knob": "delivery",
+          "arm": "A"
+        }
+      ],
+      "pinned_comment": "Two buildings on fire in the middle of the night: would you save them, or clear the block and build something new?",
+      "problem": "Leerer Entwurf '2026 12 24 blocktown hook voiceover' blieb zusätzlich in Studio liegen (nicht gelöscht)"
+    }
+  ]
+}

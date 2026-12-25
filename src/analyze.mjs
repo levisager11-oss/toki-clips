@@ -130,11 +130,26 @@ export function pBest(arms, iterations = 4000) {
   return wins;
 }
 
+/** YouTube shows a new long video around by itself in its first days (19 Dec 2026: +345, +576, +153, then +2 views a day). */
+const LONG_LAUNCH_DAYS = 5;
+
+/**
+ * Views the long videos gained between two daily snapshots, without those still in their launch days:
+ * that wave would be counted for whichever arm runs in the week a new one comes out.
+ * null when there is no next snapshot or no long video old enough.
+ */
+export function longGain(rows, nextRows, date) {
+  if (!nextRows) return null;
+  const next = Object.fromEntries(nextRows.map((r) => [r.video_id, num(r.views)]));
+  const settled = rows.filter((r) => r.video_id && num(r.length_s) > 65 && Date.parse(date) - Date.parse(r.published) >= LONG_LAUNCH_DAYS * 864e5);
+  return settled.length ? settled.reduce((x, r) => { const v = num(r.views) ?? 0; return x + Math.max(0, (next[r.video_id] ?? v) - v); }, 0) : null;
+}
+
 /**
  * An experiment about visits to playtoki.app ("measure": "visits"). Its arms take turns in blocks of
  * days, because visits are known per day and not per video. The first day of each block is left out:
  * most of its visitors still come from the arm before.
- * @param days  [{ date, visitors, from_youtube, long_gain }], full days only (long_gain: views the long videos gained that day)
+ * @param days  [{ date, visitors, from_youtube, long_gain }], full days only (long_gain: see longGain)
  */
 export function visitsByArm(e, days) {
   const arms = Object.fromEntries(Object.keys(e.arms).map((a) => [a, { days: 0, blocks: new Set(), youtube: [], visitors: [], long: [] }]));
@@ -243,13 +258,11 @@ export function analyze({ now = Date.now() } = {}) {
     formatWeights: Object.fromEntries(Object.entries(byFormat).filter(([f]) => f !== 'montage').map(([f, x]) => [f, toWeight(x.shrunk, 0.3, 2)])),
   };
 
-  // Visits per full day, and the views the long videos gained from that day's snapshot to the next.
+  // Visits per full day, and the views the long videos past their launch days gained from that day's snapshot to the next.
   const visitDays = (() => {
     const file = path.join(DATA, 'snapshots', latest.date, 'daily.csv');
-    const longs = (s) => Object.fromEntries((s?.rows ?? []).filter((r) => num(r.length_s) > 65).map((r) => [r.video_id, num(r.views) ?? 0]));
     return (fs.existsSync(file) ? parseCsv(fs.readFileSync(file, 'utf8')) : []).filter((r) => r.partial_day !== 'yes').map((r) => {
-      const i = snaps.findIndex((s) => s.date === r.date), a = longs(snaps[i]), b = longs(snaps[i + 1]);
-      const gain = i >= 0 && snaps[i + 1] ? Object.keys(a).reduce((x, id) => x + Math.max(0, (b[id] ?? a[id]) - a[id]), 0) : null;
+      const i = snaps.findIndex((s) => s.date === r.date), gain = i >= 0 ? longGain(snaps[i].rows, snaps[i + 1]?.rows, r.date) : null;
       return { date: r.date, visitors: num(r.visitors), from_youtube: num(r.from_youtube), long_gain: gain };
     });
   })();
