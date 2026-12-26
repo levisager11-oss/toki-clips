@@ -16,3 +16,8 @@ test('impossible48: plausible counts and snapshots after 48 h pass', () => {
   assert.equal(impossible48(0, 1213, [{ age: 70, views: 1209 }]), false); // nothing to contradict it
   assert.equal(impossible48(null, 100, [{ age: 20, views: 50 }]), false);
 });
+
+test('impossible48: views that YouTube took back later do not make the count impossible', () => {
+  // Dominoes, 2026-12-26: 282 views at ~18 h, corrected by YouTube to 248 a day later; views_48h 253 is right.
+  assert.equal(impossible48(253, 248, [{ age: 18, views: 282 }, { age: 42, views: 248 }]), false);
+});

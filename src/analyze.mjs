@@ -73,12 +73,13 @@ function plans() {
 }
 
 /** True when a "48 hour views" count cannot be right: above today's views, or below the views of a
- *  snapshot taken before the Short was 48 hours old (views never go down). 5 % + 5 views slack. */
+ *  snapshot taken before the Short was 48 hours old. YouTube sometimes takes views back (282 -> 248 in a day, Dec 2026),
+ *  so an early snapshot only counts up to the views of today. 5 % + 5 views slack. */
 export function impossible48(v48, viewsNow, snaps = []) {
   if (v48 == null) return false;
   const more = (v) => v != null && v > v48 * 1.05 + 5;
   if (viewsNow != null && v48 > viewsNow * 1.05 + 5) return true;
-  return snaps.some((s) => s.age <= 48 && more(s.views));
+  return snaps.some((s) => s.age <= 48 && s.views != null && more(Math.min(s.views, viewsNow ?? s.views)));
 }
 
 export function hookStyle(h) {
@@ -205,7 +206,7 @@ export function analyze({ now = Date.now() } = {}) {
     const ageNow = (latest.at - publishedAt) / HOUR;
     const v48 = num(r.views_48h);
     // A 48-hour count is impossible when it is higher than the views now, or lower than a snapshot
-    // taken before the Short was 48 hours old (views never go down). One such row means the
+    // taken before the Short was 48 hours old and YouTube did not take those views back since. One such row means the
     // dashboard read the column wrongly that day: then the whole column is ignored (below).
     const early = snaps.map((s) => ({ age: (s.at - publishedAt) / HOUR, views: num(s.rows.find((x) => x.video_id === r.video_id)?.views) }));
     const v48bad = impossible48(v48, num(r.views), early);
