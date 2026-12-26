@@ -3696,6 +3696,78 @@
       "drive": "https://drive.google.com/file/d/1cIBfVyB8hXOSWmKXYxmA81UWkFZyhrmU/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-26",
+      "slot": 2,
+      "game": "wattage",
+      "games": [
+        "wattage"
+      ],
+      "title": "Wattage",
+      "link": "https://playtoki.app/game/wattage",
+      "format": "fast-forward",
+      "round": null,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "wattage",
+          "scene": 0,
+          "seed": 74028,
+          "primary": true,
+          "timescale": 4
+        }
+      ],
+      "seed": 74028,
+      "playbook_version": 20,
+      "experiments": [
+        {
+          "id": "opening-idea-vs-moment",
+          "knob": "opening_line",
+          "arm": "B"
+        },
+        {
+          "id": "cta-address-vs-linked-video",
+          "knob": "cta",
+          "arm": "A"
+        },
+        {
+          "id": "delivery-excited-vs-calm",
+          "knob": "delivery",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "MY TURBINES LIGHT THE TOWN",
+      "opening": {
+        "scene": 0,
+        "at": 21.5,
+        "motion": 2.66,
+        "hook_at": "low"
+      },
+      "question": "What would you power first?",
+      "pinned_comment": "What would you power first: the neighbours, the shops or the city hall?",
+      "youtube_title": "I made a game where my backyard powers the town #Shorts",
+      "description": "Wind turbines, solar panels, a sun tracker and batteries go up in one backyard, the houses sign up, and at night the windows light up.\n\nWattage is a first-person power-empire sim: start with empty pockets, build wind, sun and batteries, win customers and ride out storms until the coal plant goes cold. Free, no download.\n▶ Play: https://playtoki.app/game/wattage\n\n#wattage #browsergames #indiegame #gamedev #simulation #Shorts",
+      "instagram_caption": null,
+      "voiceover": "[excited] Look, the whole town just lit up! I made a game where one backyard ends up powering the neighbours. [mischievously] More wind, more sun, a box of batteries... and more houses sign up. [mischievously] Now watch the sun go down. [curious] What would you power first? [excited] Wattage is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Upbeat electronic indie pop instrumental: bright synth plucks, a driving beat at 122 bpm, a warm build that accelerates, hopeful lift near the end, clean ending, no vocals",
+      "music": "music-5f95d5c8de37156c55a9.mp3",
+      "length": 18.57,
+      "cost": {
+        "credits": 372,
+        "usd": 0.0604,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/1DFux503lbtYMAac_kko-0Uj7qwvTVdkd/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
