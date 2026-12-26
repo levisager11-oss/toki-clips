@@ -1,16 +1,6 @@
 {
   "claims": [
     {
-      "id": "mxypkkm8-1208",
-      "date": "2026-12-22",
-      "slot": 2,
-      "format": "best-moments",
-      "games": [
-        "bankroll"
-      ],
-      "at": "2026-12-22T12:57:07.424Z"
-    },
-    {
       "id": "my02vihz-1014",
       "date": "2026-12-23",
       "slot": 1,
@@ -75,6 +65,16 @@
         "fabric"
       ],
       "at": "2026-12-25T12:57:06.423Z"
+    },
+    {
+      "id": "my4d6o9v-21268",
+      "date": "2026-12-26",
+      "slot": 1,
+      "format": "three-reasons",
+      "games": [
+        "dos"
+      ],
+      "at": "2026-12-26T11:57:00.643Z"
     }
   ]
 }
