@@ -1,16 +1,6 @@
 {
   "claims": [
     {
-      "id": "my050fz7-1182",
-      "date": "2026-12-23",
-      "slot": 2,
-      "format": "fast-forward",
-      "games": [
-        "localhost"
-      ],
-      "at": "2026-12-23T12:57:08.323Z"
-    },
-    {
       "id": "my1ibgob-5230",
       "date": "2026-12-24",
       "slot": 1,
@@ -67,11 +57,11 @@
       "id": "my4fbyhp-24719",
       "date": "2026-12-26",
       "slot": 2,
-      "format": "fast-forward",
+      "format": "best-moments",
       "games": [
-        "wattage"
+        "contrail"
       ],
-      "at": "2026-12-26T12:57:06.397Z"
+      "at": "2026-12-26T12:57:28.588Z"
     }
   ]
 }
