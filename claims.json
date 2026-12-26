@@ -1,19 +1,6 @@
 {
   "claims": [
     {
-      "id": "my02vihz-1014",
-      "date": "2026-12-23",
-      "slot": 1,
-      "format": "showpiece",
-      "games": [
-        "apex",
-        "blocktown",
-        "popline",
-        "lot-47"
-      ],
-      "at": "2026-12-23T11:57:49.495Z"
-    },
-    {
       "id": "my050fz7-1182",
       "date": "2026-12-23",
       "slot": 2,
@@ -75,6 +62,16 @@
         "dos"
       ],
       "at": "2026-12-26T11:57:00.643Z"
+    },
+    {
+      "id": "my4fbyhp-24719",
+      "date": "2026-12-26",
+      "slot": 2,
+      "format": "fast-forward",
+      "games": [
+        "wattage"
+      ],
+      "at": "2026-12-26T12:57:06.397Z"
     }
   ]
 }
