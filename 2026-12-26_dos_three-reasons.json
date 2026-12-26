@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-26",
+  "slot": 1,
+  "game": "dos",
+  "games": [
+    "dos"
+  ],
+  "title": "Dos",
+  "link": "https://playtoki.app/game/dos",
+  "format": "three-reasons",
+  "round": null,
+  "scene": 1,
+  "shots": [
+    {
+      "game": "dos",
+      "scene": 1,
+      "seed": 86773,
+      "primary": true,
+      "timescale": 1
+    },
+    {
+      "game": "dos",
+      "scene": 2,
+      "seed": 86774,
+      "primary": false,
+      "timescale": 1
+    },
+    {
+      "game": "dos",
+      "scene": 3,
+      "seed": 86775,
+      "primary": false,
+      "timescale": 1
+    }
+  ],
+  "seed": 86773,
+  "playbook_version": 20,
+  "experiments": [
+    {
+      "id": "opening-idea-vs-moment",
+      "knob": "opening_line",
+      "arm": "B"
+    },
+    {
+      "id": "cta-address-vs-linked-video",
+      "knob": "cta",
+      "arm": "A"
+    },
+    {
+      "id": "delivery-excited-vs-calm",
+      "knob": "delivery",
+      "arm": "B"
+    }
+  ],
+  "publish_time": "17:30",
+  "hook": "I SWAPPED MY WHOLE HAND",
+  "opening": {
+    "scene": 1,
+    "at": 0.1,
+    "motion": 3.36,
+    "hook_at": "low"
+  },
+  "question": "Would you swap your hand?",
+  "pinned_comment": "You hold ten cards and the leader has four: would you swap right away or save the swap card for later?",
+  "youtube_title": "I made a card game where you can swap your whole hand #Shorts",
+  "description": "I throw a swap card and my ten cards become four. Then a turbo turn, dice that backfire on me, and a shield that blocks my plus two.\n\nDos is a fast card game that fights back: match suits and numbers, throw chaos cards and charge energy for a shield, a card trade or a turbo turn. Play online with up to 6 friends or solo against bots. Free, no download.\n▶ Play: https://playtoki.app/game/dos\n\n#cardgame #indiegame #browsergames #gamedev #Shorts",
+  "instagram_caption": null,
+  "voiceover": "[mischievously] Watch my ten cards become four. I made a card game where hands get swapped, plus three more tricks. Turbo lets me play twice in a row. [laughs] The dice can backfire on me. And a shield blocks my plus two. [curious] Would you swap your hand? Dos is free on playtoki.app.",
+  "voice": "Charlie",
+  "music_prompt": "Upbeat chiptune-flavoured electro pop instrumental for a cheeky card game: snappy claps, playful synth bass, bright square-wave plucks, 120 bpm, room for a voice, building tension, clean ending, no vocals",
+  "music": "music-9fde55534df27b81f977.mp3",
+  "length": 19.17,
+  "cost": {
+    "credits": 366,
+    "usd": 0.0594,
+    "paid": true
+  },
+  "qa": {
+    "ok": true,
+    "failed": [],
+    "retries": 0
+  },
+  "drive": "https://drive.google.com/file/d/1cIBfVyB8hXOSWmKXYxmA81UWkFZyhrmU/view?usp=drivesdk",
+  "uploaded": "drive",
+  "problems": []
+}
