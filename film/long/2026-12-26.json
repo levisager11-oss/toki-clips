@@ -1,0 +1,376 @@
+{
+ "angle": "Five small rules and jokes hidden in the code of the games: a loop that pushes slow marbles, laptops that share one crack, a wing that needs a rival, a driver who gives up on red, riders who judge the ride.",
+ "youtube_title": "This marble loop is cheating (and 4 more secrets in my games)",
+ "description": "A marble loop that quietly helps, a rear wing with a condition, and roller coaster riders who tell you whether the ride is any good. Five small rules from the code of my browser games: you see each one, and then you see it again with the spot marked.",
+ "hashtags": [
+  "#gamedev",
+  "#indiegame",
+  "#browsergames"
+ ],
+ "tags": [
+  "game secrets",
+  "game development",
+  "hidden details in games",
+  "marble run",
+  "indie game",
+  "browser games",
+  "roller coaster game",
+  "city builder",
+  "racing game",
+  "how games work"
+ ],
+ "pinned_comment": "Which of the five would you have spotted? And should I take the cheat out of the loop? All the games: https://playtoki.app",
+ "music_prompt": "Instrumental, no vocals, curious and playful chill groove: soft marimba, muted plucked bass, light brushed drums, small vibraphone answers, 96 bpm, sly detective mood, plenty of space for a voice, clean ending",
+ "music_mood": "chill",
+ "thumbnail": {
+  "clip": "marble-yard-s0",
+  "at": 21.35,
+  "lines": [
+   "THIS LOOP",
+   "CHEATS"
+  ],
+  "hot": 1
+ },
+ "x": {
+  "from": 0,
+  "to": 35,
+  "post": "The loop in my marble game cheats. If a marble comes in too slow, the loop pushes it round, so the others don't get stuck behind it. I put five hidden rules like this into one video. #gamedev",
+  "reply": "Build a track and try to catch it: https://playtoki.app/game/marble-yard"
+ },
+ "chapters": [
+  {
+   "name": "This loop is cheating",
+   "beats": [
+    {
+     "say": "[curious] This loop is cheating.",
+     "clip": "marble-yard-s90",
+     "at": 20.15,
+     "speed": 0.6,
+     "label": false,
+     "before": 0.3,
+     "hold": 0.5
+    },
+    {
+     "say": "I made the game, so I know. You'd never notice.",
+     "clip": "marble-yard-s0",
+     "at": 23.3,
+     "label": false,
+     "hold": 0.3
+    },
+    {
+     "say": "There are small rules like this in all my games. Here are five of them.",
+     "label": false,
+     "hold": 0.6,
+     "shots": [
+      {
+       "clip": "apex-s3",
+       "at": 7.3
+      },
+      {
+       "clip": "coastr-s1",
+       "at": 1.6
+      },
+      {
+       "clip": "blocktown-s2",
+       "at": 5
+      },
+      {
+       "clip": "localhost-s0",
+       "at": 17
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The loop that helps",
+   "beats": [
+    {
+     "say": "In Marble Yard you build the track, and then eight marbles race down it.",
+     "clip": "marble-yard-s0",
+     "at": 3.2,
+     "hold": 0.8
+    },
+    {
+     "say": "They roll, they bump into each other, they swing up the walls. That's all physics.",
+     "clip": "marble-yard-s0",
+     "at": 11.3,
+     "hold": 0.3
+    },
+    {
+     "say": "[mischievously] Except in here.",
+     "clip": "marble-yard-s90",
+     "at": 20.2,
+     "speed": 0.35,
+     "hold": 0.3
+    },
+    {
+     "say": "If a marble gets too slow to stay on, the loop pushes it. Just enough to make it round.",
+     "clip": "marble-yard-s90",
+     "at": 20.95,
+     "speed": 0.13,
+     "draw": "loop",
+     "hold": 0.8
+    },
+    {
+     "say": "Otherwise one slow marble comes back down, and a whole crowd gets stuck.",
+     "clip": "marble-yard-s90",
+     "at": 20.3,
+     "speed": 0.33,
+     "hold": 0.9
+    }
+   ]
+  },
+  {
+   "title": "The same crack",
+   "beats": [
+    {
+     "say": "In localhost you start with one tiny computer in your bedroom.",
+     "clip": "localhost-s0",
+     "at": 0.3,
+     "hold": 0.3
+    },
+    {
+     "say": "Soon you can afford laptops. Old ones.",
+     "clip": "localhost-s0",
+     "at": 11.5,
+     "until": 16.8,
+     "hold": 0.5
+    },
+    {
+     "say": "[curious] Now look at the screens.",
+     "clip": "localhost-s0",
+     "at": 18.2,
+     "speed": 0.8,
+     "zoom": 1.76,
+     "focus": [
+      0.612,
+      0.4
+     ],
+     "hold": 1.0
+    },
+    {
+     "say": "Every single one is cracked. And it's always the same crack.",
+     "clip": "localhost-s0",
+     "at": 18.2,
+     "speed": 0.45,
+     "zoom": 1.76,
+     "focus": [
+      0.612,
+      0.4
+     ],
+     "draw": "cracks",
+     "hold": 0.5
+    },
+    {
+     "say": "[laughs] It's three pixels. I drew it once.",
+     "clip": "localhost-s0",
+     "at": 18.4,
+     "speed": 0.4,
+     "zoom": 1.76,
+     "focus": [
+      0.612,
+      0.4
+     ],
+     "draw": "pixels",
+     "hold": 0.8
+    },
+    {
+     "say": "The shop even admits it: the screen is broken, so technically it's a server.",
+     "clip": "localhost-s0",
+     "at": 19.0,
+     "speed": 0.45,
+     "zoom": 1.76,
+     "focus": [
+      0.612,
+      0.4
+     ],
+     "draw": "quote",
+     "hold": 1.0
+    }
+   ]
+  },
+  {
+   "title": "The wing that needs a rival",
+   "beats": [
+    {
+     "say": "In Apex, the rear wing can open. Then the car is faster on the straights.",
+     "clip": "apex-s3",
+     "at": 5.0,
+     "hold": 0.4
+    },
+    {
+     "say": "[curious] Watch the wing on the green car.",
+     "clip": "apex-s93",
+     "at": 13.7,
+     "speed": 0.36,
+     "zoom": 2.3,
+     "focus": [
+      0.547,
+      0.6
+     ],
+     "draw": "wing",
+     "hold": 0.2
+    },
+    {
+     "say": "There. It opened at the green line.",
+     "clip": "apex-s93",
+     "at": 14.62,
+     "speed": 0.2,
+     "zoom": 3.3,
+     "focus": [
+      0.55,
+      0.575
+     ],
+     "draw": "wing",
+     "hold": 0.7
+    },
+    {
+     "say": "But only because somebody is less than one second ahead.",
+     "clip": "apex-s93",
+     "at": 15.2,
+     "speed": 0.13,
+     "zoom": 2.9,
+     "focus": [
+      0.545,
+      0.55
+     ],
+     "draw": "second",
+     "hold": 0.8
+    },
+    {
+     "say": "With nobody in front of you, it stays shut. The leader has to do without.",
+     "clip": "apex-s3",
+     "at": 17.2,
+     "hold": 0.9
+    }
+   ]
+  },
+  {
+   "title": "Twenty seconds of patience",
+   "beats": [
+    {
+     "say": "In Blocktown, every car is driving somewhere, and every car stops at a red light.",
+     "clip": "blocktown-s2",
+     "at": 0.6,
+     "hold": 0.3
+    },
+    {
+     "say": "[mischievously] For a while.",
+     "clip": "blocktown-s2",
+     "at": 8.1,
+     "hold": 0.5
+    },
+    {
+     "say": "The first car in the queue counts how long it has been standing there. After twenty seconds, it goes. Even on red.",
+     "clip": "blocktown-s2",
+     "at": 10.6,
+     "draw": "patience",
+     "hold": 0.8,
+     "zoom": 1.7,
+     "focus": [
+      0.33,
+      0.42
+     ]
+    },
+    {
+     "say": "It only happens in a really bad jam. But without it, a ring of full roads could lock up for good.",
+     "clip": "blocktown-s2",
+     "at": 18.6,
+     "hold": 0.8,
+     "speed": 0.46,
+     "zoom": 1.35,
+     "focus": [
+      0.36,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The honest passengers",
+   "beats": [
+    {
+     "say": "Last one. In Coastr, watch the people in the front cars.",
+     "clip": "coastr-s1",
+     "at": 2.7,
+     "speed": 0.68,
+     "zoom": 1.5,
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "hold": 0.3
+    },
+    {
+     "say": "Fast: arms up.",
+     "clip": "coastr-s91",
+     "at": 6.72,
+     "speed": 0.3,
+     "zoom": 2.6,
+     "focus": [
+      0.535,
+      0.565
+     ],
+     "draw": "arms",
+     "hold": 0.4
+    },
+    {
+     "say": "Then come the red brakes. [laughs] And the arms go down.",
+     "clip": "coastr-s91",
+     "at": 7.32,
+     "speed": 0.28,
+     "zoom": 2.6,
+     "focus": [
+      0.535,
+      0.565
+     ],
+     "draw": "arms",
+     "hold": 0.8
+    },
+    {
+     "say": "They only do it above thirty-two kilometres an hour, and never on the way up.",
+     "clip": "coastr-s1",
+     "at": 1.9,
+     "speed": 0.7,
+     "zoom": 1.5,
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "draw": "speed",
+     "hold": 0.4
+    },
+    {
+     "say": "So if you build a boring coaster, nobody lifts a hand.",
+     "clip": "coastr-s1",
+     "at": 10.2,
+     "speed": 0.8,
+     "zoom": 1.5,
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "hold": 1.0
+    },
+    {
+     "say": "All of these games are free, on playtoki.app.",
+     "clip": "coastr-s3",
+     "at": 11.5,
+     "draw": "address",
+     "hold": 0.6,
+     "label": false
+    },
+    {
+     "say": "[curious] Which of the five would you have spotted?",
+     "clip": "marble-yard-s90",
+     "at": 20.2,
+     "speed": 0.4,
+     "draw": "address",
+     "hold": 2.0,
+     "label": false
+    }
+   ]
+  }
+ ]
+}
