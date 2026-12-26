@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-26",
+  "card": "what-you-never-notice",
+  "kind": "weekly",
+  "youtube_title": "This marble loop is cheating (and 4 more secrets in my games)",
+  "angle": "Five small rules and jokes hidden in the code of the games: a loop that pushes slow marbles, laptops that share one crack, a wing that needs a rival, a driver who gives up on red, riders who judge the ride.",
+  "games": [
+    "marble-yard",
+    "localhost",
+    "apex",
+    "blocktown",
+    "coastr"
+  ],
+  "seconds": 141.8,
+  "lines": [
+    "[curious] This loop is cheating.",
+    "I made the game, so I know. You'd never notice.",
+    "There are small rules like this in all my games. Here are five of them.",
+    "In Marble Yard you build the track, and then eight marbles race down it.",
+    "They roll, they bump into each other, they swing up the walls. That's all physics.",
+    "[mischievously] Except in here.",
+    "If a marble gets too slow to stay on, the loop pushes it. Just enough to make it round.",
+    "Otherwise one slow marble comes back down, and a whole crowd gets stuck.",
+    "In localhost you start with one tiny computer in your bedroom.",
+    "Soon you can afford laptops. Old ones.",
+    "[curious] Now look at the screens.",
+    "Every single one is cracked. And it's always the same crack.",
+    "[laughs] It's three pixels. I drew it once.",
+    "The shop even admits it: the screen is broken, so technically it's a server.",
+    "In Apex, the rear wing can open. Then the car is faster on the straights.",
+    "[curious] Watch the wing on the green car.",
+    "There. It opened at the green line.",
+    "But only because somebody is less than one second ahead.",
+    "With nobody in front of you, it stays shut. The leader has to do without.",
+    "In Blocktown, every car is driving somewhere, and every car stops at a red light.",
+    "[mischievously] For a while.",
+    "The first car in the queue counts how long it has been standing there. After twenty seconds, it goes. Even on red.",
+    "It only happens in a really bad jam. But without it, a ring of full roads could lock up for good.",
+    "Last one. In Coastr, watch the people in the front cars.",
+    "Fast: arms up.",
+    "Then come the red brakes. [laughs] And the arms go down.",
+    "They only do it above thirty-two kilometres an hour, and never on the way up.",
+    "So if you build a boring coaster, nobody lifts a hand.",
+    "All of these games are free, on playtoki.app.",
+    "[curious] Which of the five would you have spotted?"
+  ],
+  "cost": {
+    "credits": 785,
+    "usd": 0.1274
+  },
+  "qa": {
+    "ok": true,
+    "failed": []
+  },
+  "publish_time": "18:45",
+  "description": "A marble loop that quietly helps, a rear wing with a condition, and roller coaster riders who tell you whether the ride is any good. Five small rules from the code of my browser games: you see each one, and then you see it again with the spot marked.\n\n▶ Play free, no download: https://playtoki.app\n\nMarble Yard: https://playtoki.app/game/marble-yard\nlocalhost: https://playtoki.app/game/localhost\nApex: https://playtoki.app/game/apex\nBlocktown: https://playtoki.app/game/blocktown\nCoastr: https://playtoki.app/game/coastr\n\n0:00 This loop is cheating\n0:10 The loop that helps\n0:37 The same crack\n1:04 The wing that needs a rival\n1:26 Twenty seconds of patience\n1:51 The honest passengers\n\n#gamedev #indiegame #browsergames",
+  "tags": [
+    "game secrets",
+    "game development",
+    "hidden details in games",
+    "marble run",
+    "indie game",
+    "browser games",
+    "roller coaster game",
+    "city builder",
+    "racing game",
+    "how games work"
+  ],
+  "pinned_comment": "Which of the five would you have spotted? And should I take the cheat out of the loop? All the games: https://playtoki.app",
+  "video": {
+    "file": "2026-12-26_long.mp4",
+    "parts": [
+      "2026-12-26_long.mp4.00",
+      "2026-12-26_long.mp4.01",
+      "2026-12-26_long.mp4.02",
+      "2026-12-26_long.mp4.03"
+    ],
+    "bytes": 158043755,
+    "sha256": "f05a425cfbe84e2a6b9a6a989ad38e366c6f389f7e9e27dac0142d9fcc40d8fe"
+  },
+  "thumbnail": "2026-12-26_long_thumb.jpg",
+  "x": {
+    "video": "2026-12-26_long_x.mp4",
+    "post": "The loop in my marble game cheats. If a marble comes in too slow, the loop pushes it round, so the others don't get stuck behind it. I put five hidden rules like this into one video. #gamedev",
+    "reply": "Build a track and try to catch it: https://playtoki.app/game/marble-yard",
+    "alt": null
+  }
+}
