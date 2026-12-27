@@ -92,6 +92,9 @@ export function hookStyle(h) {
 }
 const lengthBucket = (s) => (s == null ? 'unknown' : s < 17 ? '<17s' : s <= 20 ? '17-20s' : '>20s');
 const openingBucket = (m) => (m == null ? null : m < 6 ? 'calm (under 6)' : m <= 12 ? 'medium (6-12)' : 'lively (over 12)');
+/** Which game a Short counts for. A montage or a showpiece shows several games and wins or loses by its own making (the first
+ *  two showpieces, Dec 2026: stayed 16 and 13 %), so it has its own line and does not move the weight of its lead game. */
+export const gameGroup = (s) => (['montage', 'showpiece'].includes(s.format) ? `(${s.format})` : s.game);
 const hourBucket = (t) => (t ? `${t.slice(0, 2)}:00` : 'unknown');
 const hasEmoji = (t) => /\p{Extended_Pictographic}/u.test(t ?? '');
 
@@ -252,10 +255,10 @@ export function analyze({ now = Date.now() } = {}) {
   };
   const toWeight = (shrunk, lo, hi) => +Math.min(hi, Math.max(lo, 2 ** ((shrunk - 0.5) / 0.15))).toFixed(2);
 
-  const byGame = group('game');
+  const byGame = group(gameGroup);
   const byFormat = group('format');
   const suggested = {
-    gameWeights: Object.fromEntries(Object.entries(byGame).filter(([g]) => g !== '(montage)' && g !== 'null').map(([g, x]) => [g, toWeight(x.shrunk, BOUNDS.gameWeight[0] + 0.15, 2.5)])),
+    gameWeights: Object.fromEntries(Object.entries(byGame).filter(([g]) => !g.startsWith('(') && g !== 'null').map(([g, x]) => [g, toWeight(x.shrunk, BOUNDS.gameWeight[0] + 0.15, 2.5)])),
     formatWeights: Object.fromEntries(Object.entries(byFormat).filter(([f]) => f !== 'montage').map(([f, x]) => [f, toWeight(x.shrunk, 0.3, 2)])),
   };
 

@@ -128,7 +128,8 @@ numbers behind it.
      7 days before (`report.md` → Voice), never alternate daily.
 2. **Game weights** (`games.weights`): move each toward `report.md` → suggested, by at most 0.4
    a day. Keep all weights within the bounds. A game with fewer than 2 scored Shorts keeps
-   `newGameWeight` (leave it out of `weights`). New games in `games.json` join automatically.
+   `newGameWeight` (leave it out of `weights`). Showpieces and montages show several games and count
+   for no game (own lines in the report). New games in `games.json` join automatically.
 3. **Format weights** (`formats.weights`): toward the suggestion, at most 0.3 a day. A format
    goes to 0 (off) only after 5+ scored Shorts with shrunk ≤ 0.40; at least 2 stay on.
    `showpiece` (SHOWPIECE.md) is weighted like the others (it starts at 1 and comes at most every

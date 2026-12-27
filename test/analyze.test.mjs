@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { impossible48 } from '../src/analyze.mjs';
+import { gameGroup, impossible48 } from '../src/analyze.mjs';
 
 test('impossible48: a 48-hour count below an earlier snapshot is impossible', () => {
   // Apex, 2026-12-09: views_48h 18, but the snapshot at ~42 h already showed 1,214 views.
@@ -20,4 +20,12 @@ test('impossible48: plausible counts and snapshots after 48 h pass', () => {
 test('impossible48: views that YouTube took back later do not make the count impossible', () => {
   // Dominoes, 2026-12-26: 282 views at ~18 h, corrected by YouTube to 248 a day later; views_48h 253 is right.
   assert.equal(impossible48(253, 248, [{ age: 18, views: 282 }, { age: 42, views: 248 }]), false);
+});
+
+test('gameGroup: a film with several games does not count for its lead game', () => {
+  assert.equal(gameGroup({ game: 'popline', format: 'showpiece' }), '(showpiece)');
+  assert.equal(gameGroup({ game: '(montage)', format: 'montage' }), '(montage)');
+  assert.equal(gameGroup({ game: 'popline', format: 'best-moments' }), 'popline');
+  assert.equal(gameGroup({ game: 'blocktown', format: null }), 'blocktown');
+  assert.equal(gameGroup({ game: null, format: null }), null);
 });
