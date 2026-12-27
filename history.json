@@ -3768,6 +3768,97 @@
       "drive": "https://drive.google.com/file/d/1DFux503lbtYMAac_kko-0Uj7qwvTVdkd/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-27",
+      "slot": 1,
+      "game": null,
+      "games": [
+        "contrail",
+        "lowtide",
+        "thaw",
+        "pushback",
+        "tackt"
+      ],
+      "title": "Toki montage",
+      "link": "https://playtoki.app",
+      "format": "montage",
+      "round": null,
+      "scene": 3,
+      "shots": [
+        {
+          "game": "contrail",
+          "scene": 3,
+          "seed": 64392,
+          "primary": true
+        },
+        {
+          "game": "lowtide",
+          "scene": 3,
+          "seed": 64393,
+          "primary": true
+        },
+        {
+          "game": "thaw",
+          "scene": 3,
+          "seed": 64394,
+          "primary": true
+        },
+        {
+          "game": "pushback",
+          "scene": 3,
+          "seed": 64395,
+          "primary": true
+        },
+        {
+          "game": "tackt",
+          "scene": 1,
+          "seed": 64396,
+          "primary": true
+        }
+      ],
+      "seed": 64392,
+      "playbook_version": 21,
+      "experiments": [
+        {
+          "id": "cta-address-vs-linked-video",
+          "knob": "cta",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "17:30",
+      "hook": "I CAUGHT A FALLING STAR",
+      "opening": {
+        "scene": 3,
+        "at": 4.5,
+        "motion": 28.71,
+        "hook_at": "low"
+      },
+      "question": "Which one would you play first?",
+      "pinned_comment": "Which one would you play first: the frozen lake, the airline, the railway, the airport or the sandcastles?",
+      "youtube_title": "I made a lake where you catch falling stars, and 4 more games #Shorts",
+      "description": "Five of the browser games I made: catch a falling star on a frozen lake, draw air routes from Mexico City, lay railways across Italy, park planes at a winter airport and build sandcastles by the sea.\n\nThaw, Contrail, Tackt, Pushback and Lowtide are free on Toki, no download.\n▶ Play: https://playtoki.app\n\n#browsergames #indiegame #cozygames #tycoon #gamedev #Shorts",
+      "instagram_caption": null,
+      "voiceover": "[excited] I made a frozen lake where you catch falling stars! Here, I draw a route, and the plane takes off. Next, railways across Italy. [mischievously] In this one, every plane wants a gate. [impressed] And here, I build castles before the tide comes in. [curious] Which one would you play first? [excited] Tap the video below, my games are linked right there!",
+      "voice": "Charlie",
+      "music_prompt": "Upbeat, varied instrumental indie-electronic for a games montage: glassy bells, plucked synth arpeggio, soft marimba, bouncy bass, light claps, 122 bpm, bright sparkling start with an early lift, clean ending, no vocals",
+      "music": "music-5e7a2d7733f4f55efb01.mp3",
+      "length": 20.8,
+      "cost": {
+        "credits": 420,
+        "usd": 0.0681,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1gRSTZ1s7PtSJLVKQL9FfIGMpPax38App/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": [
+        "Tackt scene 3 (mountain-lines) recorded a deadlocked, still network (seeds 64396 and 7); scene 1 (rush-hour) was used instead"
+      ]
     }
   ],
   "skipped": [
