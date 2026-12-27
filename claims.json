@@ -1,26 +1,6 @@
 {
   "claims": [
     {
-      "id": "my1ibgob-5230",
-      "date": "2026-12-24",
-      "slot": 1,
-      "format": "best-moments",
-      "games": [
-        "overloaded"
-      ],
-      "at": "2026-12-24T11:57:23.627Z"
-    },
-    {
-      "id": "my1kg9l5-31308",
-      "date": "2026-12-24",
-      "slot": 2,
-      "format": "hook-voiceover",
-      "games": [
-        "blocktown"
-      ],
-      "at": "2026-12-24T12:57:06.953Z"
-    },
-    {
       "id": "my2xrb8x-30073",
       "date": "2026-12-25",
       "slot": 1,
@@ -86,6 +66,16 @@
         "tackt"
       ],
       "at": "2026-12-27T11:57:02.342Z"
+    },
+    {
+      "id": "my5urzbg-13059",
+      "date": "2026-12-27",
+      "slot": 2,
+      "format": "three-reasons",
+      "games": [
+        "lot-47"
+      ],
+      "at": "2026-12-27T12:57:14.380Z"
     }
   ]
 }
