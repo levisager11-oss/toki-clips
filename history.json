@@ -3859,6 +3859,95 @@
       "problems": [
         "Tackt scene 3 (mountain-lines) recorded a deadlocked, still network (seeds 64396 and 7); scene 1 (rush-hour) was used instead"
       ]
+    },
+    {
+      "date": "2026-12-27",
+      "slot": 2,
+      "game": "lot-47",
+      "games": [
+        "lot-47"
+      ],
+      "title": "Lot 47",
+      "link": "https://playtoki.app/game/lot-47",
+      "format": "three-reasons",
+      "round": null,
+      "scene": 4,
+      "shots": [
+        {
+          "game": "lot-47",
+          "scene": 4,
+          "seed": 97893,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "lot-47",
+          "scene": 0,
+          "seed": 97894,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "lot-47",
+          "scene": 2,
+          "seed": 97895,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 97893,
+      "playbook_version": 21,
+      "experiments": [
+        {
+          "id": "opening-idea-vs-moment",
+          "knob": "opening_line",
+          "arm": "A"
+        },
+        {
+          "id": "cta-address-vs-linked-video",
+          "knob": "cta",
+          "arm": "B"
+        },
+        {
+          "id": "delivery-excited-vs-calm",
+          "knob": "delivery",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "I PAID 475 FOR A FAKE",
+      "opening": {
+        "scene": 4,
+        "at": 7.1,
+        "motion": 0.13,
+        "hook_at": "low"
+      },
+      "question": "Would you lie about the cat?",
+      "pinned_comment": "The cat is in perfect condition and only you know it: do you tell the truth, or say it was glued back together?",
+      "youtube_title": "I made an auction game where every lie comes out #Shorts",
+      "description": "I paid 475 for a dinosaur egg and it was a forgery. Then I told everyone a perfect cat statue was glued back together.\n\nLot 47 is an auction game I made: every bidder knows a different secret about what a lot is really worth. Bid live, bluff, and see every lot laid open at the end. Play with 3 to 6 friends or alone against computer bidders. Free, no download.\n▶ Play: https://playtoki.app/game/lot-47\n\n#auctiongame #bluffing #browsergames #indiegame #Shorts",
+      "instagram_caption": null,
+      "voiceover": "I made an auction game where everyone knows one secret. [whispers] One: only I know this book is from a skip. [mischievously] Two: I can lie. This perfect cat? Glued back together. [laughs] Three: every lie comes out. Even mine. [curious] Would you lie about the cat? Tap the video below, the link to Lot 47 is right there.",
+      "voice": "Charlie",
+      "music_prompt": "Playful sneaky swing instrumental for an auction house full of bluffers: pizzicato strings, upright bass, brushed drums, muted brass, 116 bpm, tension rising towards the end, room for a calm voice, clean ending, no vocals",
+      "music": "music-1a7e4e87736206c05813.mp3",
+      "length": 22.33,
+      "cost": {
+        "credits": 422,
+        "usd": 0.0685,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 2
+      },
+      "drive": "https://drive.google.com/file/d/1UCuuW3k3GDQJgSN4sZ9yHAqGjAjNLQsW/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": [
+        "The opening second measures as nearly still (advice only): the game is mostly tables, the livelier seconds are page turns over empty pages.",
+        "22 s long, about 1 s over the playbook target of 16-21 s."
+      ]
     }
   ],
   "skipped": [
