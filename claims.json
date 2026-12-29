@@ -1,16 +1,6 @@
 {
   "claims": [
     {
-      "id": "my4d6o9v-21268",
-      "date": "2026-12-26",
-      "slot": 1,
-      "format": "three-reasons",
-      "games": [
-        "dos"
-      ],
-      "at": "2026-12-26T11:57:00.643Z"
-    },
-    {
       "id": "my4fbyhp-24719",
       "date": "2026-12-26",
       "slot": 2,
@@ -73,6 +63,16 @@
         "contrail"
       ],
       "at": "2026-12-28T12:57:14.825Z"
+    },
+    {
+      "id": "my8nimxz-24066",
+      "date": "2026-12-29",
+      "slot": 1,
+      "format": "hook-voiceover",
+      "games": [
+        "marble-yard"
+      ],
+      "at": "2026-12-29T11:57:19.656Z"
     }
   ]
 }
