@@ -4192,6 +4192,92 @@
       "drive": "https://drive.google.com/file/d/1uUz1PhzRWJvG-YuLXeNhRe2Dw-v-xFJX/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-29",
+      "slot": 2,
+      "game": "lowtide",
+      "games": [
+        "lowtide"
+      ],
+      "title": "Lowtide",
+      "link": "https://playtoki.app/game/lowtide",
+      "format": "best-moments",
+      "round": null,
+      "scene": 4,
+      "shots": [
+        {
+          "game": "lowtide",
+          "scene": 4,
+          "seed": 55099,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "lowtide",
+          "scene": 0,
+          "seed": 55100,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "lowtide",
+          "scene": 1,
+          "seed": 55101,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 55099,
+      "playbook_version": 23,
+      "experiments": [
+        {
+          "id": "opening-idea-vs-moment",
+          "knob": "opening_line",
+          "arm": "A"
+        },
+        {
+          "id": "cta-address-vs-linked-video",
+          "knob": "cta",
+          "arm": "B"
+        },
+        {
+          "id": "delivery-excited-vs-calm",
+          "knob": "delivery",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "A WAVE HIT MY CASTLE",
+      "opening": {
+        "scene": 1,
+        "at": 9.8,
+        "motion": 6.27,
+        "hook_at": "low"
+      },
+      "question": "Build it taller or thicker?",
+      "pinned_comment": "Your castle against the tide: would you build it taller, or with thicker walls?",
+      "youtube_title": "I made a sandcastle game where the tide fights back 🌊 #Shorts",
+      "description": "I press walls and towers out of sand, then the tide comes in. Tower after tower slumps into the water, and my flag is still standing.\n\nLowtide is a sandcastle game I made: scoop, pour, pat and press towers, dig moats, plant your flag and ring the bell, and the sea rises higher every time. Free, no download.\n▶ Play: https://playtoki.app/game/lowtide\n\n#sandcastle #beach #browsergames #indiegame #Shorts",
+      "instagram_caption": null,
+      "voiceover": "[excited] I made a sandcastle game where the tide fights back! [curious] I press walls and towers out of sand. [gasps] Then the water comes right round it. [impressed] Tower after tower slumps... [excited] but my flag is still up! [curious] Would you build it taller, or thicker? [excited] Tap the video below, the link to Lowtide is right there!",
+      "voice": "Charlie",
+      "music_prompt": "Breezy beach pop instrumental for a sandcastle against the sea: ukulele, marimba, hand percussion, an early lift at three seconds, swelling into big drums as the waves come, 118 bpm, room for a voice, clean ending, no vocals",
+      "music": "music-b0b417ad3d832028353a.mp3",
+      "length": 18.77,
+      "cost": {
+        "credits": 387,
+        "usd": 0.0628,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1stGsM-85i807RjKGq1db1sMXuER_LB8i/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
