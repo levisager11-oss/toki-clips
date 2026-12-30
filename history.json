@@ -4357,6 +4357,88 @@
       "drive": "https://drive.google.com/file/d/1AmhVqTEh6PDJ87DwxXI9YeNn3VkolcK_/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-30",
+      "slot": 2,
+      "game": "blocktown",
+      "games": [
+        "blocktown"
+      ],
+      "title": "Blocktown",
+      "link": "https://playtoki.app/game/blocktown",
+      "format": "best-moments",
+      "round": null,
+      "scene": 2,
+      "shots": [
+        {
+          "game": "blocktown",
+          "scene": 2,
+          "seed": 67093,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "blocktown",
+          "scene": 0,
+          "seed": 67094,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 67093,
+      "playbook_version": 24,
+      "experiments": [
+        {
+          "id": "opening-idea-vs-moment",
+          "knob": "opening_line",
+          "arm": "B"
+        },
+        {
+          "id": "cta-address-vs-linked-video",
+          "knob": "cta",
+          "arm": "B"
+        },
+        {
+          "id": "delivery-excited-vs-calm",
+          "knob": "delivery",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "MY BRIDGE IS JAMMED",
+      "opening": {
+        "scene": 2,
+        "at": 7.4,
+        "motion": 9.41,
+        "hook_at": "high"
+      },
+      "question": "Second bridge or a wider road?",
+      "pinned_comment": "My bridge is jammed: would you build a second bridge or make the road wider?",
+      "youtube_title": "I made a city builder and my bridge is jammed #Shorts",
+      "description": "Cars, vans and lorries queue at one crossing by the bridge. Go back to when it was a small town: a few houses, then an office on an empty corner, then a tower.\n\nBlocktown is a 3D city builder in your browser: draw curved roads, paint zones and keep the traffic flowing. Free, no download.\n▶ Play: https://playtoki.app/game/blocktown\n\n#citybuilder #simulation #browsergames #indiegame #gamedev #Shorts",
+      "instagram_caption": null,
+      "voiceover": "Look at the queue on my bridge. I made a city builder where I draw every road, and everyone drives on them. [impressed] One empty corner becomes an office, then a tower. [mischievously] Now everybody wants through this one crossing. [curious] Would you build a second bridge, or a wider road? Tap the video below, the link to play Blocktown is right there.",
+      "voice": "Charlie",
+      "music_prompt": "Bright modern lo-fi house instrumental for a busy little city: warm electric piano plucks, bouncy round bass, soft claps, shuffling hi-hats, 120 bpm, starts at once, an early lift at three seconds, driving but cosy, clean ending, no vocals",
+      "music": "music-97f3fb34873cd6cb191e.mp3",
+      "length": 21.25,
+      "cost": {
+        "credits": 423,
+        "usd": 0.0686,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/1L6pFlZKfzySahR5QG7ntiuM-PHd32p4B/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": [
+        "Scene 3 (winter) was left out: its recording ran into the time limit; the video uses scenes 2 and 0",
+        "The first version (402 credits) was replaced because one line named a crane that was hardly on screen: this video cost 825 credits in all"
+      ]
     }
   ],
   "skipped": [
