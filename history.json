@@ -4278,6 +4278,85 @@
       "drive": "https://drive.google.com/file/d/1stGsM-85i807RjKGq1db1sMXuER_LB8i/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-30",
+      "slot": 1,
+      "game": "apex",
+      "games": [
+        "apex"
+      ],
+      "title": "Apex",
+      "link": "https://playtoki.app/game/apex",
+      "format": "hook-voiceover",
+      "round": null,
+      "scene": 4,
+      "shots": [
+        {
+          "game": "apex",
+          "scene": 4,
+          "seed": 44344,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "apex",
+          "scene": 2,
+          "seed": 44345,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 44344,
+      "playbook_version": 24,
+      "experiments": [
+        {
+          "id": "opening-idea-vs-moment",
+          "knob": "opening_line",
+          "arm": "A"
+        },
+        {
+          "id": "cta-address-vs-linked-video",
+          "knob": "cta",
+          "arm": "B"
+        },
+        {
+          "id": "delivery-excited-vs-calm",
+          "knob": "delivery",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "17:30",
+      "hook": "ONE BUMP, FIVE PLACES GONE",
+      "opening": {
+        "scene": 4,
+        "at": 15.3,
+        "motion": 12.76,
+        "hook_at": "high"
+      },
+      "question": "Brake, or go for the gap?",
+      "pinned_comment": "The car ahead leaves a small gap in the rain: do you brake, or do you go for it?",
+      "youtube_title": "I made a racing game where one bump costs five places #Shorts",
+      "description": "I'm fifth on a snowy circuit, I touch the blue car, and one after the other they all come past. Then a race in the rain, with spray everywhere.\n\nApex is a 3D formula racer in your browser: ten cars, six circuits, dry or in the rain. Free, no download.\n▶ Play: https://playtoki.app/game/apex\n\n#racinggame #formularacing #browsergames #indiegame #gamedev #Shorts",
+      "instagram_caption": null,
+      "voiceover": "I made a racing game where one bump costs me five places. I'm fifth, right next to the blue car. [mischievously] We touch... and five cars come past. [laughs] Now I'm last. And in the rain, I can barely see them. [curious] Would you brake, or go for the gap? Tap the video below, the link to Apex is right there.",
+      "voice": "Charlie",
+      "music_prompt": "Driving electronic rock instrumental for a wheel-to-wheel formula race: pulsing synth bass, big tight drums, muted guitar riff, 140 bpm, race-day energy with room for a calm voice, a lift at three seconds, clean ending, no vocals",
+      "music": "music-81549761bce29dd76dc1.mp3",
+      "length": 21.17,
+      "cost": {
+        "credits": 402,
+        "usd": 0.0652,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/1AmhVqTEh6PDJ87DwxXI9YeNn3VkolcK_/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
