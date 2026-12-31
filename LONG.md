@@ -39,6 +39,8 @@ three videos in one sentence each, drop the first one, take the one
   scene shows; `grep -rn "about:" <path>`);
 - that a stranger who has never heard of Toki would click: it is about a thing (traffic, bluffing, northern lights), not
   about "my games";
+- whose title and thumbnail make sense to somebody who has never seen the games: "This marble loop is cheating (and 4 more secrets in my games)"
+  was shown 485 times and clicked by 0.2 % (27-31 Dec 2026); "I made 20 free browser games. Here's every one of them" got 1,114 views;
 - that no earlier video was (`before`; `long.mjs voice` compares the title and the angle and refuses a repeat).
 
 Write `runs/long-<date>/concept.json`: `{"angle": "...", "shoot": [{"game": "hub", "scene": 1, "seconds": 24, "seed": 7}, ...]}`.
