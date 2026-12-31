@@ -7,7 +7,8 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { args, log, readJson, writeJson, ROOT } from './util.mjs';
 import { speak, compose, subscription, ledger, MUSIC_CREDITS_PER_SECOND } from './eleven.mjs';
-import { buildTimeline, joinBeats } from './edit.mjs';
+import { beatTimes, buildTimeline, joinBeats, wordsFrom } from './edit.mjs';
+import { levelsOfFile, pauseNear } from './voice.mjs';
 import { FORMATS } from './formats.mjs';
 import { budgetState } from './budget.mjs';
 import { loadPlaybook } from './playbook.mjs';
@@ -60,7 +61,7 @@ export async function produce(runDir, { free = false } = {}) {
   if (!script) throw new Error('script.json missing: write it first (see DAILY.md)');
   const F = FORMATS[plan.format];
   const problems = [];
-  const { text } = joinBeats(script.beats);
+  const { text, spans } = joinBeats(script.beats);
 
   // Footage.
   const clips = plan.clips.filter((c) => c.ok).map((c) => {
@@ -88,6 +89,9 @@ export async function produce(runDir, { free = false } = {}) {
     const dst = path.join(runDir, 'vo.mp3');
     normalise(v.file, dst, -16, -1.5, ['-ar', '44100', '-b:a', '192k']);
     voice = { src: 'vo.mp3', alignment: v.alignment, duration: v.duration };
+    // Where the call to action is cut off the rest: in the pause that is heard, not at the time the alignment gives.
+    const [prev, next] = beatTimes(wordsFrom(v.alignment), spans).slice(-2);
+    if (prev && next) { voice.split = pauseNear(levelsOfFile(dst), prev.end, next.start); log(`pause before the call to action ${voice.split.start}-${voice.split.end}s (timings: ${prev.end.toFixed(2)}-${next.start.toFixed(2)}s)`); }
     log(`voice ${v.duration.toFixed(1)}s, ${v.credits} credits`);
   }
 

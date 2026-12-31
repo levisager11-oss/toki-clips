@@ -19,6 +19,7 @@ import { budgetState } from './budget.mjs';
 import { speak, compose, ledger, transcribe, MUSIC_CREDITS_PER_SECOND } from './eleven.mjs';
 import { normalise } from './produce.mjs';
 import { loadPlaybook } from './playbook.mjs';
+import { levelsOfFile, onsetOf, pauseNear } from './voice.mjs';
 import { flashes, waitForKit } from './showpiece.mjs';
 
 const CONFIG = readJson(path.join(ROOT, 'config.json'));
@@ -125,10 +126,13 @@ async function voice(run, { free = false } = {}) {
     spoken = [];
     for (const [i, t] of texts.entries()) {
       const r = await speak(t.text, v.id, v.model, v.settings), file = `voice/${i}.mp3`, ws = wordsFrom(r.alignment);
-      fs.copyFileSync(r.file, path.join(run, file));
+      fs.copyFileSync(r.file, path.join(run, file)); const levels = levelsOfFile(r.file);
       // A beat is cut in the middle of the silence before its first and after its last word.
       const own = t.spans.map((s) => ws.filter((w) => w.i0 >= s[0] && w.i0 < s[1]));
-      spoken.push({ file, words: ws.map((w) => [w.text, w.start, w.end]), beats: own.map((w, k) => { if (!w.length) return null; const prev = own.slice(0, k).flat().at(-1)?.end ?? 0, next = own.slice(k + 1).flat()[0]?.start ?? r.duration; return [Math.max(w[0].start - .12, (prev + w[0].start) / 2), Math.min(w.at(-1).end + .22, (w.at(-1).end + next) / 2)]; }) });
+      spoken.push({ file, words: ws.map((w) => [w.text, w.start, w.end]), beats: own.map((w, k) => { if (!w.length) return null; const prev = own.slice(0, k).flat().at(-1)?.end, next = own.slice(k + 1).flat()[0]?.start;
+        // The pauses are the ones that are heard: the timings can be half a second off next to an audio tag (src/voice.mjs).
+        const before = prev == null ? null : pauseNear(levels, prev, w[0].start), after = next == null ? null : pauseNear(levels, w.at(-1).end, next);
+        return [before ? Math.max((before.start + before.end) / 2, before.end - .12) : Math.max(0, onsetOf(levels) - .12), after ? Math.min((after.start + after.end) / 2, after.start + .22) : Math.min(w.at(-1).end + .22, r.duration)]; }) });
     }
   }
   const tl = timeline(script, spoken, { titles: Object.fromEntries(allGames().map((g) => [g.slug, g.title])) });

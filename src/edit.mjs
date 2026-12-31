@@ -85,7 +85,7 @@ export function joinBeats(beats) {
   return { text, spans };
 }
 
-function beatTimes(words, spans) {
+export function beatTimes(words, spans) {
   return spans.map(([a, b]) => {
     const ws = words.filter((w) => w.i0 >= a && w.i0 < b);
     return ws.length ? { start: ws[0].start, end: ws.at(-1).end } : null;
@@ -146,7 +146,8 @@ const clampN = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
  * @param o.script   { hook, question, beats: [{ say, scene?, game?, at?, until?, card?, ask? }] };
  *                   the last beat is the call to action. "at"/"until" are seconds into the
  *                   scene's footage (as printed on the contact sheet).
- * @param o.voice    { src, alignment, duration } or null (no voice: captions come from the beats)
+ * @param o.voice    { src, alignment, duration, split } or null (no voice: captions come from the beats). split: the real
+ *                   pause before the call to action (src/voice.mjs), where the voice is cut in two
  * @param o.game     { title, slug } or null for the montage
  * @param o.cta      'link' sends the viewer to the linked video, anything else to the address
  */
@@ -179,8 +180,11 @@ export function buildTimeline(o) {
   // The last beat is the call to action. It is spoken while the game's link slides in over the
   // gameplay, which keeps running to the last frame.
   const cta = beats.at(-1);
-  const mainEnd = beats.length > 1 ? beats.at(-2).end : cta.end;
-  const ctaLen = cta.end - cta.start;
+  // The voice is cut in the pause that is really there, not where the timings put the next word (they are often late).
+  const split = beats.length > 1 ? o.voice?.split : null;
+  const cut = split ? Math.max(split.start, split.end - 0.1) : cta.start - 0.02;
+  const mainEnd = beats.length > 1 ? split?.start ?? beats.at(-2).end : cta.end;
+  const ctaLen = cta.end - cut;
   const endLen = Math.max(F.endCard ?? 2.6, ctaLen + 0.7);
   const gameplay = Math.max(mainEnd + VO_AT + 0.35, F.minGameplay ?? 0, MIN_LEN - endLen);
   let total = gameplay + endLen;
@@ -189,12 +193,12 @@ export function buildTimeline(o) {
   const endStart = +gameplay.toFixed(3);
   // Voice pieces: everything before the call to action at the start, the call to action at the end.
   const ctaAt = endStart + 0.25;
-  const shift = (t) => (t >= cta.start - 0.01 ? t - cta.start + ctaAt : t + VO_AT);
+  const shift = (t) => (t >= cta.start - 0.01 ? t - cut - 0.02 + ctaAt : t + VO_AT);
   const W = words.map((w) => ({ ...w, start: shift(w.start), end: shift(w.end) }));
   const B = beats.map((b) => ({ start: shift(b.start), end: shift(b.end) }));
   const voPieces = o.voice ? [
-    { src: o.voice.src, from: 0, to: cta.start - 0.02, at: VO_AT },
-    { src: o.voice.src, from: cta.start - 0.02, to: o.voice.duration + 0.1, at: ctaAt - 0.02 },
+    { src: o.voice.src, from: 0, to: split ? Math.min(cut, split.start + 0.08) : cut, at: VO_AT },
+    { src: o.voice.src, from: cut, to: o.voice.duration + 0.1, at: ctaAt - 0.02 },
   ] : [];
 
   // Hook: on screen until the first beat is said (at least 1.3 s, at most 2.6 s).

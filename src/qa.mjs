@@ -10,6 +10,7 @@ import { transcribe } from './eleven.mjs';
 import { before, textChecks, flashes } from './showpiece.mjs';
 import { motion } from './shoot.mjs';
 import { CALM, liveliness } from './opening.mjs';
+import { levelsOfFile, quietAt } from './voice.mjs';
 
 const ff = (argv) => spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...argv], { encoding: 'utf8', maxBuffer: 64 << 20 }).stderr ?? '';
 const probe = (file) => JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-show_streams', '-show_format', '-of', 'json', file]).toString());
@@ -133,6 +134,9 @@ export async function qa(runDir, { stt = true } = {}) {
     const musicDb = levelOver(musicFile, spans, 20 * Math.log10(props.audio.duckVol));
     const gap = voDb != null && musicDb != null ? +(voDb - musicDb).toFixed(1) : null;
     check('voice at least 10 dB above the music', gap != null && gap >= 10, `voice ${voDb} dB, ducked music ${musicDb} dB, gap ${gap} dB`);
+    // The voice is cut in two before the call to action: both sides of the cut have to be quiet, or a word is torn apart.
+    const pcs = props.audio.voPieces, lv = levelsOfFile(voFile);
+    if (pcs.length > 1) { const b = quietAt(lv, pcs[0].to, 'before'), f = quietAt(lv, pcs[1].from, 'after'); advise('the voice is cut in a pause', b >= 18 && f >= 18, `${b} dB and ${f} dB below the voice at the cut (18 or more)`); }
     // The music between lines should not be silent either.
     const musicAlone = levelOver(musicFile, [[0, props.duration]], 20 * Math.log10(props.audio.musicVol));
     check('music audible', musicAlone == null || musicAlone > -40, `${musicAlone} dB without voice`);
