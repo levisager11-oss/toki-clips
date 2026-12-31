@@ -1,16 +1,6 @@
 {
   "claims": [
     {
-      "id": "my7a7ubt-12769",
-      "date": "2026-12-28",
-      "slot": 2,
-      "format": "best-moments",
-      "games": [
-        "contrail"
-      ],
-      "at": "2026-12-28T12:57:14.825Z"
-    },
-    {
       "id": "my8nimxz-24066",
       "date": "2026-12-29",
       "slot": 1,
@@ -59,6 +49,16 @@
         "localhost"
       ],
       "at": "2026-12-31T11:57:01.935Z"
+    },
+    {
+      "id": "mybkjfa0-28589",
+      "date": "2026-12-31",
+      "slot": 2,
+      "format": "fast-forward",
+      "games": [
+        "coastr"
+      ],
+      "at": "2026-12-31T12:57:16.056Z"
     }
   ]
 }
