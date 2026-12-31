@@ -4518,6 +4518,78 @@
       "drive": "https://drive.google.com/file/d/1u_R9SOxQPKm7T3e3YzxNKXF2kWSxpP4y/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2026-12-31",
+      "slot": 2,
+      "game": "coastr",
+      "games": [
+        "coastr"
+      ],
+      "title": "Coastr",
+      "link": "https://playtoki.app/game/coastr",
+      "format": "fast-forward",
+      "round": null,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "coastr",
+          "scene": 0,
+          "seed": 53756,
+          "primary": true,
+          "timescale": 4
+        }
+      ],
+      "seed": 53756,
+      "playbook_version": 25,
+      "experiments": [
+        {
+          "id": "opening-idea-vs-moment",
+          "knob": "opening_line",
+          "arm": "B"
+        },
+        {
+          "id": "cta-address-vs-linked-video",
+          "knob": "cta",
+          "arm": "A"
+        },
+        {
+          "id": "delivery-excited-vs-calm",
+          "knob": "delivery",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "THIS WAS AN EMPTY MEADOW",
+      "opening": {
+        "scene": 0,
+        "at": 18.3,
+        "motion": 20.93,
+        "hook_at": "low"
+      },
+      "question": "Wooden coaster or steel?",
+      "pinned_comment": "Wooden coaster or steel: which one would you build over the pond first?",
+      "youtube_title": "I made a park game where the coaster runs over a pond 🎢 #Shorts",
+      "description": "An empty meadow turns into a whole theme park, fast-forwarded: paths, rides and stalls pop up, a steel coaster goes out over the pond piece by piece, then a wooden one joins it.\n\nCoastr is a theme park and roller coaster builder you play in the browser. Free, no download.\n▶ Play: https://playtoki.app/game/coastr\n\n#themepark #rollercoaster #tycoon #browsergames #indiegame #Shorts",
+      "instagram_caption": null,
+      "voiceover": "[excited] Look how packed my park is now! [mischievously] It started as just grass and a little pond. [impressed] I made a park game where you lay the coaster right over the water, piece by piece! [mischievously] Then I filled every corner with rides. [curious] Wooden coaster or steel? [excited] Coastr is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Upbeat fairground-flavoured pop instrumental: bouncy synth, glockenspiel, bright claps, plucked bass, 126 bpm, starts light and keeps building and accelerating in energy like a time-lapse, clean ending, no vocals",
+      "music": "music-946e6564aecaa0e15664.mp3",
+      "length": 18.05,
+      "cost": {
+        "credits": 370,
+        "usd": 0.06,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/13KHvuvD4SDCqO0DsdCXv3cDTFXg7ZS-c/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
