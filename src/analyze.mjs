@@ -114,21 +114,21 @@ function rank(values) {
 
 function rng(seed) { let s = seed >>> 0; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9 >>> 0) / 4294967296); }
 
-/** Probability that each arm has the best mean score (bootstrap). */
+/** Probability that each arm has the best mean score (bootstrap). Arms that draw level share the point: days without a visitor are often equal. */
 export function pBest(arms, iterations = 4000) {
   const names = Object.keys(arms).filter((a) => arms[a].length);
   const wins = Object.fromEntries(names.map((a) => [a, 0]));
   if (names.length < 2) return wins;
   const r = rng(42);
   for (let it = 0; it < iterations; it++) {
-    let best = null, bestV = -1;
+    let best = [], bestV = -1;
     for (const a of names) {
       const xs = arms[a]; let s = 0;
       for (let i = 0; i < xs.length; i++) s += xs[Math.floor(r() * xs.length)];
       const m = s / xs.length;
-      if (m > bestV) { bestV = m; best = a; }
+      if (m > bestV) { bestV = m; best = [a]; } else if (m === bestV) best.push(a);
     }
-    wins[best]++;
+    for (const a of best) wins[a] += 1 / best.length;
   }
   for (const a of names) wins[a] = +(wins[a] / iterations).toFixed(2);
   return wins;

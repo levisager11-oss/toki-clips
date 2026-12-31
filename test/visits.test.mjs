@@ -1,7 +1,7 @@
 // Experiments about visits to playtoki.app, and waiting for the drawing kit.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { longGain, visitsByArm } from '../src/analyze.mjs';
+import { longGain, pBest, visitsByArm } from '../src/analyze.mjs';
 import { assignArms, blockArm, check, loadPlaybook } from '../src/playbook.mjs';
 import { pick, hasLongVideo } from '../src/pick.mjs';
 import { waitForKit } from '../src/showpiece.mjs';
@@ -63,4 +63,9 @@ test('waiting for the drawing kit: until it is there, one restart, then give up'
   assert.deepEqual(run(['missing', 'installing', 'ready']), { ok: true, starts: 1, slept: 10 });
   assert.equal(run(['missing', 'installing', 'missing']).ok, false);
   assert.deepEqual(run(['installing'], 30), { ok: false, starts: 0, slept: 30 });
+});
+
+test('arms that are level share P(best): the first one does not win every tie', () => {
+  assert.deepEqual(pBest({ A: [0, 0, 0], B: [0, 0, 0] }), { A: 0.5, B: 0.5 });
+  assert.deepEqual(pBest({ A: [0, 0, 0], B: [2, 1, 3] }), { A: 0, B: 1 });
 });
