@@ -1,6 +1,6 @@
 {
-  "version": 25,
-  "updated": "2026-12-31",
+  "version": 26,
+  "updated": "2027-01-01",
   "goal": "reach+subs+visits",
   "score": {
     "weights": {
@@ -29,22 +29,23 @@
     "weights": {
       "blocktown": 1.59,
       "hub": 1.18,
-      "apex": 1.4,
+      "apex": 1.48,
       "marble-yard": 1.41,
-      "debtdrifter": 1.01,
-      "contrail": 1.05,
-      "fabric": 1.1,
+      "debtdrifter": 1.0,
+      "contrail": 0.99,
+      "fabric": 1.11,
       "popline": 1.4,
       "localhost": 1.2,
-      "pushback": 0.9,
+      "pushback": 0.91,
       "lot-47": 0.82,
-      "dos": 0.75,
-      "wattage": 0.9,
+      "dos": 0.76,
+      "wattage": 0.91,
       "tackt": 1.13,
       "coastr": 0.75,
       "upshot": 0.65,
       "bankroll": 0.82,
-      "overloaded": 0.73
+      "overloaded": 0.73,
+      "lowtide": 1.1
     },
     "newGameWeight": 1.3,
     "cooldownDays": 4,
@@ -52,10 +53,10 @@
   },
   "formats": {
     "weights": {
-      "best-moments": 1.05,
-      "three-reasons": 1.1,
+      "best-moments": 1.02,
+      "three-reasons": 1.11,
       "fast-forward": 0.82,
-      "hook-voiceover": 0.98,
+      "hook-voiceover": 1.12,
       "showpiece": 0.82
     },
     "montageSunday": true
@@ -233,20 +234,20 @@
     }
   ],
   "findings": [
-    "Views are YouTube 48 h views, or the snapshot nearest 48 h (at least 40 h) for the newest Shorts: 59 scored on 2026-12-31. Reach fell on 8 Dec: 15 Shorts before average 808 views, stayed 29.2 %, score 0.61; 44 since average 229 views, 26.3 %, 0.462. Cause unknown.",
-    "Since then: 8-12 Dec 151 views (n 9, stayed 22 %), 13-19 Dec 272 (n 15, 30 %), 20-26 Dec 209 (n 15, 23.2 %), 27-29 Dec 304 (n 5, 32.1 %). The last figure rests on Marble Yard (1,007) and the montage (381); the other three got 25, 75 and 31 views, so it is no recovery yet.",
-    "Newly scored 31 Dec: Marble Yard 29 Dec (hook-voiceover) 1,007 views at 42 h, stayed 38.6 %, 0.688, the most views since the fall; Contrail 28 Dec (best-moments) 75 views, 28 %, 0.42. Young: Apex 30 Dec 162 views at 18 h, 43.8 %; Blocktown 30 Dec 83 at 16 h, 28 %; Lowtide 29 Dec 86 at just under 40 h, 17 %.",
-    "Best since the fall: Marble Yard 29 Dec (hook-voiceover) 1,007 views, 0.688; Popline 15 Dec (best-moments) 731 views, stayed 52.8 % (the highest of all scored Shorts); Marble Yard 22 Dec (three-reasons) 860 views, 0.663; Blocktown 15 Dec (fast-forward) 427 views, 45 %; Localhost 23 Dec (fast-forward) 771 views, 0.609; Apex 13 Dec 578 views, 44.2 %.",
-    "Games (shrunk): Blocktown 0.6 and Marble Yard 0.575 (n 4 each), Popline and Apex 0.573 (n 2 each), Localhost 0.54, Hub 0.536 (n 3 each) lead; Upshot 0.408, Overloaded 0.432, Coastr 0.437 (n 2 each), Dos 0.439, Lot 47 0.457 (n 3 each), Bankroll 0.457 (n 2) trail. A score from very few views is weak evidence (Lot 47: 25 views 0.544, 31 views 0.322).",
-    "Repeat Shorts since 8 Dec are pulled down by the fall (Blocktown 1296 -> 284 -> 427 -> 66, Hub 1236 -> 209 -> 75, Contrail 971 -> 115 -> 75, Fabric 860 -> 46 -> 88, Debtdrifter 820 -> 52 -> 83 -> 25, Wattage 716 -> 483 -> 44, Lot 47 149 -> 25 -> 31, Bankroll 307 -> 38); Marble Yard (1246 -> 127 -> 860 -> 1007) and Localhost (615 -> 148 -> 771) came back. Scores across games are not fully comparable: move bigger weight changes in half steps.",
-    "Formats (shrunk): three-reasons 0.521 (n 18, 432 views, stayed 27.5 %), best-moments 0.511 (n 18, 387 views, 30.1 %) and hook-voiceover 0.509 (n 5, 264 views, 27.8 %; up from 0.48 through Marble Yard alone) are close together; fast-forward 0.457 (n 10, 293 views, 23.4 %) and showpiece 0.457 (n 2, 193 views, 14.5 %) trail. Montage (Sundays) 0.467 (n 4, 351 views, 26.6 %).",
+    "Views are YouTube 48 h views, or the snapshot nearest 48 h (at least 40 h) for the newest Shorts: 61 scored on 2027-01-01. Reach fell on 8 Dec: 15 Shorts before average 808 views, stayed 29.2 %, score 0.61; 46 since average 226 views, 26.5 %, 0.464. Cause unknown.",
+    "Since then: 8-12 Dec 151 views (n 9, stayed 22 %), 13-19 Dec 272 (n 15, 30 %), 20-26 Dec 209 (n 15, 23.2 %), 27-30 Dec 258 (n 7, 31.8 %). The last figure rests on Marble Yard (1,039) and the montage (381); the other five got 25 to 167 views, so reach has not recovered. Stayed to watch is up.",
+    "Newly scored 1 Jan: Apex 30 Dec (hook-voiceover) 167 views at 42 h, stayed 43.2 %, 0.631; Lowtide 29 Dec (best-moments) 87 views, 19.3 %, 0.372. Young: Blocktown 30 Dec 105 views at just under 40 h, 28.2 %; Localhost 31 Dec 29 at 18 h, 24.4 %; Coastr 31 Dec 80 at 16 h, 10.4 %.",
+    "Best since the fall: Marble Yard 29 Dec (hook-voiceover) 1,039 views, 0.686; Popline 15 Dec (best-moments) 731 views, stayed 52.8 % (the highest of all scored Shorts); Marble Yard 22 Dec (three-reasons) 860 views, 0.662; Blocktown 15 Dec (fast-forward) 427 views, 45 %; Localhost 23 Dec (fast-forward) 771 views, 0.612; Apex 13 Dec 578 views, 44.2 %.",
+    "Games (shrunk): Blocktown 0.601 (n 4), Apex 0.585 (n 3), Marble Yard 0.574 (n 4), Popline 0.573 (n 2), Localhost 0.54 and Hub 0.535 (n 3 each) lead; Upshot 0.406, Overloaded 0.432, Coastr 0.438 (n 2 each), Dos 0.441, Lot 47 0.457 (n 3 each), Bankroll 0.457 (n 2) trail. Apex is the steadiest: its three Shorts with played footage all held 43-46 % (1217, 578, 167 views). A score from very few views is weak evidence (Lot 47: 25 views 0.545, 31 views 0.322).",
+    "Repeat Shorts since 8 Dec are pulled down by the fall (Blocktown 1296 -> 284 -> 427 -> 66, Hub 1236 -> 209 -> 75, Contrail 971 -> 115 -> 75, Fabric 860 -> 46 -> 88, Debtdrifter 820 -> 52 -> 83 -> 25, Wattage 716 -> 483 -> 44, Lot 47 149 -> 25 -> 31, Bankroll 307 -> 38, Lowtide 338 -> 87, Apex 1217 -> 578 -> 167); Marble Yard (1246 -> 127 -> 860 -> 1039) and Localhost (615 -> 148 -> 771) came back. Scores across games are not fully comparable: move bigger weight changes in half steps.",
+    "Formats (shrunk): hook-voiceover 0.524 (n 6, 254 views, stayed 30.4 %; up from 0.48 through Marble Yard and Apex, both strong games), three-reasons 0.522 (n 18, 432 views, 27.5 %) and best-moments 0.504 (n 19, 372 views, 29.5 %) are close together; showpiece 0.458 (n 2, 193 views, 14.5 %) and fast-forward 0.457 (n 10, 293 views, 23.4 %) trail. Montage (Sundays) 0.468 (n 4, 351 views, 26.6 %).",
     "Showpieces, a hint only: both so far lose most viewers at once (stayed 16 % Apex 23 Dec, 12.9 % Popline 25 Dec); those who stay watch long (110 and 71 %). Once 3 are scored, compare their openings with the played footage of the other formats.",
-    "What goes with reach: stayed to watch (rank correlation with views +0.43 over all 59 Shorts, +0.28 over the 44 since 8 Dec). Retention does not: ret at 3 s -0.27, half-way -0.36 (Shorts shown to few people keep more). So the opening second is the lever: its picture, its first line (opening-idea-vs-moment) and its tone (delivery-excited-vs-calm).",
-    "The opening chosen from three (from 23 Dec), 11 scored: movement of 6 or more (n 5: 1 lively, 4 medium) 356 views, stayed 29.9 %, score 0.55; calm, under 6 (n 6) 163 views, 28.3 %, 0.4, and without Localhost (771 views, 45.9 %) 42 views and 24.8 %. A hint for moving openings, no rule yet: the calm ones are mostly card and menu games, and stayed to watch hardly differs.",
-    "Slots: Short 1 (n 27) 403 views, stayed 26.7 %, score 0.504; Short 2 (n 26) 267 views, 26.9 %, 0.473 (94 % of Short 1). videosPerDay kept at 2 on 31 Dec: Shorts since 13 Dec average 250 views (n 35), above the line of 204 set on 17 Dec.",
-    "Publish hour (shrunk): 12:30 0.495 (n 7, 354 views, stayed 24.4 %), 17:30 0.479 (n 15, 252 views, 27.3 %), 20:00 0.453 (n 21, 176 views, 26.8 %). 12:30 vs 20:00 for the second Short is worth a test when a place is free.",
-    "Length since 8 Dec: 17-20 s 0.495 (n 19, 269 views, stayed 29.3 %) vs under 17 s 0.437 (n 12, 257, 22.5 %) and over 20 s 0.438 (n 13, 146, 25.5 %). The length test of 9-24 Dec compared only 15-17 with 19-22 s, coupled with hook and time by a bug. Next length test when a place is free: 17-20 s against today's 16-21 s or 15-17 s.",
-    "Visits: 215 visitors on playtoki.app in 24-30 Dec (17-23 Dec: 149), 0 from YouTube (before: 10, 9 of them on 22 Dec in the launch wave of the long video); 1 from YouTube so far on 31 Dec. The rise in all visitors has no source in the data and has faded: 65 on 26 Dec, then 37, 13, 25, 18. X sent 0. Game starts 194 (before: 238); Sandwake 33 and Gloomwit 20 lead, neither in games.json. Subscribers 23 (+1 in 7 days).",
-    "The long video of 19 Dec has 1,114 views, 19 more than on 23 Dec. The second one (Marble Yard's loop, 27 Dec 18:45) still has 1 view, although three Shorts of 29 and 30 Dec point to it and ask viewers to tap it (Marble Yard 1,007 views, Apex 162, Blocktown 83): the owner's Studio screenshot of 31 Dec shows it is public, 485 thumbnail impressions, 0.2 % clicked, the 1 view from a channel page, none from a Short. The link is there (his screenshot of the Marble Yard Short, 1,028 views): so far nobody taps the related video, and title and thumbnail do not get clicked."
+    "What goes with reach: stayed to watch (rank correlation with views +0.42 over all 61 Shorts, +0.29 over the 46 since 8 Dec). Retention does not: ret at 3 s -0.25, half-way -0.38 (Shorts shown to few people keep more). So the opening second is the lever: its picture, its first line (opening-idea-vs-moment) and its tone (delivery-excited-vs-calm).",
+    "The opening chosen from three (from 23 Dec), 13 scored: movement of 6 or more (n 7: 2 lively, 5 medium) 295 views, stayed 30.3 %, score 0.536; calm, under 6 (n 6) 163 views, 28.3 %, 0.4. A hint for moving openings, no rule yet: the calm ones are mostly card and menu games, stayed to watch hardly differs, and the lively Coastr opening of 31 Dec (20.9) holds only 10.4 % at 16 h.",
+    "Slots: Short 1 (n 28) 396 views, stayed 27.3 %, score 0.509; Short 2 (n 27) 261 views, 26.7 %, 0.469 (92 % of Short 1). videosPerDay kept at 2 on 1 Jan: Shorts since 13 Dec average 244 views (n 37), above the line of 204 set on 17 Dec.",
+    "Publish hour (shrunk): 12:30 0.496 (n 7, 354 views, stayed 24.4 %), 17:30 0.488 (n 16, 249 views, 28.3 %), 20:00 0.45 (n 22, 172 views, 26.5 %). 12:30 vs 20:00 for the second Short is worth a test when a place is free.",
+    "Length since 8 Dec: 17-20 s 0.49 (n 20, 261 views, stayed 28.8 %) vs under 17 s 0.436 (n 12, 257, 22.5 %) and over 20 s 0.451 (n 14, 147, 26.7 %). The length test of 9-24 Dec compared only 15-17 with 19-22 s, coupled with hook and time by a bug. Next length test when a place is free: 17-20 s against today's 16-21 s or 15-17 s.",
+    "Visits: 205 visitors on playtoki.app in 25-31 Dec (18-24 Dec: 155), 1 from YouTube (31 Dec; before: 10, 9 of them on 22 Dec in the launch wave of the long video). The rise in all visitors has no source in the data and has faded: 65 on 26 Dec, then 37, 13, 25, 18, 14. X sent 0. Game starts 177 (before: 247); Sandwake 34 and Gloomwit 17 lead, neither in games.json. Subscribers 23 (+0 in 7 days).",
+    "The long video of 19 Dec stands still at 1,114 views. The second one (Marble Yard's loop, 27 Dec 18:45) has 2 views, although it is the related video of the Shorts of 29-31 Dec, and three of them ask viewers to tap it (Marble Yard 1,028 views, Apex 167, Blocktown 105). The owner's Studio screenshots of 31 Dec show it is public and linked: 485 thumbnail impressions, 0.2 % clicked, no view from a Short. Next to nobody taps the related video, and title and thumbnail do not get clicked."
   ]
 }
