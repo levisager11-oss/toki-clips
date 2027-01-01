@@ -4671,6 +4671,78 @@
       "problems": [
         "Thaw recorded very slowly (about 6 s a frame instead of 0.1-0.25 s; the software renderer uses one core): scene 2 was stopped at 14 of 30 s, and scene 4 was filmed in three parallel stretches and joined. The video itself passed every check."
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "slot": 2,
+      "game": "popline",
+      "games": [
+        "popline"
+      ],
+      "title": "Popline",
+      "link": "https://playtoki.app/game/popline",
+      "format": "fast-forward",
+      "round": null,
+      "scene": 0,
+      "shots": [
+        {
+          "game": "popline",
+          "scene": 0,
+          "seed": 91800,
+          "primary": true,
+          "timescale": 4
+        }
+      ],
+      "seed": 91800,
+      "playbook_version": 26,
+      "experiments": [
+        {
+          "id": "opening-idea-vs-moment",
+          "knob": "opening_line",
+          "arm": "A"
+        },
+        {
+          "id": "cta-address-vs-linked-video",
+          "knob": "cta",
+          "arm": "A"
+        },
+        {
+          "id": "delivery-excited-vs-calm",
+          "knob": "delivery",
+          "arm": "A"
+        }
+      ],
+      "publish_time": "20:00",
+      "hook": "THE INK KEEPS COMING",
+      "opening": {
+        "scene": 0,
+        "at": 20.8,
+        "motion": 6.65,
+        "hook_at": "high"
+      },
+      "question": "Pencils first, or glue?",
+      "pinned_comment": "What goes down first on your blank page: a pencil, the rubber band or the glue?",
+      "youtube_title": "I made a tower defense game where pencils fight ink ✏️ #Shorts",
+      "description": "Eight waves of ink in fast-forward: it starts with a pencil, a rubber band on a ruler and a bottle of glue on a blank page, then a doodle hero joins in and the waves get huge.\n\nPopline is a hand-drawn tower defense: defend your notebook from ink with 12 towers, 2 heroes, 8 pages and big ink bosses. Free, no download.\n▶ Play: https://playtoki.app/game/popline\n\n#towerdefense #indiegame #browsergames #gamedev #Shorts",
+      "instagram_caption": null,
+      "voiceover": "[excited] I made a tower defense game where pencils and glue fight a flood of ink! [mischievously] Three little towers, and here it comes. [impressed] My doodle hero joins in... [gasps] and the waves get huge! [curious] Pencils first, or glue? [excited] Popline is free on playtoki.app!",
+      "voice": "Charlie",
+      "music_prompt": "Bouncy quirky pizzicato strings, marimba and handclaps, starting light and sneaky and steadily accelerating, building and adding layers to a bright playful finish, around 132 bpm, room for a voice, clean ending, no vocals",
+      "music": "music-6f78b01bf4c07d9f91cc.mp3",
+      "length": 16.68,
+      "cost": {
+        "credits": 335,
+        "usd": 0.0544,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/13cGjWBfWKDV9oI2QSVuuFEb1MJQUhUax/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
