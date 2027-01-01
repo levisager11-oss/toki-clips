@@ -4590,6 +4590,87 @@
       "drive": "https://drive.google.com/file/d/13KHvuvD4SDCqO0DsdCXv3cDTFXg7ZS-c/view?usp=drivesdk",
       "uploaded": "drive",
       "problems": []
+    },
+    {
+      "date": "2027-01-01",
+      "slot": 1,
+      "game": "thaw",
+      "games": [
+        "thaw"
+      ],
+      "title": "Thaw",
+      "link": "https://playtoki.app/game/thaw",
+      "format": "hook-voiceover",
+      "round": null,
+      "scene": 2,
+      "shots": [
+        {
+          "game": "thaw",
+          "scene": 2,
+          "seed": 89289,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "thaw",
+          "scene": 4,
+          "seed": 89290,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 89289,
+      "playbook_version": 26,
+      "experiments": [
+        {
+          "id": "opening-idea-vs-moment",
+          "knob": "opening_line",
+          "arm": "B"
+        },
+        {
+          "id": "cta-address-vs-linked-video",
+          "knob": "cta",
+          "arm": "A"
+        },
+        {
+          "id": "delivery-excited-vs-calm",
+          "knob": "delivery",
+          "arm": "B"
+        }
+      ],
+      "publish_time": "17:30",
+      "hook": "A SHIP UNDER MY ICE",
+      "opening": {
+        "scene": 4,
+        "at": 10.4,
+        "motion": 13.12,
+        "hook_at": "low"
+      },
+      "question": "What would you name the ship?",
+      "pinned_comment": "The ship still has no name. What would you paint on the side of it?",
+      "youtube_title": "I made a frozen lake with a ship trapped under the ice #Shorts",
+      "description": "A sailing ship breaks out of the ice, and winter turns to spring. Before that, I skate across the lake, cut out blocks and load whatever is frozen in them onto my sled, pianos included.\n\nThaw is a game about a huge frozen lake: sweep the snow, look into the ice, cut out what is in it and haul it to the buyer. Alone or with up to four players. Free, no download.\n▶ Play: https://playtoki.app/game/thaw\n\n#sailingship #frozenlake #cozygames #browsergames #indiegame #Shorts",
+      "instagram_caption": null,
+      "voiceover": "[whispers] Look what's coming out of the ice. I made a game where you cut pianos out of a frozen lake. [laughs] Boats too. It all goes on my sled. [mischievously] And deep in the middle, a whole ship is waiting. Free it, and winter turns to spring. [curious] What would you name the ship? Thaw is free on playtoki.app.",
+      "voice": "Charlie",
+      "music_prompt": "Dreamy electronic instrumental for a frozen lake at night with something huge in the ice: glassy bells, warm pads, deep soft bass pulse, steady gliding beat, 104 bpm, tense sparkling start, opening up wide and bright at ten seconds, clean ending, no vocals",
+      "music": "music-e7d7f194480836ff1bb5.mp3",
+      "length": 20.39,
+      "cost": {
+        "credits": 395,
+        "usd": 0.0641,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 1
+      },
+      "drive": "https://drive.google.com/file/d/1HyuqcnhzvtFgqSMa1qbRQv27xiGjPcpL/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": [
+        "Thaw recorded very slowly (about 6 s a frame instead of 0.1-0.25 s; the software renderer uses one core): scene 2 was stopped at 14 of 30 s, and scene 4 was filmed in three parallel stretches and joined. The video itself passed every check."
+      ]
     }
   ],
   "skipped": [
