@@ -1,0 +1,309 @@
+{
+ "angle": "How much time passes inside four games while one real minute goes by on a stopwatch: a minute, a day, a month, seven months, and why every game needs two clocks.",
+ "youtube_title": "How long is one minute inside a video game?",
+ "description": "I put a stopwatch next to four of my own browser games and let each of them run for one real minute at normal speed. In the racing game a minute is a minute. In the city it is a day, in the theme park a month, and in the airline seven months. And in one of them the sun sets only once every five months.",
+ "hashtags": [
+  "#gamedev",
+  "#indiegame",
+  "#browsergames"
+ ],
+ "tags": [
+  "game development",
+  "time in video games",
+  "how game time works",
+  "city builder",
+  "theme park game",
+  "airline game",
+  "racing game",
+  "browser games",
+  "indie game",
+  "gamedev"
+ ],
+ "pinned_comment": "A day, a month or seven months: which clock would you like for your Mondays? All four games run free in the browser: https://playtoki.app",
+ "music_prompt": "Instrumental, no vocals. Curious, light electronic minimalism with a soft clock-like pulse: muted marimba and plucked synth ticking eighth notes, warm round bass, brushed percussion, 100 bpm, gentle build, playful and calm, lots of space for a speaking voice, clean ending",
+ "music_mood": "chill",
+ "thumbnail": {},
+ "x": {
+  "from": 0,
+  "to": 30,
+  "post": "I put a stopwatch next to four of my games.\n\nOne real minute is a day in the city, a month in the theme park and seven months in the airline.\n\nAnd in the theme park the sun only sets once every five months. #gamedev",
+  "reply": "Free, right in the browser. The airline is this one: https://playtoki.app/game/contrail"
+ },
+ "chapters": [
+  {
+   "name": "Seven weeks to New York",
+   "beats": [
+    {
+     "say": "[curious] This plane is leaving London right now.",
+     "clip": "contrail-s1",
+     "at": 11.25,
+     "draw": "flight",
+     "label": false
+    },
+    {
+     "say": "By the time it lands in New York, seven weeks have gone by.",
+     "draw": "flight",
+     "hold": 0.3
+    },
+    {
+     "say": "I made this game, and that is how fast its clock runs.",
+     "draw": "flight",
+     "hold": 3.9
+    },
+    {
+     "say": "So I took a stopwatch, and gave four of my games one real minute each.",
+     "shots": [
+      {
+       "clip": "apex-s0",
+       "at": 20
+      },
+      {
+       "clip": "blocktown-s1",
+       "at": 12
+      },
+      {
+       "clip": "coastr-s1",
+       "at": 20
+      },
+      {
+       "clip": "contrail-s1",
+       "at": 45
+      }
+     ],
+     "label": false,
+     "hold": 0.5
+    },
+    {
+     "say": "[mischievously] How much time goes by in there?",
+     "clip": "coastr-s2",
+     "at": 14,
+     "label": false,
+     "hold": 0.6
+    }
+   ]
+  },
+  {
+   "title": "The race",
+   "beats": [
+    {
+     "say": "First, a formula race. Lights out!",
+     "clip": "apex-s0",
+     "at": 0,
+     "draw": "watch",
+     "hold": 0.5
+    },
+    {
+     "say": "Ten cars, and a loop right after the start.",
+     "draw": "watch",
+     "hold": 1.6
+    },
+    {
+     "say": "In here, a second is a second. Nothing else would work.",
+     "draw": "watch"
+    },
+    {
+     "say": "If this clock ran any faster, you would never make the first corner.",
+     "draw": "watch",
+     "hold": 1.0
+    },
+    {
+     "say": "So that's one minute... for one minute.",
+     "until": 60.5,
+     "draw": "watch",
+     "hold": 1.4
+    }
+   ]
+  },
+  {
+   "title": "The city",
+   "beats": [
+    {
+     "say": "Now a city. It's six in the morning.",
+     "clip": "blocktown-s1",
+     "at": 0,
+     "draw": "watch"
+    },
+    {
+     "say": "[curious] Keep an eye on the daylight.",
+     "until": 9,
+     "draw": "watch",
+     "hold": 1.6
+    },
+    {
+     "say": "Noon. That took fifteen seconds.",
+     "at": 14.6,
+     "draw": "watch",
+     "hold": 0.6
+    },
+    {
+     "say": "Evening. The lights come on, all over town.",
+     "until": 39,
+     "draw": "watch",
+     "hold": 1.0
+    },
+    {
+     "say": "And it's six in the morning again. One minute is one whole day.",
+     "until": 61.8,
+     "draw": "watch",
+     "hold": 1.0
+    },
+    {
+     "say": "But look at the cars. This one is waiting at a red light.",
+     "clip": "blocktown-s2",
+     "at": 10.2,
+     "draw": "red",
+     "zoom": 1.6,
+     "focus": [
+      0.52,
+      0.36
+     ]
+    },
+    {
+     "say": "It waits for about ten seconds. For the city, that's four hours.",
+     "draw": "red",
+     "zoom": 1.6,
+     "focus": [
+      0.52,
+      0.36
+     ]
+    },
+    {
+     "say": "[laughs] Try explaining that to your boss.",
+     "draw": "red",
+     "hold": 0.8,
+     "zoom": 1.6,
+     "focus": [
+      0.52,
+      0.36
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The theme park",
+   "beats": [
+    {
+     "say": "Next, a theme park. This train needs twenty-three seconds for one lap.",
+     "clip": "coastr-s1",
+     "at": 0,
+     "draw": "watch"
+    },
+    {
+     "say": "The calendar of the park says: eleven days.",
+     "draw": "watch",
+     "hold": 0.8
+    },
+    {
+     "say": "After one minute, a whole month is over, and I have to pay everybody's wages.",
+     "until": 60.4,
+     "draw": "watch",
+     "hold": 1.0
+    },
+    {
+     "say": "[whispers] Now the strange part. The sun doesn't care.",
+     "clip": "coastr-s2",
+     "at": 0,
+     "draw": "sun"
+    },
+    {
+     "say": "One day and one night take five minutes here. The calendar has counted five months by then.",
+     "until": 24,
+     "draw": "sun"
+    },
+    {
+     "say": "So in my park, the sun sets once every five months.",
+     "until": 30.4,
+     "draw": "sun",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "The airline",
+   "beats": [
+    {
+     "say": "And the airline. It's the first of January, nineteen eighty-six.",
+     "clip": "contrail-s1",
+     "at": 0,
+     "draw": "watch"
+    },
+    {
+     "say": "Every two seconds, a week is gone.",
+     "draw": "watch",
+     "hold": 1.0
+    },
+    {
+     "say": "Spring... and summer.",
+     "until": 50,
+     "draw": "watch",
+     "hold": 2.2
+    },
+    {
+     "say": "One minute, and it's the end of July. Seven months.",
+     "until": 60.4,
+     "draw": "watch",
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "title": "Why there are two clocks",
+   "beats": [
+    {
+     "say": "So why don't I just make it right?",
+     "clip": "blocktown-s2",
+     "at": 20,
+     "label": false
+    },
+    {
+     "say": "Because then the cars would have to keep up with the sun. On this road, that's eighty-eight thousand kilometres an hour.",
+     "draw": "keepup",
+     "label": false,
+     "hold": 0.8
+    },
+    {
+     "say": "So each of these three has two clocks. One for the calendar, so that something happens.",
+     "clip": "blocktown-s1",
+     "at": 20,
+     "until": 40,
+     "draw": "clocks",
+     "label": false
+    },
+    {
+     "say": "And a slow one for everything that moves, so that you can watch it.",
+     "draw": "clocks",
+     "speed": 1,
+     "label": false,
+     "hold": 0.8
+    },
+    {
+     "say": "So, how long is one minute?",
+     "draw": "scale",
+     "clip": "contrail-s1",
+     "at": 10,
+     "label": false,
+     "hold": 0.6
+    },
+    {
+     "say": "A minute. A day. A month. Or seven months.",
+     "draw": "scale",
+     "label": false,
+     "hold": 1.6
+    },
+    {
+     "say": "All four games are free, on playtoki.app.",
+     "clip": "coastr-s1",
+     "at": 30,
+     "draw": "address",
+     "label": false
+    },
+    {
+     "say": "[curious] Which of these clocks would you want on a Monday?",
+     "draw": "address",
+     "label": false,
+     "hold": 2.2
+    }
+   ]
+  }
+ ]
+}

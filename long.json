@@ -119,6 +119,66 @@
         "ok": true,
         "failed": []
       }
+    },
+    {
+      "date": "2027-01-02",
+      "card": "one-minute-each",
+      "kind": "weekly",
+      "youtube_title": "How long is one minute inside a video game?",
+      "angle": "How much time passes inside four games while one real minute goes by on a stopwatch: a minute, a day, a month, seven months, and why every game needs two clocks.",
+      "games": [
+        "contrail",
+        "apex",
+        "blocktown",
+        "coastr"
+      ],
+      "seconds": 170,
+      "lines": [
+        "[curious] This plane is leaving London right now.",
+        "By the time it lands in New York, seven weeks have gone by.",
+        "I made this game, and that is how fast its clock runs.",
+        "So I took a stopwatch, and gave four of my games one real minute each.",
+        "[mischievously] How much time goes by in there?",
+        "First, a formula race. Lights out!",
+        "Ten cars, and a loop right after the start.",
+        "In here, a second is a second. Nothing else would work.",
+        "If this clock ran any faster, you would never make the first corner.",
+        "So that's one minute... for one minute.",
+        "Now a city. It's six in the morning.",
+        "[curious] Keep an eye on the daylight.",
+        "Noon. That took fifteen seconds.",
+        "Evening. The lights come on, all over town.",
+        "And it's six in the morning again. One minute is one whole day.",
+        "But look at the cars. This one is waiting at a red light.",
+        "It waits for about ten seconds. For the city, that's four hours.",
+        "[laughs] Try explaining that to your boss.",
+        "Next, a theme park. This train needs twenty-three seconds for one lap.",
+        "The calendar of the park says: eleven days.",
+        "After one minute, a whole month is over, and I have to pay everybody's wages.",
+        "[whispers] Now the strange part. The sun doesn't care.",
+        "One day and one night take five minutes here. The calendar has counted five months by then.",
+        "So in my park, the sun sets once every five months.",
+        "And the airline. It's the first of January, nineteen eighty-six.",
+        "Every two seconds, a week is gone.",
+        "Spring... and summer.",
+        "One minute, and it's the end of July. Seven months.",
+        "So why don't I just make it right?",
+        "Because then the cars would have to keep up with the sun. On this road, that's eighty-eight thousand kilometres an hour.",
+        "So each of these three has two clocks. One for the calendar, so that something happens.",
+        "And a slow one for everything that moves, so that you can watch it.",
+        "So, how long is one minute?",
+        "A minute. A day. A month. Or seven months.",
+        "All four games are free, on playtoki.app.",
+        "[curious] Which of these clocks would you want on a Monday?"
+      ],
+      "cost": {
+        "credits": 2347,
+        "usd": 0.3808
+      },
+      "qa": {
+        "ok": true,
+        "failed": []
+      }
     }
   ]
 }
