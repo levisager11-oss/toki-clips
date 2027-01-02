@@ -1,0 +1,94 @@
+{
+  "date": "2027-01-02",
+  "card": "one-minute-each",
+  "kind": "weekly",
+  "youtube_title": "How long is one minute inside a video game?",
+  "angle": "How much time passes inside four games while one real minute goes by on a stopwatch: a minute, a day, a month, seven months, and why every game needs two clocks.",
+  "games": [
+    "contrail",
+    "apex",
+    "blocktown",
+    "coastr"
+  ],
+  "seconds": 170,
+  "lines": [
+    "[curious] This plane is leaving London right now.",
+    "By the time it lands in New York, seven weeks have gone by.",
+    "I made this game, and that is how fast its clock runs.",
+    "So I took a stopwatch, and gave four of my games one real minute each.",
+    "[mischievously] How much time goes by in there?",
+    "First, a formula race. Lights out!",
+    "Ten cars, and a loop right after the start.",
+    "In here, a second is a second. Nothing else would work.",
+    "If this clock ran any faster, you would never make the first corner.",
+    "So that's one minute... for one minute.",
+    "Now a city. It's six in the morning.",
+    "[curious] Keep an eye on the daylight.",
+    "Noon. That took fifteen seconds.",
+    "Evening. The lights come on, all over town.",
+    "And it's six in the morning again. One minute is one whole day.",
+    "But look at the cars. This one is waiting at a red light.",
+    "It waits for about ten seconds. For the city, that's four hours.",
+    "[laughs] Try explaining that to your boss.",
+    "Next, a theme park. This train needs twenty-three seconds for one lap.",
+    "The calendar of the park says: eleven days.",
+    "After one minute, a whole month is over, and I have to pay everybody's wages.",
+    "[whispers] Now the strange part. The sun doesn't care.",
+    "One day and one night take five minutes here. The calendar has counted five months by then.",
+    "So in my park, the sun sets once every five months.",
+    "And the airline. It's the first of January, nineteen eighty-six.",
+    "Every two seconds, a week is gone.",
+    "Spring... and summer.",
+    "One minute, and it's the end of July. Seven months.",
+    "So why don't I just make it right?",
+    "Because then the cars would have to keep up with the sun. On this road, that's eighty-eight thousand kilometres an hour.",
+    "So each of these three has two clocks. One for the calendar, so that something happens.",
+    "And a slow one for everything that moves, so that you can watch it.",
+    "So, how long is one minute?",
+    "A minute. A day. A month. Or seven months.",
+    "All four games are free, on playtoki.app.",
+    "[curious] Which of these clocks would you want on a Monday?"
+  ],
+  "cost": {
+    "credits": 2347,
+    "usd": 0.3808
+  },
+  "qa": {
+    "ok": true,
+    "failed": []
+  },
+  "publish_time": "18:45",
+  "description": "I put a stopwatch next to four of my own browser games and let each of them run for one real minute at normal speed. In the racing game a minute is a minute. In the city it is a day, in the theme park a month, and in the airline seven months. And in one of them the sun sets only once every five months.\n\n▶ Play free, no download: https://playtoki.app\n\nContrail: https://playtoki.app/game/contrail\nApex: https://playtoki.app/game/apex\nBlocktown: https://playtoki.app/game/blocktown\nCoastr: https://playtoki.app/game/coastr\n\n0:00 Seven weeks to New York\n0:22 The race\n0:45 The city\n1:19 The theme park\n1:51 The airline\n2:10 Why there are two clocks\n\n#gamedev #indiegame #browsergames",
+  "tags": [
+    "game development",
+    "time in video games",
+    "how game time works",
+    "city builder",
+    "theme park game",
+    "airline game",
+    "racing game",
+    "browser games",
+    "indie game",
+    "gamedev"
+  ],
+  "pinned_comment": "A day, a month or seven months: which clock would you like for your Mondays? All four games run free in the browser: https://playtoki.app",
+  "video": {
+    "file": "2027-01-02_long.mp4",
+    "parts": [
+      "2027-01-02_long.mp4.00",
+      "2027-01-02_long.mp4.01",
+      "2027-01-02_long.mp4.02",
+      "2027-01-02_long.mp4.03",
+      "2027-01-02_long.mp4.04"
+    ],
+    "bytes": 215578614,
+    "sha256": "08632fe69061ece431b7130a2f1bebaee545eed547ab899e9873725dbbceac00"
+  },
+  "thumbnail": "2027-01-02_long_thumb.jpg",
+  "x": {
+    "video": "2027-01-02_long_x.mp4",
+    "post": "I put a stopwatch next to four of my games.\n\nOne real minute is a day in the city, a month in the theme park and seven months in the airline.\n\nAnd in the theme park the sun only sets once every five months. #gamedev",
+    "reply": "Free, right in the browser. The airline is this one: https://playtoki.app/game/contrail",
+    "alt": null
+  }
+}
