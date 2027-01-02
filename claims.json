@@ -1,16 +1,6 @@
 {
   "claims": [
     {
-      "id": "mya53fto-20630",
-      "date": "2026-12-30",
-      "slot": 2,
-      "format": "best-moments",
-      "games": [
-        "blocktown"
-      ],
-      "at": "2026-12-30T12:57:09.852Z"
-    },
-    {
       "id": "mybidylr-22076",
       "date": "2026-12-31",
       "slot": 1,
@@ -59,6 +49,19 @@
         "pushback"
       ],
       "at": "2027-01-02T11:57:24.578Z"
+    },
+    {
+      "id": "myeff2af-4569",
+      "date": "2027-01-02",
+      "slot": 2,
+      "format": "showpiece",
+      "games": [
+        "fabric",
+        "dos",
+        "wattage",
+        "lot-47"
+      ],
+      "at": "2027-01-02T12:57:13.047Z"
     }
   ]
 }
