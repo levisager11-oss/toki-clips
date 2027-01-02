@@ -4824,6 +4824,111 @@
       "problems": [
         "Two earlier versions of the voice and music were paid for and dropped (too long; the key moment sat under the YouTube interface): the ElevenLabs balance fell by about 935 credits in all, the cost above counts only the final version."
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "slot": 2,
+      "game": "fabric",
+      "games": [
+        "fabric",
+        "dos",
+        "wattage",
+        "lot-47"
+      ],
+      "title": "Fabric",
+      "link": "https://playtoki.app/game/fabric",
+      "format": "showpiece",
+      "round": null,
+      "scene": 3,
+      "shots": [
+        {
+          "game": "fabric",
+          "scene": 3,
+          "seed": 88931,
+          "primary": true,
+          "timescale": 1
+        },
+        {
+          "game": "fabric",
+          "scene": 4,
+          "seed": 88932,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "fabric",
+          "scene": 0,
+          "seed": 88933,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "dos",
+          "scene": 4,
+          "seed": 88941,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "wattage",
+          "scene": 3,
+          "seed": 88942,
+          "primary": false,
+          "timescale": 1
+        },
+        {
+          "game": "lot-47",
+          "scene": 3,
+          "seed": 88943,
+          "primary": false,
+          "timescale": 1
+        }
+      ],
+      "seed": 88931,
+      "playbook_version": 27,
+      "experiments": [],
+      "publish_time": "20:00",
+      "idea": {
+        "name": "Please do not touch",
+        "card": "silence",
+        "world": "a hushed white museum wall with a single small gold-framed painting, and the painting is a running factory",
+        "opening": "the gold frame fills the screen with belts at full speed, then the camera backs off until it is a speck on an enormous bare wall",
+        "move": "a fingertip pokes the canvas and conveyor belts burst over the gold moulding, run along the plaster and feed other paintings until one of them launches itself off its nail",
+        "type": "museum label cards, polite and then sorry; the first rule comes back reversed",
+        "ending": "everything stops dead; the bare wall returns with a crooked canvas, the address is mounted as exhibition lettering and the sleepy guard has a secret poke too",
+        "lines": [
+          "Please do not touch.",
+          "Just one poke.",
+          "Oops.",
+          "Please touch.",
+          "playtoki.app",
+          "Free browser games"
+        ]
+      },
+      "hook": "Please do not touch.",
+      "question": null,
+      "pinned_comment": "Which painting would you poke first: the factory, the cards, the crown or the rocket? They're all on playtoki.app",
+      "youtube_title": "I hung my factory game in a museum. Do not touch 🏭 #Shorts",
+      "description": "I hung my pixel factory on a museum wall, and one poke was enough: the belts run out of the frame and wake up a card game, an auction and a rocket.\n\nFabric is an endless pixel-art factory on a dark asteroid field: mine ore, lay belts, smelt, assemble and launch. Free in the browser, no download.\n▶ Play: https://playtoki.app/game/fabric\n\nAlso in the film: Dos, Lot 47 and Wattage, all on https://playtoki.app\n\n#factorygame #pixelart #automation #browsergames #indiegame #Shorts",
+      "instagram_caption": null,
+      "voiceover": null,
+      "voice": null,
+      "music_prompt": "Instrumental baroque drum and bass, exactly 160 BPM, explodes at full power on beat one without any intro or build-up: furious harpsichord runs, racing string orchestra, fast breakbeat drums from the very first beat, deep sub bass, timpani hits, mischievous and grand, constant high energy from start to finish, no breakdown, no vocals (joined with a near-silent solo harpsichord)",
+      "music": "music-2c35d8e4059c4768333a.mp3",
+      "length": 18.05,
+      "cost": {
+        "credits": 600,
+        "usd": 0.0974,
+        "paid": true
+      },
+      "qa": {
+        "ok": true,
+        "failed": [],
+        "retries": 0
+      },
+      "drive": "https://drive.google.com/file/d/1Cmoggb5dkPcISW2DmsSB4PBn9TcukJh1/view?usp=drivesdk",
+      "uploaded": "drive",
+      "problems": []
     }
   ],
   "skipped": [
