@@ -1,26 +1,6 @@
 {
   "claims": [
     {
-      "id": "my8pnc6h-19619",
-      "date": "2026-12-29",
-      "slot": 2,
-      "format": "best-moments",
-      "games": [
-        "lowtide"
-      ],
-      "at": "2026-12-29T12:57:24.422Z"
-    },
-    {
-      "id": "mya2y7q5-9370",
-      "date": "2026-12-30",
-      "slot": 1,
-      "format": "hook-voiceover",
-      "games": [
-        "apex"
-      ],
-      "at": "2026-12-30T11:57:06.845Z"
-    },
-    {
       "id": "mya53fto-20630",
       "date": "2026-12-30",
       "slot": 2,
@@ -69,6 +49,16 @@
         "popline"
       ],
       "at": "2027-01-01T12:56:59.409Z"
+    },
+    {
+      "id": "myeda5eq-13158",
+      "date": "2027-01-02",
+      "slot": 1,
+      "format": "hook-voiceover",
+      "games": [
+        "pushback"
+      ],
+      "at": "2027-01-02T11:57:24.578Z"
     }
   ]
 }
